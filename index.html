@@ -111,7 +111,8 @@
 #matcher{padding:38px 0 8px;border-top:1px solid var(--line,#e5e1d8)}
 #matcher h2{font-size:1.35rem;margin:0 0 6px}
 #matcher .sub{color:var(--mute,#5d5f66);font-size:.95rem;max-width:70ch;margin:0 0 18px}
-#matcher .mmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#matcher .mmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#matcher .mmgrid>*{min-width:0}
 @media(max-width:820px){#matcher .mmgrid{grid-template-columns:1fr}}
 #matcher label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66);margin-bottom:6px}
 #matcher textarea{width:100%;min-height:190px;padding:12px;border:1px solid var(--line,#e5e1d8);border-radius:8px;font:inherit;font-size:.92rem;resize:vertical;background:#fff;color:inherit}
@@ -127,7 +128,8 @@
 #matcher .mmstat span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66)}
 #matcher .mmbar{height:8px;border-radius:99px;background:#eee7dc;overflow:hidden;margin:6px 0 16px}
 #matcher .mmbar i{display:block;height:100%;width:0;background:#d9480f;transition:width .4s}
-#matcher .mmcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#matcher .mmcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#matcher .mmcols>*{min-width:0}
 @media(max-width:820px){#matcher .mmcols{grid-template-columns:1fr}}
 #matcher h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66);margin:0 0 6px}
 #matcher ul{margin:0 0 14px;padding-left:18px}
