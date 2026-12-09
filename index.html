@@ -400,6 +400,8 @@ render();
   var STOP = {};
   ("a an the and or of to in for with on at by from as is are was were be been being this that these those it its we you your our their his her they he she i my me our us not no if then than so such can will would should could may might must have has had do does did about into over under between within without across per via using use used more most less least other others same also very just only any all each both few many much some own role job work working experience skills skill year years month months team teams company candidate candidates please apply application position positions looking required require requirements responsibilities responsibility including include includes etc").split(" ");
   for (var i=0;i<STOP.length;i++) STOP[STOP[i]]=1;
+  var BOIL="reports report reporting senior junior guidance support team member members including includes strong good excellent ability able knowledge understanding plus preferred must nice join looking candidate applicants".split(" ");
+  for (var b2i=0;b2i<BOIL.length;b2i++) STOP[BOIL[b2i]]=1;
 
   function toks(t){
     var w = (t||"").toLowerCase().match(/[a-z0-9+#.]+/g) || [], out=[];
@@ -507,7 +509,7 @@ render();
     // half the score is wording overlap, half is how much of the posting skill list the resume covers
     var asked = matched.length + missing.length;
     var cov = asked ? matched.length/asked : 0;
-    var score = 0.5*cov + 0.5*Math.min(1, word/0.5);
+    var score = 0.5*cov + 0.5*Math.min(1, word/0.8);
 
     document.getElementById("mm-score").textContent = Math.round(score*100)+"%";
     document.getElementById("mm-mc").textContent = matched.length;
@@ -533,8 +535,12 @@ render();
     var jdCounts=count(toks(jd)), top=[];
     for(var w in jdCounts) if(w.length>4 && !head[w] && jdCounts[w]>1 && !/^[0-9]+$/.test(w)) top.push([w,jdCounts[w]]);
     top.sort(function(a,b){ return b[1]-a[1]; });
-    var absent=[], rlow=resume.toLowerCase();
-    for(var k=0;k<top.length && absent.length<6;k++){ if(rlow.indexOf(top[k][0])<0) absent.push(top[k][0]); }
+    var absent=[], seen={}, rlow=resume.toLowerCase();
+    for(var k=0;k<top.length && absent.length<6;k++){
+      var ww=top[k][0], st=stem(ww);
+      if(seen[st]) continue;
+      if(rlow.indexOf(ww)<0){ seen[st]=1; absent.push(ww); }
+    }
     if(absent.length) tips.push("The posting repeats these words and the resume never uses them: " + absent.join(", ") + ".");
     if(word < 0.2) tips.push("The wording barely overlaps. Mirror the posting's own terms where they are honestly true.");
     if(toks(jd).length < 60) tips.push("This posting text is short. Paste the full job description for a sharper read.");
