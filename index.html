@@ -420,7 +420,7 @@ render();
   function stem(w){
     if (w.length>5 && /ing$/.test(w)) return w.slice(0,-3);
     if (w.length>4 && /ed$/.test(w)) return w.slice(0,-2);
-    if (w.length>4 && /es$/.test(w)) return w.slice(0,-2);
+    if (w.length>4 && /(ses|xes|zes|ches|shes)$/.test(w)) return w.slice(0,-2);
     if (w.length>3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0,-1);
     return w;
   }
