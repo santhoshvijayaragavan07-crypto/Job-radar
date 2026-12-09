@@ -396,7 +396,7 @@ render();
 </script>
 <script id="matcher-script">
 (function(){
-  var SKILLS = ["python","java","javascript","typescript","c","c++","c#","sql","html","css","react","node","django","flask","fastapi","streamlit","pandas","numpy","matplotlib","scikit-learn","sklearn","tensorflow","keras","pytorch","opencv","mediapipe","nlp","computer vision","deep learning","machine learning","data analysis","statistics","excel","power bi","tableau","git","github","docker","kubernetes","linux","aws","azure","gcp","mongodb","postgresql","mysql","sqlite","rest api","json","verilog","vhdl","fpga","arduino","esp8266","esp32","raspberry pi","pcb design","pcb","kicad","fritzing","embedded systems","embedded c","microcontroller","iot","matlab","simulink","autocad","ltspice","multisim","asic","rf","can","soldering","communication","teamwork","problem solving","leadership","presentation","documentation","testing","debugging","agile","scrum","research"];
+  var SKILLS = ["python","java","javascript","typescript","c","c++","c#","sql","html","css","react","node","django","flask","fastapi","streamlit","pandas","numpy","matplotlib","scikit-learn","sklearn","tensorflow","keras","pytorch","opencv","mediapipe","nlp","computer vision","deep learning","machine learning","data analysis","statistics","excel","power bi","tableau","git","github","docker","kubernetes","linux","aws","azure","gcp","mongodb","postgresql","mysql","sqlite","rest api","json","verilog","vhdl","fpga","arduino","esp8266","esp32","raspberry pi","pcb design","pcb","kicad","fritzing","embedded systems","embedded c","microcontroller","iot","matlab","simulink","autocad","ltspice","multisim","asic","rf","soldering","communication","teamwork","problem solving","leadership","presentation","documentation","testing","debugging","agile","scrum","research"];
   var STOP = {};
   ("a an the and or of to in for with on at by from as is are was were be been being this that these those it its we you your our their his her they he she i my me our us not no if then than so such can will would should could may might must have has had do does did about into over under between within without across per via using use used more most less least other others same also very just only any all each both few many much some own role job work working experience skills skill year years month months team teams company candidate candidates please apply application position positions looking required require requirements responsibilities responsibility including include includes etc").split(" ");
   for (var i=0;i<STOP.length;i++) STOP[STOP[i]]=1;
@@ -517,7 +517,9 @@ render();
     document.getElementById("mm-fill").style.width = Math.round(score*100)+"%";
 
     list(document.getElementById("mm-matched"), matched, "None of the tracked skills appear in both texts.");
-    list(document.getElementById("mm-extra"), extra, "None.");
+    var extraShown = extra.slice(0,12);
+    if (extra.length > extraShown.length) extraShown = extraShown.concat(["and " + (extra.length-extraShown.length) + " more"]);
+    list(document.getElementById("mm-extra"), extraShown, "None.");
     list(document.getElementById("mm-missing"), missing, "None of the tracked skills are missing.");
 
     var tips=[];
