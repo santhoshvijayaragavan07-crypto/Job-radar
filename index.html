@@ -245,7 +245,7 @@
         <ul id="mm-tips"></ul>
       </div>
     </div>
-    <p class="mmnote">Keyword matching, not Gemini: the score is cosine similarity over word counts with a small bonus for shared phrases, checked against a fixed list of skills. The full Job Matcher v2 adds Gemini scoring and embedding-based skill similarity, keeps past analyses in SQLite and runs in Docker. Nothing here decides a hiring outcome, and no accuracy is claimed.</p>
+    <p class="mmnote">Keyword matching, not Gemini: half the score is word overlap (cosine over word counts, with a small bonus for shared phrases) and half is how much of the posting's skill list the resume covers, against a fixed list of skills. The full Job Matcher v2 adds Gemini scoring and embedding-based skill similarity, keeps past analyses in SQLite and runs in Docker. Nothing here decides a hiring outcome, and no accuracy is claimed.</p>
   </div>
 </section>
 
@@ -498,11 +498,16 @@ render();
       return;
     }
     warn.hidden=true;
-    var score=cosine(resume,jd);
+    var word=cosine(resume,jd);
     var rs=skillsIn(resume), js=skillsIn(jd), matched=[], missing=[], extra=[];
     for(var s in js){ if(rs[s]) matched.push(s); else missing.push(s); }
     for(var t in rs){ if(!js[t]) extra.push(t); }
     matched.sort(); missing.sort(); extra.sort();
+
+    // half the score is wording overlap, half is how much of the posting skill list the resume covers
+    var asked = matched.length + missing.length;
+    var cov = asked ? matched.length/asked : 0;
+    var score = 0.5*cov + 0.5*Math.min(1, word/0.5);
 
     document.getElementById("mm-score").textContent = Math.round(score*100)+"%";
     document.getElementById("mm-mc").textContent = matched.length;
@@ -518,13 +523,21 @@ render();
     if(!/\d/.test(resume)) tips.push("The resume has no numbers. Add sizes, counts or durations to make claims concrete.");
     if(toks(resume).length < 150) tips.push("The resume is short. Add project detail, the tools used and what the work produced.");
     if(!/(project|built|made|implemented|deployed|designed)/i.test(resume)) tips.push("Name at least one project and what it does, rather than listing skills alone.");
+    // words the posting leans on that the resume never uses; the title and company lines are skipped
+    var lines = jd.split(/\n+/), head = {};
+    for (var h=0; h<lines.length && h<3; h++){
+      if (h===0 || /^\s*at\s/i.test(lines[h]) || /\s,\s/.test(lines[h])){
+        var ht = toks(lines[h]); for (var hh=0; hh<ht.length; hh++) head[ht[hh]]=1;
+      }
+    }
     var jdCounts=count(toks(jd)), top=[];
-    for(var w in jdCounts) if(w.length>3 && !/^[0-9]+$/.test(w)) top.push([w,jdCounts[w]]);
+    for(var w in jdCounts) if(w.length>4 && !head[w] && jdCounts[w]>1 && !/^[0-9]+$/.test(w)) top.push([w,jdCounts[w]]);
     top.sort(function(a,b){ return b[1]-a[1]; });
-    var absent=[];
-    for(var k=0;k<top.length && absent.length<6;k++){ if(resume.toLowerCase().indexOf(top[k][0])<0) absent.push(top[k][0]); }
+    var absent=[], rlow=resume.toLowerCase();
+    for(var k=0;k<top.length && absent.length<6;k++){ if(rlow.indexOf(top[k][0])<0) absent.push(top[k][0]); }
     if(absent.length) tips.push("The posting repeats these words and the resume never uses them: " + absent.join(", ") + ".");
-    if(score < 0.3) tips.push("The wording barely overlaps. Mirror the posting's own terms where they are honestly true.");
+    if(word < 0.2) tips.push("The wording barely overlaps. Mirror the posting's own terms where they are honestly true.");
+    if(toks(jd).length < 60) tips.push("This posting text is short. Paste the full job description for a sharper read.");
     if(!tips.length) tips.push("Nothing stands out. The resume already covers the posting's tracked skills and wording.");
     list(document.getElementById("mm-tips"), tips, "");
 
