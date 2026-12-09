@@ -107,6 +107,34 @@
   .foot-in { max-width: 1020px; margin: 0 auto; padding: 22px 18px; color: #8a94a1; font-size: 0.8rem; line-height: 1.6; }
   .empty { text-align: center; color: var(--ink-2); padding: 60px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 </style>
+<style id="matcher-style">
+#matcher{padding:38px 0 8px;border-top:1px solid var(--line,#e5e1d8)}
+#matcher h2{font-size:1.35rem;margin:0 0 6px}
+#matcher .sub{color:var(--mute,#5d5f66);font-size:.95rem;max-width:70ch;margin:0 0 18px}
+#matcher .mmgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){#matcher .mmgrid{grid-template-columns:1fr}}
+#matcher label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66);margin-bottom:6px}
+#matcher textarea{width:100%;min-height:190px;padding:12px;border:1px solid var(--line,#e5e1d8);border-radius:8px;font:inherit;font-size:.92rem;resize:vertical;background:#fff;color:inherit}
+#matcher .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+#matcher select,#matcher button{font:inherit;font-size:.9rem;padding:9px 14px;border-radius:8px;border:1px solid var(--line,#e5e1d8);background:#fff;color:inherit;cursor:pointer}
+#matcher button.primary{background:#d9480f;border-color:#d9480f;color:#fff;font-weight:600}
+#matcher button:disabled{opacity:.5;cursor:not-allowed}
+#matcher .mmout{margin-top:18px;display:none}
+#matcher .mmout.on{display:block}
+#matcher .mmrow{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:14px}
+#matcher .mmstat{min-width:120px}
+#matcher .mmstat b{display:block;font-size:1.6rem;line-height:1.1}
+#matcher .mmstat span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66)}
+#matcher .mmbar{height:8px;border-radius:99px;background:#eee7dc;overflow:hidden;margin:6px 0 16px}
+#matcher .mmbar i{display:block;height:100%;width:0;background:#d9480f;transition:width .4s}
+#matcher .mmcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){#matcher .mmcols{grid-template-columns:1fr}}
+#matcher h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66);margin:0 0 6px}
+#matcher ul{margin:0 0 14px;padding-left:18px}
+#matcher li{margin-bottom:5px;font-size:.93rem}
+#matcher .mmnote{color:var(--mute,#5d5f66);font-size:.85rem;max-width:75ch;margin-top:14px}
+#matcher .mmwarn{color:#b23b1d;font-size:.9rem;margin-top:8px}
+</style>
 </head>
 <body>
 <nav aria-label="Main">
@@ -175,7 +203,53 @@
     </div>
   </section>
 
-  <section class="about" id="about" aria-label="About">
+  <section id="matcher" aria-label="Resume matcher">
+  <h2>Resume matcher <span style="font-weight:400;font-size:.85rem;color:var(--mute,#5d5f66)">Job Matcher v2</span></h2>
+  <p class="sub">Paste a resume and a job description to see how well the wording lines up. It runs in your browser with keyword matching and a fixed skill list: no API, no language model, nothing sent anywhere. The listing scores above are untouched.</p>
+  <div class="mmgrid">
+    <div>
+      <label for="mm-resume">Resume text</label>
+      <textarea id="mm-resume" placeholder="Paste the resume here"></textarea>
+    </div>
+    <div>
+      <label for="mm-jd">Job description</label>
+      <textarea id="mm-jd" placeholder="Paste a job description, or load one from the list below"></textarea>
+      <div class="row2">
+        <select id="mm-pick" aria-label="Load a listed job"><option value="">Load a job from the list&hellip;</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="row2">
+    <button class="primary" id="mm-run" type="button">Match</button>
+    <button id="mm-clear" type="button">Clear</button>
+  </div>
+  <div class="mmwarn" id="mm-warn" hidden></div>
+  <div class="mmout" id="mm-out">
+    <div class="mmrow">
+      <div class="mmstat"><b id="mm-score">0%</b><span>Match score</span></div>
+      <div class="mmstat"><b id="mm-mc">0</b><span>Skills matched</span></div>
+      <div class="mmstat"><b id="mm-ms">0</b><span>Skills missing</span></div>
+    </div>
+    <div class="mmbar"><i id="mm-fill"></i></div>
+    <div class="mmcols">
+      <div>
+        <h4>Skills that match</h4>
+        <ul id="mm-matched"></ul>
+        <h4>Also on the resume</h4>
+        <ul id="mm-extra"></ul>
+      </div>
+      <div>
+        <h4>Skills the posting asks for and the resume does not show</h4>
+        <ul id="mm-missing"></ul>
+        <h4>Suggestions</h4>
+        <ul id="mm-tips"></ul>
+      </div>
+    </div>
+    <p class="mmnote">Keyword matching, not Gemini: the score is cosine similarity over word counts with a small bonus for shared phrases, checked against a fixed list of skills. The full Job Matcher v2 adds Gemini scoring and embedding-based skill similarity, keeps past analyses in SQLite and runs in Docker. Nothing here decides a hiring outcome, and no accuracy is claimed.</p>
+  </div>
+</section>
+
+<section class="about" id="about" aria-label="About">
     <h2>About Job Radar</h2>
     <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn and Indeed using Python (JobSpy), removes duplicates, filters out senior and unrelated roles, and scores what remains for fresher-ECE fit.</p>
     <p>Scores run from 0 to 99: Hot (80+) means a strong title match on core ECE skills with fresher-friendly signals; Good (49-79) is worth a look; Maybe covers everything else. Listings always link back to the original source, where you can verify details and apply.</p>
@@ -320,5 +394,131 @@ el("sort").onchange = e => { state.sort = e.target.value; render(); };
 
 render();
 </script>
+<script id="matcher-script">
+(function(){
+  var SKILLS = ["python","java","javascript","typescript","c","c++","c#","sql","html","css","react","node","django","flask","fastapi","streamlit","pandas","numpy","matplotlib","scikit-learn","sklearn","tensorflow","keras","pytorch","opencv","mediapipe","nlp","computer vision","deep learning","machine learning","data analysis","statistics","excel","power bi","tableau","git","github","docker","kubernetes","linux","aws","azure","gcp","mongodb","postgresql","mysql","sqlite","rest api","json","verilog","vhdl","fpga","arduino","esp8266","esp32","raspberry pi","pcb design","pcb","kicad","fritzing","embedded systems","embedded c","microcontroller","iot","matlab","simulink","autocad","ltspice","multisim","asic","rf","can","soldering","communication","teamwork","problem solving","leadership","presentation","documentation","testing","debugging","agile","scrum","research"];
+  var STOP = {};
+  ("a an the and or of to in for with on at by from as is are was were be been being this that these those it its we you your our their his her they he she i my me our us not no if then than so such can will would should could may might must have has had do does did about into over under between within without across per via using use used more most less least other others same also very just only any all each both few many much some own role job work working experience skills skill year years month months team teams company candidate candidates please apply application position positions looking required require requirements responsibilities responsibility including include includes etc").split(" ");
+  for (var i=0;i<STOP.length;i++) STOP[STOP[i]]=1;
+
+  function toks(t){
+    var w = (t||"").toLowerCase().match(/[a-z0-9+#.]+/g) || [], out=[];
+    for (var i=0;i<w.length;i++){
+      var x = w[i].replace(/\.+$/,"");
+      if (x.length>1 && !STOP[x]) out.push(x);
+    }
+    return out;
+  }
+  function bigrams(t){
+    var w = (t||"").toLowerCase().match(/[a-z0-9+#.]+/g) || [], out=[];
+    for (var i=0;i<w.length-1;i++) out.push(w[i]+" "+w[i+1]);
+    return out;
+  }
+  function count(arr){ var m={}; for(var i=0;i<arr.length;i++){ m[arr[i]]=(m[arr[i]]||0)+1; } return m; }
+  function skillsIn(t){
+    var low = " " + (t||"").toLowerCase().replace(/\s+/g," ") + " ", hits={};
+    for (var i=0;i<SKILLS.length;i++){
+      var s = SKILLS[i];
+      var re = new RegExp("(^|[^a-z0-9])" + s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "([^a-z0-9]|$)");
+      if (re.test(low)) hits[s]=1;
+    }
+    return hits;
+  }
+  function cosine(a,b){
+    var ta=toks(a), tb=toks(b);
+    if(!ta.length||!tb.length) return 0;
+    var ca=count(ta), cb=count(tb), dot=0, na=0, nb=0, k;
+    for(k in ca){ na += ca[k]*ca[k]; if(cb[k]) dot += ca[k]*cb[k]; }
+    for(k in cb){ nb += cb[k]*cb[k]; }
+    if(!na||!nb) return 0;
+    var ba=bigrams(a), bb=bigrams(b), sb={}, common=0;
+    for(var i=0;i<bb.length;i++) sb[bb[i]]=1;
+    for(var j=0;j<ba.length;j++) if(sb[ba[j]]) common++;
+    var bonus = 0.1 * (common / Math.max(1, bb.length));
+    return Math.min(1, dot/(Math.sqrt(na)*Math.sqrt(nb)) + bonus);
+  }
+  function sortedKeys(o){ var a=[]; for(var k in o) a.push(k); a.sort(); return a; }
+  function list(el, items, empty){
+    el.innerHTML="";
+    var arr = items.length? items : [empty];
+    for(var i=0;i<arr.length;i++){
+      var li=document.createElement("li");
+      li.textContent = arr[i];
+      el.appendChild(li);
+    }
+  }
+
+  var R=document.getElementById("mm-resume"), J=document.getElementById("mm-jd"),
+      out=document.getElementById("mm-out"), warn=document.getElementById("mm-warn"),
+      pick=document.getElementById("mm-pick");
+
+  // fill the "load a listed job" menu from the page's own job data
+  try{
+    if (typeof JOBS !== "undefined" && JOBS && JOBS.length){
+      for (var i=0;i<JOBS.length && i<40;i++){
+        var o=document.createElement("option");
+        o.value=String(i);
+        o.textContent=JOBS[i].title + " — " + JOBS[i].company;
+        pick.appendChild(o);
+      }
+    }
+  }catch(e){}
+
+  pick.addEventListener("change", function(){
+    if(pick.value==="") return;
+    var j = JOBS[Number(pick.value)];
+    if(!j) return;
+    var parts=[j.title, "at "+j.company, j.location||"", (j.skills||[]).join(", "), j.snippet||""];
+    J.value = parts.filter(Boolean).join("\n\n").replace(/\*\*/g,"");
+  });
+
+  document.getElementById("mm-clear").addEventListener("click", function(){
+    R.value=""; J.value=""; out.className="mmout"; warn.hidden=true; pick.value="";
+  });
+
+  document.getElementById("mm-run").addEventListener("click", function(){
+    var resume=R.value.trim(), jd=J.value.trim();
+    if(!resume || !jd){
+      warn.textContent="Paste both a resume and a job description, then press Match.";
+      warn.hidden=false;
+      return;
+    }
+    warn.hidden=true;
+    var score=cosine(resume,jd);
+    var rs=skillsIn(resume), js=skillsIn(jd), matched=[], missing=[], extra=[];
+    for(var s in js){ if(rs[s]) matched.push(s); else missing.push(s); }
+    for(var t in rs){ if(!js[t]) extra.push(t); }
+    matched.sort(); missing.sort(); extra.sort();
+
+    document.getElementById("mm-score").textContent = Math.round(score*100)+"%";
+    document.getElementById("mm-mc").textContent = matched.length;
+    document.getElementById("mm-ms").textContent = missing.length;
+    document.getElementById("mm-fill").style.width = Math.round(score*100)+"%";
+
+    list(document.getElementById("mm-matched"), matched, "None of the tracked skills appear in both texts.");
+    list(document.getElementById("mm-extra"), extra, "None.");
+    list(document.getElementById("mm-missing"), missing, "None of the tracked skills are missing.");
+
+    var tips=[];
+    if(missing.length) tips.push("Add evidence for these, if they are honestly true: " + missing.slice(0,8).join(", ") + ".");
+    if(!/\d/.test(resume)) tips.push("The resume has no numbers. Add sizes, counts or durations to make claims concrete.");
+    if(toks(resume).length < 150) tips.push("The resume is short. Add project detail, the tools used and what the work produced.");
+    if(!/(project|built|made|implemented|deployed|designed)/i.test(resume)) tips.push("Name at least one project and what it does, rather than listing skills alone.");
+    var jdCounts=count(toks(jd)), top=[];
+    for(var w in jdCounts) if(w.length>3) top.push([w,jdCounts[w]]);
+    top.sort(function(a,b){ return b[1]-a[1]; });
+    var absent=[];
+    for(var k=0;k<top.length && absent.length<6;k++){ if(resume.toLowerCase().indexOf(top[k][0])<0) absent.push(top[k][0]); }
+    if(absent.length) tips.push("The posting repeats these words and the resume never uses them: " + absent.join(", ") + ".");
+    if(score < 0.3) tips.push("The wording barely overlaps. Mirror the posting's own terms where they are honestly true.");
+    if(!tips.length) tips.push("Nothing stands out. The resume already covers the posting's tracked skills and wording.");
+    list(document.getElementById("mm-tips"), tips, "");
+
+    out.className="mmout on";
+    out.scrollIntoView({block:"nearest"});
+  });
+})();
+</script>
+
 </body>
 </html>
