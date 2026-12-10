@@ -104,24 +104,18 @@ window.JR_SB = { url: "https://fslwfvmlvvobewqpnodt.supabase.co", key: "sb_publi
     finish();
   }
 
-  fetch('/index.html').then(function (r) { return r.text(); }).then(function (html) {
-    var start = html.indexOf('const JOBS = ');
-    if (start < 0) { done.push(''); finish(); return; }
-    var i2 = html.indexOf('[', start), depth = 0, end = -1;
-    for (var k = i2; k < html.length; k++) {
-      var ch = html[k];
-      if (ch === '"') { k++; while (k < html.length && html[k] !== '"') { if (html[k] === '\\') k++; k++; } continue; }
-      if (ch === '[') depth++;
-      else if (ch === ']') { depth--; if (depth === 0) { end = k; break; } }
-    }
-    if (end < 0) { done.push(''); finish(); return; }
-    var jobs = JSON.parse(html.slice(i2, end + 1));
+  fetch('/data/jobs.json').then(function (r) { return r.json(); }).then(function (jobs) {
     var companies = {};
     jobs.forEach(function (j) { if (j && j.company) companies[j.company] = 1; });
     set('n-roles', jobs.length);
     set('n-companies', Object.keys(companies).length);
-    var d = html.match(/Updated (d{1,2} w{3})/);
-    done.push('Job numbers from the ' + (d ? d[1] : 'latest') + ' rebuild of the job list.');
+    var dates = jobs.map(function (j) { return j.date_posted; }).filter(Boolean).sort();
+    var d = '';
+    if (dates.length) {
+      var dt = new Date(dates[dates.length - 1] + 'T00:00:00Z');
+      d = dt.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+    }
+    done.push('Job numbers from the ' + (d || 'latest') + ' rebuild of the job list.');
     finish();
   }).catch(function () { done.push(''); finish(); });
 })();
