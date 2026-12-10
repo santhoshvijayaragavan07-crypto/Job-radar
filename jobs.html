@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var b="/";if(/\.github\.io$/.test(location.hostname)){var s=location.pathname.split("/")[1];b=s?"/"+s+"/":"/";}var e=document.createElement("base");e.setAttribute("href",b);document.head.insertBefore(e,document.head.firstChild);})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobs · Job Radar</title>
-<link rel="stylesheet" href="/assets/app.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Fresher jobs across India, collected every morning from public job feeds and company career pages, with filters for source, role family, city and work mode.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Job Radar">
@@ -23,16 +25,16 @@
 <body>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/">Job <span>Radar</span></a>
+    <a class="brand" href="home.html">Job <span>Radar</span></a>
     <nav class="main">
-      <a href="/">Home</a>
-      <a class="on" href="/jobs">Jobs</a>
-      <a href="/match">Match</a>
-      <a href="/insights">Insights</a>
-      <a href="/about">About</a>
+      <a href="home.html">Home</a>
+      <a class="on" href="jobs.html">Jobs</a>
+      <a href="index.html">Match</a>
+      <a href="insights.html">Insights</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="hright">
-      <a href="/report.html">Usage report</a>
+      <a href="report.html">Usage report</a>
       <a class="btn" id="signin" href="#">Sign in</a>
     </div>
   </div>
@@ -80,7 +82,7 @@
 
 <footer class="site"><div class="wrap">
   Built by one student. Jobs are collected from public company career pages and public job feeds.
-  <a href="/about">About</a> · <a href="/report.html">Usage report</a>
+  <a href="about.html">About</a> · <a href="report.html">Usage report</a>
 </div></footer>
 
 <script>
@@ -204,7 +206,7 @@ function render(){
   document.getElementById("empty").hidden = rows.length > 0;
   rows.slice(0, shown).forEach(j => {
     const a = el("a", "card");
-    a.href = "/jobs/" + j.id;
+    a.href = "job.html?id=" + encodeURIComponent(j.id);
     a.appendChild(mono(j.company));
     a.appendChild(el("h2", null, j.title));
     a.appendChild(el("div", "co", j.company));
@@ -246,7 +248,7 @@ document.getElementById("reset").addEventListener("click", () => {
 document.getElementById("openRail").addEventListener("click", () => document.getElementById("rail").classList.add("open"));
 document.getElementById("closeRail").addEventListener("click", () => document.getElementById("rail").classList.remove("open"));
 
-fetch("/data/jobs.json").then(r => r.json()).then(jobs => {
+fetch("data/jobs.json").then(r => r.json()).then(jobs => {
   JOBS = jobs;
   buildAll();
   render();
