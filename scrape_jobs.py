@@ -883,7 +883,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       Job Radar
     </a>
     <div class="nav-links">
-      <a href="#matcher">Match</a><a href="#jobs">Jobs</a><a href="#insights">Insights</a><a href="feedback.html">Feedback</a><a href="#about">About</a>
+      <a href="#matcher">Match</a><a href="#jobs">Jobs</a><a href="#insights">Insights</a><a href="feedback.html">Feedback</a><a href="#about">About</a><a href="report.html">Usage report</a>
       <span class="updated-pill">Updated __UPDATED_SHORT__</span>
     </div>
   </div>
