@@ -28,6 +28,19 @@ scores them for fresher-fit, and updates my live dashboard.
 5. Done. Your dashboard is live at your Vercel link, and it refreshes itself
    every morning.
 
+## Matching jobs to a resume
+
+The dashboard opens with **Match jobs to your resume**. Upload a resume (PDF or
+TXT, or paste the text) and every listed job is scored against it, then shown
+sorted by how well it matches, with the skills found on the resume and the
+skills the top matches ask for that the resume does not show.
+
+Matching runs entirely in the browser: keyword and skill overlap against each
+job's title, skill tags and short description, checked against a fixed skill
+list. No API, no language model, and the file is never uploaded anywhere. PDF
+text is read with pdf.js from a CDN, so the page needs to reach
+cdnjs.cloudflare.com for PDF uploads (a paste works offline).
+
 ## Make it yours
 
 Edit the marked section at the top of `scrape_jobs.py` to change roles,
