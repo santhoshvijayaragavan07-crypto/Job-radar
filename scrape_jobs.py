@@ -371,35 +371,49 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .empty { text-align: center; color: var(--ink-2); padding: 60px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 </style>
 <style id="matcher-style">
-#matcher{padding:38px 0 8px;border-top:1px solid var(--line,#e5e1d8)}
-#matcher h2{font-size:1.35rem;margin:0 0 6px}
-#matcher .sub{color:var(--mute,#5d5f66);font-size:.95rem;max-width:70ch;margin:0 0 18px}
-#matcher .mmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#matcher .mmgrid>*{min-width:0}
-@media(max-width:820px){#matcher .mmgrid{grid-template-columns:1fr}}
-#matcher label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66);margin-bottom:6px}
-#matcher textarea{width:100%;min-height:190px;padding:12px;border:1px solid var(--line,#e5e1d8);border-radius:8px;font:inherit;font-size:.92rem;resize:vertical;background:#fff;color:inherit}
-#matcher .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
-#matcher select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
-#matcher select,#matcher button{font:inherit;font-size:.9rem;padding:9px 14px;border-radius:8px;border:1px solid var(--line,#e5e1d8);background:#fff;color:inherit;cursor:pointer}
-#matcher button.primary{background:#d9480f;border-color:#d9480f;color:#fff;font-weight:600}
-#matcher button:disabled{opacity:.5;cursor:not-allowed}
+#matcher{background:var(--card,#fff);border:1px solid var(--line,#e3e7ec);border-radius:14px;padding:22px 24px;margin:26px 0 6px}
+#matcher h2{font-size:1.25rem;margin:0 0 6px}
+#matcher h2 .mmlab{font-weight:400;font-size:.78rem;color:var(--ink-2,#5b6470);letter-spacing:.04em;margin-left:6px}
+#matcher .sub{color:var(--ink-2,#5b6470);font-size:.92rem;max-width:74ch;margin:0 0 16px;line-height:1.55}
+#matcher .mmup{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px;border:1.5px dashed #c8d2dd;border-radius:12px;background:#fbfcfd}
+#matcher .mmup.hot{border-color:var(--accent,#0a66c2);background:#eef5fd}
+#matcher .mmfile{display:inline-flex;align-items:center;gap:9px;background:var(--accent,#0a66c2);color:#fff;font-weight:600;font-size:.9rem;padding:10px 18px;border-radius:9px;cursor:pointer}
+#matcher .mmfile:hover{background:var(--accent-dark,#084d94)}
+#matcher .mmfile span{font-weight:400;font-size:.76rem;opacity:.88}
+#matcher input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#matcher .mmfname{margin:0;color:var(--ink-2,#5b6470);font-size:.85rem}
+#matcher .mmfname b{color:var(--ink,#17202b)}
+#matcher .mmpaste{margin-top:12px}
+#matcher .mmlink{background:none;border:0;padding:0;color:var(--accent,#0a66c2);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:underline}
+#matcher textarea{width:100%;min-height:150px;margin-top:10px;padding:12px;border:1px solid var(--line,#e3e7ec);border-radius:10px;font:inherit;font-size:.92rem;resize:vertical;background:#fff;color:inherit}
+#matcher .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+#matcher button{font:inherit;font-size:.9rem;padding:10px 18px;border-radius:9px;border:1px solid var(--line,#e3e7ec);background:#fff;color:inherit;cursor:pointer}
+#matcher button.primary{background:var(--accent,#0a66c2);border-color:var(--accent,#0a66c2);color:#fff;font-weight:600}
+#matcher button.primary:hover{background:var(--accent-dark,#084d94)}
+#matcher button:disabled{opacity:.55;cursor:not-allowed}
+#matcher .mmwarn{color:#b23b1d;font-size:.89rem;margin-top:12px;background:#fff3ec;border:1px solid #f6c9b3;border-radius:9px;padding:10px 14px;line-height:1.5}
 #matcher .mmout{margin-top:18px;display:none}
 #matcher .mmout.on{display:block}
-#matcher .mmrow{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:14px}
-#matcher .mmstat{min-width:120px}
-#matcher .mmstat b{display:block;font-size:1.6rem;line-height:1.1}
-#matcher .mmstat span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66)}
-#matcher .mmbar{height:8px;border-radius:99px;background:#eee7dc;overflow:hidden;margin:6px 0 16px}
-#matcher .mmbar i{display:block;height:100%;width:0;background:#d9480f;transition:width .4s}
-#matcher .mmcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-#matcher .mmcols>*{min-width:0}
-@media(max-width:820px){#matcher .mmcols{grid-template-columns:1fr}}
-#matcher h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#5d5f66);margin:0 0 6px}
-#matcher ul{margin:0 0 14px;padding-left:18px}
-#matcher li{margin-bottom:5px;font-size:.93rem}
-#matcher .mmnote{color:var(--mute,#5d5f66);font-size:.85rem;max-width:75ch;margin-top:14px}
-#matcher .mmwarn{color:#b23b1d;font-size:.9rem;margin-top:8px}
+#matcher .mmrow{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:6px}
+#matcher .mmstat{min-width:110px}
+#matcher .mmstat b{display:block;font-size:1.5rem;line-height:1.1;color:var(--accent,#0a66c2)}
+#matcher .mmstat span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2,#5b6470)}
+#matcher h4{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2,#5b6470);margin:16px 0 6px}
+#matcher .mmskills{font-size:.88rem;line-height:1.9;color:var(--ink,#17202b)}
+#matcher .mmskills span{display:inline-block;background:#eef5fd;color:var(--accent-dark,#084d94);font-weight:600;font-size:.76rem;padding:3px 10px;border-radius:999px;margin:0 6px 4px 0}
+#matcher .mmskills em{color:var(--ink-2,#5b6470);font-style:normal;line-height:1.6}
+#matcher .mmnote{color:var(--ink-2,#5b6470);font-size:.81rem;max-width:80ch;margin-top:18px;line-height:1.6}
+.matchbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--hot-bg,#fff3ec);border:1px solid #f6c9b3;border-radius:12px;padding:12px 16px;margin:14px 0 0;font-size:.86rem;color:#8a3413;line-height:1.5}
+.matchbar[hidden]{display:none}
+.matchbar button{background:#fff;border:1px solid #f0b79b;color:#8a3413;font:inherit;font-size:.84rem;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer}
+.matchbar button:hover{background:#fff7f2}
+.mmatch{text-align:center;margin-top:4px}
+.mmatch b{display:block;font-size:1.02rem;line-height:1.1;color:var(--hot,#c2410c)}
+.mmatch small{font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:#8a94a1;font-weight:700}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.cta-row .cta{margin-top:0}
+.cta.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.cta.ghost:hover{background:var(--good-bg);color:var(--accent-dark)}
 </style>
 </head>
 <body>
@@ -410,7 +424,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       Job Radar
     </a>
     <div class="nav-links">
-      <a href="#jobs">Jobs</a><a href="#insights">Insights</a><a href="#about">About</a>
+      <a href="#matcher">Match</a><a href="#jobs">Jobs</a><a href="#insights">Insights</a><a href="#about">About</a>
       <span class="updated-pill">Updated __UPDATED_SHORT__</span>
     </div>
   </div>
@@ -426,9 +440,50 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       <div class="hs"><b id="hot">0</b><span>hot matches</span></div>
       <div class="hs"><b id="companies">0</b><span>companies hiring</span></div>
     </div>
-    <a class="cta" href="#jobs">Browse jobs</a>
+    <div class="cta-row">
+      <a class="cta" href="#matcher">Match my resume</a>
+      <a class="cta ghost" href="#jobs">Browse all jobs</a>
+    </div>
   </div>
 </header>
+
+<div class="wrap" id="matcher-wrap">
+  <section id="matcher" aria-label="Match jobs to your resume">
+    <h2>Match jobs to your resume <span class="mmlab">Job Matcher v2</span></h2>
+    <p class="sub">Upload your resume and Job Radar scores every job below against it, then shows the closest matches first. It runs in your browser with keyword matching and a fixed skill list: no API, no language model, and the file never leaves your device.</p>
+    <div class="mmup" id="mm-up">
+      <label class="mmfile" for="mm-file">Upload resume <span>PDF or TXT</span></label>
+      <input type="file" id="mm-file" accept=".pdf,.txt,.md,.docx,application/pdf,text/plain">
+      <p class="mmfname" id="mm-fname">No file chosen yet</p>
+    </div>
+    <div class="mmpaste">
+      <button type="button" class="mmlink" id="mm-toggle" aria-expanded="false" aria-controls="mm-resume">Or paste the resume text</button>
+      <textarea id="mm-resume" hidden placeholder="Paste the resume text here"></textarea>
+    </div>
+    <div class="row2">
+      <button class="primary" id="mm-run" type="button">Find matching jobs</button>
+      <button id="mm-clear" type="button" hidden>Clear</button>
+    </div>
+    <div class="mmwarn" id="mm-warn" hidden></div>
+    <div class="mmout" id="mm-out">
+      <div class="mmrow">
+        <div class="mmstat"><b id="mm-nmatch">0</b><span>Jobs matched</span></div>
+        <div class="mmstat"><b id="mm-nskills">0</b><span>Skills found</span></div>
+        <div class="mmstat"><b id="mm-words">0</b><span>Words read</span></div>
+      </div>
+      <h4>Skills found on your resume</h4>
+      <p class="mmskills" id="mm-skills"></p>
+      <h4>Asked for by your top matches, not on your resume</h4>
+      <p class="mmskills" id="mm-gaps"></p>
+      <p class="mmnote">Matching is keyword and skill overlap against each job's title, skill tags and short description, checked against a fixed list of skills. It is a way to triage the list faster, not a hiring decision, and no accuracy is claimed.</p>
+    </div>
+  </section>
+
+  <div class="matchbar" id="matchbar" hidden>
+    <span id="matchbar-text"></span>
+    <button type="button" id="matchbar-off">Show all jobs</button>
+  </div>
+</div>
 
 <main class="wrap" id="jobs">
   <div class="toolbar" role="search">
@@ -469,52 +524,6 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
 
-<section id="matcher" aria-label="Resume matcher">
-  <h2>Resume matcher <span style="font-weight:400;font-size:.85rem;color:var(--mute,#5d5f66)">Job Matcher v2</span></h2>
-  <p class="sub">Paste a resume and a job description to see how well the wording lines up. It runs in your browser with keyword matching and a fixed skill list: no API, no language model, nothing sent anywhere. The listing scores above are untouched.</p>
-  <div class="mmgrid">
-    <div>
-      <label for="mm-resume">Resume text</label>
-      <textarea id="mm-resume" placeholder="Paste the resume here"></textarea>
-    </div>
-    <div>
-      <label for="mm-jd">Job description</label>
-      <textarea id="mm-jd" placeholder="Paste a job description, or load one from the list below"></textarea>
-      <div class="row2">
-        <select id="mm-pick" aria-label="Load a listed job"><option value="">Load a job from the list&hellip;</option></select>
-      </div>
-    </div>
-  </div>
-  <div class="row2">
-    <button class="primary" id="mm-run" type="button">Match</button>
-    <button id="mm-clear" type="button">Clear</button>
-  </div>
-  <div class="mmwarn" id="mm-warn" hidden></div>
-  <div class="mmout" id="mm-out">
-    <div class="mmrow">
-      <div class="mmstat"><b id="mm-score">0%</b><span>Match score</span></div>
-      <div class="mmstat"><b id="mm-mc">0</b><span>Skills matched</span></div>
-      <div class="mmstat"><b id="mm-ms">0</b><span>Skills missing</span></div>
-    </div>
-    <div class="mmbar"><i id="mm-fill"></i></div>
-    <div class="mmcols">
-      <div>
-        <h4>Skills that match</h4>
-        <ul id="mm-matched"></ul>
-        <h4>Also on the resume</h4>
-        <ul id="mm-extra"></ul>
-      </div>
-      <div>
-        <h4>Skills the posting asks for and the resume does not show</h4>
-        <ul id="mm-missing"></ul>
-        <h4>Suggestions</h4>
-        <ul id="mm-tips"></ul>
-      </div>
-    </div>
-    <p class="mmnote">Keyword matching, not Gemini: half the score is word overlap (cosine over word counts, with a small bonus for shared phrases) and half is how much of the posting's skill list the resume covers, against a fixed list of skills. The full Job Matcher v2 adds Gemini scoring and embedding-based skill similarity, keeps past analyses in SQLite and runs in Docker. Nothing here decides a hiring outcome, and no accuracy is claimed.</p>
-  </div>
-</section>
-
   <section class="about" id="about" aria-label="About">
     <h2>About Job Radar</h2>
     <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn and Indeed using Python (JobSpy), removes duplicates, filters out senior and unrelated roles, and scores what remains for fresher-ECE fit.</p>
@@ -532,6 +541,8 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 <script>
 const JOBS = __JOBS_JSON__;
 const state = { fit: "all", area: "all", date: "any", sort: "fit", q: "" };
+const MATCH_MIN = 40;
+const match = { on: false, scores: {} };
 const saved = new Set(JSON.parse(localStorage.getItem("jr-saved") || "[]"));
 const el = id => document.getElementById(id);
 
@@ -583,6 +594,7 @@ function toggleSave(id, btn){
 }
 function filtered(){
   let list = JOBS.filter(j => {
+    if (match.on && (match.scores[j.id] || 0) < MATCH_MIN) return false;
     if (state.fit === "saved" && !saved.has(j.id)) return false;
     if (["hot", "good"].includes(state.fit) && j.tier !== state.fit) return false;
     if (state.area !== "all" && j.area !== state.area) return false;
@@ -590,7 +602,8 @@ function filtered(){
     if (state.q && !(j.title + " " + j.company + " " + j.skills.join(" ")).toLowerCase().includes(state.q)) return false;
     return true;
   });
-  if (state.sort === "new") list.sort((a, b) => daysAgo(a.date_posted) - daysAgo(b.date_posted));
+  if (state.sort === "match" && match.on) list.sort((a, b) => (match.scores[b.id] || 0) - (match.scores[a.id] || 0));
+  else if (state.sort === "new") list.sort((a, b) => daysAgo(a.date_posted) - daysAgo(b.date_posted));
   else if (state.sort === "company") list.sort((a, b) => a.company.localeCompare(b.company));
   return list;
 }
@@ -611,7 +624,9 @@ function card(j){
           (j.snippet ? '<button class="more-btn" data-id="' + j.id + '">Details</button>' : "") +
         "</div>" +
       "</div>" +
-      '<div class="job-side">' + ring(j.score, j.tier) + "</div>" +
+      '<div class="job-side">' + ring(j.score, j.tier) +
+        (match.on ? '<div class="mmatch"><b>' + (match.scores[j.id] || 0) + '%</b><small>match</small></div>' : "") +
+      "</div>" +
     "</div></article>";
 }
 function render(){
@@ -622,7 +637,14 @@ function render(){
     return;
   }
   const list = filtered();
-  el("count").textContent = "Showing " + list.length + " of " + JOBS.length + " jobs";
+  if (match.on) {
+    el("count").textContent = "Showing " + list.length + " jobs that match your resume, out of " + JOBS.length + " scored";
+    el("matchbar").hidden = false;
+    el("matchbar-text").textContent = "Sorted by how well each job matches your resume. Jobs under " + MATCH_MIN + "% are hidden.";
+  } else {
+    el("count").textContent = "Showing " + list.length + " of " + JOBS.length + " jobs";
+    el("matchbar").hidden = true;
+  }
   listEl.innerHTML = list.length ? list.map(card).join("")
     : '<div class="empty">No jobs match these filters. Try widening them.</div>';
 }
@@ -658,16 +680,33 @@ el("sort").onchange = e => { state.sort = e.target.value; render(); };
   setTimeout(() => document.querySelectorAll(".bar-fill").forEach(b => b.style.width = b.dataset.w + "%"), 80);
 })();
 
+function setMatchSort(on){
+  const sel = el("sort");
+  let o = sel.querySelector('option[value="match"]');
+  if (on && !o) { o = document.createElement("option"); o.value = "match"; o.textContent = "Best match to my resume"; sel.insertBefore(o, sel.firstChild); }
+  if (!on && o) o.remove();
+  sel.value = on ? "match" : "fit";
+  state.sort = sel.value;
+}
+window.JR_MATCH = {
+  set(scores){ match.on = true; match.scores = scores || {}; setMatchSort(true); render(); },
+  clear(){ match.on = false; match.scores = {}; setMatchSort(false); render(); }
+};
+el("matchbar-off").onclick = () => el("mm-clear").click();
+
 render();
 </script>
 <script id="matcher-script">
 (function(){
-  var SKILLS = ["python","java","javascript","typescript","c","c++","c#","sql","html","css","react","node","django","flask","fastapi","streamlit","pandas","numpy","matplotlib","scikit-learn","sklearn","tensorflow","keras","pytorch","opencv","mediapipe","nlp","computer vision","deep learning","machine learning","data analysis","statistics","excel","power bi","tableau","git","github","docker","kubernetes","linux","aws","azure","gcp","mongodb","postgresql","mysql","sqlite","rest api","json","verilog","vhdl","fpga","arduino","esp8266","esp32","raspberry pi","pcb design","pcb","kicad","fritzing","embedded systems","embedded c","microcontroller","iot","matlab","simulink","autocad","ltspice","multisim","asic","rf","soldering","communication","teamwork","problem solving","leadership","presentation","documentation","testing","debugging","agile","scrum","research"];
+  var SKILLS = ["python","java","javascript","typescript","c","c++","c#","sql","html","css","react","node","django","flask","fastapi","streamlit","pandas","numpy","matplotlib","scikit-learn","sklearn","tensorflow","keras","pytorch","opencv","mediapipe","nlp","computer vision","deep learning","machine learning","data analysis","statistics","excel","power bi","tableau","git","github","docker","kubernetes","linux","aws","azure","gcp","mongodb","postgresql","mysql","sqlite","rest api","json","verilog","vhdl","fpga","arduino","esp8266","esp32","raspberry pi","pcb design","pcb","kicad","fritzing","embedded systems","embedded c","microcontroller","microcontrollers","iot","matlab","simulink","autocad","ltspice","multisim","asic","rf","soldering","communication","teamwork","problem solving","leadership","presentation","documentation","testing","debugging","agile","scrum","research","uart","spi","i2c","rtl","cmos","systemverilog","uvm","sta","dft","arm","stm32","altium","cadence","virtuoso","tcl","perl","bash","dsp","signal processing","digital design","analog","firmware","rtos","freertos","mqtt","modbus","instrumentation","plc","scada","power electronics","vlsi","soc","semiconductor","solidworks","ansys","catia","creo","manufacturing","quality control","calibration","labview","pcb assembly","smt","inspection","troubleshooting","schematics","circuit design","sensors","robotics","embedded","hardware"];
   var STOP = {};
   ("a an the and or of to in for with on at by from as is are was were be been being this that these those it its we you your our their his her they he she i my me our us not no if then than so such can will would should could may might must have has had do does did about into over under between within without across per via using use used more most less least other others same also very just only any all each both few many much some own role job work working experience skills skill year years month months team teams company candidate candidates please apply application position positions looking required require requirements responsibilities responsibility including include includes etc").split(" ");
   for (var i=0;i<STOP.length;i++) STOP[STOP[i]]=1;
   var BOIL="reports report reporting senior junior guidance support team member members including includes strong good excellent ability able knowledge understanding plus preferred must nice join looking candidate applicants".split(" ");
   for (var b2i=0;b2i<BOIL.length;b2i++) STOP[BOIL[b2i]]=1;
+  // filler words in a job title; they say nothing about fit
+  var GEN = {};
+  ("engineer engineering senior junior fresher trainee intern internship lead sr jr experienced immediate urgent hiring opening position role job amp the and for of in at a an").split(" ").forEach(function(w){ GEN[w]=1; });
 
   function toks(t){
     var w = (t||"").toLowerCase().match(/[a-z0-9+#.]+/g) || [], out=[];
@@ -692,7 +731,7 @@ render();
   }
   function stemSet(t){
     var w = (t||"").toLowerCase().match(/[a-z0-9+#.]+/g) || [], m={};
-    for (var i=0;i<w.length;i++){ var x=w[i].replace(/\\.+$/,""); if(x.length>1) m[stem(x)]=x; }
+    for (var i=0;i<w.length;i++){ var x=w[i].replace(/\\.+$/,""); if(x.length>0) m[stem(x)]=x; }
     return m;
   }
   // a tracked skill counts as present when the same word, or its simple stem, appears
@@ -719,104 +758,238 @@ render();
     var bonus = 0.1 * (common / Math.max(1, bb.length));
     return Math.min(1, dot/(Math.sqrt(na)*Math.sqrt(nb)) + bonus);
   }
-  function sortedKeys(o){ var a=[]; for(var k in o) a.push(k); a.sort(); return a; }
-  function list(el, items, empty){
-    el.innerHTML="";
-    var arr = items.length? items : [empty];
-    for(var i=0;i<arr.length;i++){
-      var li=document.createElement("li");
-      li.textContent = arr[i];
-      el.appendChild(li);
+  // how much of the job title the resume already speaks to, ignoring filler words
+  function titleCoverage(title, rset, rlow){
+    var w = (title||"").toLowerCase().match(/[a-z0-9+#.]+/g) || [], uniq=[], seen={};
+    for (var i=0;i<w.length;i++){
+      var x=w[i];
+      if (x.length>1 && !GEN[x] && !seen[x]) { seen[x]=1; uniq.push(x); }
     }
+    if (!uniq.length) return 0;
+    var hit=0;
+    for (var j=0;j<uniq.length;j++){
+      if (rset[stem(uniq[j])] || rlow.indexOf(" "+uniq[j])>=0) hit++;
+    }
+    return hit/uniq.length;
+  }
+  function jobText(j){
+    return [j.title, j.company, j.industry, (j.skills||[]).join(" "), j.snippet||""]
+      .filter(Boolean).join(". ").replace(/\\*\\*/g,"");
+  }
+  // score every job: 45% skill overlap, 30% job-title overlap, 25% wording overlap
+  function scoreJobs(resume){
+    var rset = stemSet(resume), rs = skillsIn(resume),
+        rlow = " " + resume.toLowerCase().replace(/\\s+/g," ") + " ";
+    var scores = {}, rows = [], gaps = {};
+    for (var i=0;i<JOBS.length;i++){
+      var j = JOBS[i], txt = jobText(j);
+      var word = cosine(resume, txt);
+      var askedMap = skillsIn(txt), asked = [], hit = [], missing = [];
+      for (var s in askedMap){ asked.push(s); if (rs[s]) hit.push(s); else missing.push(s); }
+      var scov = asked.length ? hit.length / Math.max(asked.length, 3) : 0;
+      var tcov = titleCoverage(j.title, rset, rlow);
+      var score = Math.round(100 * (0.45*scov + 0.30*tcov + 0.25*Math.min(1, word/0.35)));
+      scores[j.id] = score;
+      rows.push({ id: j.id, score: score, missing: missing });
+    }
+    rows.sort(function(a,b){ return b.score - a.score; });
+    // skills the strongest matches ask for that the resume does not show
+    for (var r=0; r<rows.length && r<8; r++){
+      for (var m=0; m<rows[r].missing.length; m++){
+        gaps[rows[r].missing[m]] = (gaps[rows[r].missing[m]] || 0) + 1;
+      }
+    }
+    var gapList = Object.keys(gaps).sort(function(a,b){ return gaps[b]-gaps[a]; }).slice(0,10);
+    return { scores: scores, rows: rows, resumeSkills: Object.keys(rs).sort(), gaps: gapList };
   }
 
-  var R=document.getElementById("mm-resume"), J=document.getElementById("mm-jd"),
-      out=document.getElementById("mm-out"), warn=document.getElementById("mm-warn"),
-      pick=document.getElementById("mm-pick");
-
-  // fill the "load a listed job" menu from the page's own job data
-  try{
-    if (typeof JOBS !== "undefined" && JOBS && JOBS.length){
-      for (var i=0;i<JOBS.length && i<40;i++){
-        var o=document.createElement("option");
-        o.value=String(i);
-        o.textContent=JOBS[i].title + " — " + JOBS[i].company;
-        pick.appendChild(o);
+  var PDF_LIB = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  var PDF_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  function loadScript(src){
+    return new Promise(function(res, rej){
+      var s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = function(){ res(); };
+      s.onerror = function(){ rej(new Error("script " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function readPdf(file){
+    var ready = window.pdfjsLib ? Promise.resolve() : loadScript(PDF_LIB);
+    return ready.then(function(){
+      if (!window.pdfjsLib) throw new Error("no pdf reader");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER;
+      return new Promise(function(res, rej){
+        var fr = new FileReader();
+        fr.onload = function(){ res(new Uint8Array(fr.result)); };
+        fr.onerror = function(){ rej(new Error("read")); };
+        fr.readAsArrayBuffer(file);
+      });
+    }).then(function(bytes){
+      return window.pdfjsLib.getDocument({ data: bytes }).promise;
+    }).then(function(doc){
+      var pages = [];
+      function step(n){
+        if (n > doc.numPages) return Promise.resolve(pages);
+        return doc.getPage(n).then(function(pg){ return pg.getTextContent(); }).then(function(tc){
+          var line = [];
+          for (var i=0;i<tc.items.length;i++) line.push(tc.items[i].str);
+          pages.push(line.join(" "));
+          return step(n+1);
+        });
       }
-    }
-  }catch(e){}
+      return step(1);
+    }).then(function(pages){ return pages.join("\\n"); });
+  }
+  function readTextFile(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ res(String(fr.result || "")); };
+      fr.onerror = function(){ rej(new Error("read")); };
+      fr.readAsText(file);
+    });
+  }
+  function escText(s){ var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
 
-  pick.addEventListener("change", function(){
-    if(pick.value==="") return;
-    var j = JOBS[Number(pick.value)];
-    if(!j) return;
-    var parts=[j.title, "at "+j.company, j.location||"", (j.skills||[]).join(", "), j.snippet||""];
-    J.value = parts.filter(Boolean).join("\\n\\n").replace(/\\*\\*/g,"");
+  var fileEl = document.getElementById("mm-file"),
+      nameEl = document.getElementById("mm-fname"),
+      upEl   = document.getElementById("mm-up"),
+      R      = document.getElementById("mm-resume"),
+      tog    = document.getElementById("mm-toggle"),
+      runBtn = document.getElementById("mm-run"),
+      clearBtn = document.getElementById("mm-clear"),
+      warn   = document.getElementById("mm-warn"),
+      out    = document.getElementById("mm-out");
+
+  var resumeText = "";
+
+  function showWarn(msg){ warn.textContent = msg; warn.hidden = false; }
+  function hideWarn(){ warn.hidden = true; }
+
+  tog.addEventListener("click", function(){
+    var open = R.hidden;
+    R.hidden = !open;
+    tog.setAttribute("aria-expanded", open ? "true" : "false");
+    tog.textContent = open ? "Hide the paste box" : "Or paste the resume text";
+    if (open) R.focus();
   });
 
-  document.getElementById("mm-clear").addEventListener("click", function(){
-    R.value=""; J.value=""; out.className="mmout"; warn.hidden=true; pick.value="";
-  });
-
-  document.getElementById("mm-run").addEventListener("click", function(){
-    var resume=R.value.trim(), jd=J.value.trim();
-    if(!resume || !jd){
-      warn.textContent="Paste both a resume and a job description, then press Match.";
-      warn.hidden=false;
+  function runMatch(){
+    var text = (resumeText || R.value || "").trim();
+    hideWarn();
+    if (!text){
+      showWarn("Upload a resume file, or paste the resume text, then press Find matching jobs.");
       return;
     }
-    warn.hidden=true;
-    var word=cosine(resume,jd);
-    var rs=skillsIn(resume), js=skillsIn(jd), matched=[], missing=[], extra=[];
-    for(var s in js){ if(rs[s]) matched.push(s); else missing.push(s); }
-    for(var t in rs){ if(!js[t]) extra.push(t); }
-    matched.sort(); missing.sort(); extra.sort();
+    var words = toks(text).length;
+    if (words < 40){
+      showWarn("That resume text is only " + words + " readable words. Upload the full PDF or paste the whole resume.");
+      return;
+    }
+    if (typeof JOBS === "undefined" || !JOBS || !JOBS.length){
+      showWarn("There are no jobs loaded to match against right now. Try again after the next morning refresh.");
+      return;
+    }
+    var res = scoreJobs(text), matched = 0;
+    for (var k in res.scores) if (res.scores[k] >= MATCH_MIN) matched++;
+    document.getElementById("mm-nmatch").textContent = matched;
+    document.getElementById("mm-nskills").textContent = res.resumeSkills.length;
+    document.getElementById("mm-words").textContent = words;
+    document.getElementById("mm-skills").innerHTML = res.resumeSkills.length
+      ? res.resumeSkills.map(function(s){ return "<span>" + escText(s) + "</span>"; }).join("")
+      : "<em>No tracked skills found. Add a skills section listing the tools and languages you actually use.</em>";
+    document.getElementById("mm-gaps").innerHTML = res.gaps.length
+      ? res.gaps.map(function(s){ return "<span>" + escText(s) + "</span>"; }).join("")
+      : "<em>Nothing obvious: the top matches ask for skills your resume already shows.</em>";
+    out.className = "mmout on";
+    clearBtn.hidden = false;
+    if (!matched){
+      showWarn("No job today reached " + MATCH_MIN + "% against this resume, so the full list below is unfiltered. Try a fuller version of the resume, or paste the text.");
+      if (window.JR_MATCH) window.JR_MATCH.clear();
+      return;
+    }
+    if (window.JR_MATCH) window.JR_MATCH.set(res.scores);
+    var bar = document.getElementById("matchbar");
+    if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
-    // half the score is wording overlap, half is how much of the posting skill list the resume covers
-    var asked = matched.length + missing.length;
-    var cov = asked ? matched.length/asked : 0;
-    var score = 0.5*cov + 0.5*Math.min(1, word/0.8);
-
-    document.getElementById("mm-score").textContent = Math.round(score*100)+"%";
-    document.getElementById("mm-mc").textContent = matched.length;
-    document.getElementById("mm-ms").textContent = missing.length;
-    document.getElementById("mm-fill").style.width = Math.round(score*100)+"%";
-
-    list(document.getElementById("mm-matched"), matched, "None of the tracked skills appear in both texts.");
-    var extraShown = extra.slice(0,12);
-    if (extra.length > extraShown.length) extraShown = extraShown.concat(["and " + (extra.length-extraShown.length) + " more"]);
-    list(document.getElementById("mm-extra"), extraShown, "None.");
-    list(document.getElementById("mm-missing"), missing, "None of the tracked skills are missing.");
-
-    var tips=[];
-    if(missing.length) tips.push("Add evidence for these, if they are honestly true: " + missing.slice(0,8).join(", ") + ".");
-    if(!/\\d/.test(resume)) tips.push("The resume has no numbers. Add sizes, counts or durations to make claims concrete.");
-    if(toks(resume).length < 150) tips.push("The resume is short. Add project detail, the tools used and what the work produced.");
-    if(!/(project|built|made|implemented|deployed|designed)/i.test(resume)) tips.push("Name at least one project and what it does, rather than listing skills alone.");
-    // words the posting leans on that the resume never uses; the title and company lines are skipped
-    var lines = jd.split(/\\n+/), head = {};
-    for (var h=0; h<lines.length && h<3; h++){
-      if (h===0 || /^\\s*at\\s/i.test(lines[h]) || /\\s,\\s/.test(lines[h])){
-        var ht = toks(lines[h]); for (var hh=0; hh<ht.length; hh++) head[ht[hh]]=1;
+  fileEl.addEventListener("change", function(){
+    var f = fileEl.files && fileEl.files[0];
+    resumeText = "";
+    hideWarn();
+    if (!f){ nameEl.textContent = "No file chosen yet"; return; }
+    var name = f.name || "resume";
+    var ext = (name.split(".").pop() || "").toLowerCase();
+    if (f.size > 5 * 1024 * 1024){
+      fileEl.value = ""; nameEl.textContent = "No file chosen yet";
+      showWarn("That file is over 5 MB. Upload the PDF or TXT version of the resume.");
+      return;
+    }
+    nameEl.innerHTML = "Chosen: <b>" + escText(name) + "</b>";
+    if (ext === "docx" || ext === "doc"){
+      showWarn("Word files cannot be read in the browser. Open the file, save it as PDF (or paste the text below), then upload that.");
+      return;
+    }
+    if (ext === "pdf"){
+      runBtn.disabled = true;
+      nameEl.innerHTML = "Reading " + escText(name) + "...";
+      readPdf(f).then(function(t){
+        resumeText = t;
+        runBtn.disabled = false;
+        nameEl.innerHTML = "Chosen: <b>" + escText(name) + "</b>";
+        if (toks(t).length < 40){
+          showWarn("That PDF gave us almost no text (" + toks(t).length + " words). It is probably a scan of the page, so paste the resume text below instead.");
+          return;
+        }
+        runMatch();
+      }).catch(function(){
+        resumeText = ""; runBtn.disabled = false;
+        nameEl.textContent = "No file chosen yet";
+        showWarn("This browser could not read that PDF (the PDF reader did not load). Paste the resume text below instead.");
+      });
+      return;
+    }
+    readTextFile(f).then(function(t){
+      resumeText = t;
+      if (toks(t).length < 40){
+        showWarn("That file gave us almost no text. Paste the resume text below instead.");
+        return;
       }
-    }
-    var jdCounts=count(toks(jd)), top=[];
-    for(var w in jdCounts) if(w.length>4 && !head[w] && jdCounts[w]>1 && !/^[0-9]+$/.test(w)) top.push([w,jdCounts[w]]);
-    top.sort(function(a,b){ return b[1]-a[1]; });
-    var absent=[], seen={}, rlow=resume.toLowerCase();
-    for(var k=0;k<top.length && absent.length<6;k++){
-      var ww=top[k][0], st=stem(ww);
-      if(seen[st]) continue;
-      if(rlow.indexOf(ww)<0){ seen[st]=1; absent.push(ww); }
-    }
-    if(absent.length) tips.push("The posting repeats these words and the resume never uses them: " + absent.join(", ") + ".");
-    if(word < 0.2) tips.push("The wording barely overlaps. Mirror the posting's own terms where they are honestly true.");
-    if(toks(jd).length < 60) tips.push("This posting text is short. Paste the full job description for a sharper read.");
-    if(!tips.length) tips.push("Nothing stands out. The resume already covers the posting's tracked skills and wording.");
-    list(document.getElementById("mm-tips"), tips, "");
+      runMatch();
+    }).catch(function(){
+      resumeText = "";
+      showWarn("Could not read that file. Paste the resume text below instead.");
+    });
+  });
 
-    out.className="mmout on";
-    out.scrollIntoView({block:"nearest"});
+  runBtn.addEventListener("click", runMatch);
+
+  clearBtn.addEventListener("click", function(){
+    fileEl.value = ""; R.value = ""; R.hidden = true;
+    tog.setAttribute("aria-expanded","false");
+    tog.textContent = "Or paste the resume text";
+    resumeText = ""; nameEl.textContent = "No file chosen yet";
+    hideWarn(); out.className = "mmout"; clearBtn.hidden = true;
+    if (window.JR_MATCH) window.JR_MATCH.clear();
+  });
+
+  ["dragenter","dragover"].forEach(function(ev){
+    upEl.addEventListener(ev, function(e){ e.preventDefault(); upEl.classList.add("hot"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    upEl.addEventListener(ev, function(e){ e.preventDefault(); upEl.classList.remove("hot"); });
+  });
+  upEl.addEventListener("drop", function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    try {
+      var dt = new DataTransfer();
+      dt.items.add(f);
+      fileEl.files = dt.files;
+    } catch(err){}
+    var evt;
+    try { evt = new Event("change"); } catch(err){ evt = document.createEvent("Event"); evt.initEvent("change", true, true); }
+    fileEl.dispatchEvent(evt);
   });
 })();
 </script>
