@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Job Radar</title>
+<script>
+(function () {
+  var base = "/";
+  if (/\.github\.io$/i.test(location.hostname)) {
+    var first = location.pathname.split("/")[1];
+    base = first ? "/" + first + "/" : "/";
+  }
+  var rest = location.pathname.slice(base.length).replace(/^\/+|\/+$/g, "");
+  var seg = rest ? rest.split("/") : [];
+  var q = location.search || "";
+  var files = {
+    "": "home.html",
+    "home": "home.html",
+    "jobs": "jobs.html",
+    "match": "index.html",
+    "insights": "insights.html",
+    "about": "about.html",
+    "report": "report.html",
+    "feedback": "feedback.html"
+  };
+  var target;
+  if (seg[0] === "jobs" && seg.length > 1) {
+    var id = seg[1];
+    try { id = decodeURIComponent(id); } catch (e) {}
+    target = base + "job.html?id=" + encodeURIComponent(id) + (q ? "&" + q.slice(1) : "");
+  } else if (seg.length && Object.prototype.hasOwnProperty.call(files, seg[0])) {
+    target = base + files[seg[0]] + q;
+  } else {
+    target = base + "home.html" + q;
+  }
+  var link = document.getElementById("fallback");
+  if (link) link.href = target;
+  location.replace(target);
+})();
+</script>
+</head>
+<body>
+<p>Opening Job Radar. <a id="fallback" href="home.html">Continue</a>.</p>
+</body>
+</html>
