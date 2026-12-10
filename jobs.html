@@ -119,14 +119,17 @@ function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.cl
 // A number next to a filter has to be the number of jobs you would see if you
 // ticked it, so it is counted with every other active filter applied.
 function counts(key){
-  const m = new Map();
+  // Count each value on its own, with the other filters applied and this value
+  // added to its group: that is exactly what ticking it would show.
+  const vals = new Set();
   JOBS.forEach(j => {
     const v = j[key];
     if (v === undefined || v === null || v === "") return;
-    if (!passes(j, { key: key, value: v })) return;
-    m.set(v, (m.get(v) || 0) + 1);
+    vals.add(v);
   });
-  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  const out = [];
+  vals.forEach(v => { out.push([v, JOBS.filter(j => passes(j, { key: key, value: v })).length]); });
+  return out.sort((a, b) => b[1] - a[1]);
 }
 function buildGroup(host, key, set){
   host.innerHTML = "";
