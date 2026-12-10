@@ -1,7 +1,22 @@
 {
   "builds": [
+    { "src": "home.html", "use": "@vercel/static" },
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "feedback.html", "use": "@vercel/static" },
-    { "src": "report.html", "use": "@vercel/static" }
+    { "src": "report.html", "use": "@vercel/static" },
+    { "src": "jobs.html", "use": "@vercel/static" },
+    { "src": "job.html", "use": "@vercel/static" },
+    { "src": "insights.html", "use": "@vercel/static" },
+    { "src": "about.html", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "data/**", "use": "@vercel/static" }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/home.html" },
+    { "source": "/jobs", "destination": "/jobs.html" },
+    { "source": "/jobs/(.*)", "destination": "/job.html" },
+    { "source": "/insights", "destination": "/insights.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/match", "destination": "/index.html" }
   ]
 }
