@@ -1432,8 +1432,8 @@ render();
    Self-contained: builds its own UI, so the page markup stays untouched.
    Nothing is stored unless someone signs in. */
 (function () {
-  var SB_URL = "SUPABASE_URL_PLACEHOLDER";
-  var SB_KEY = "SUPABASE_ANON_KEY_PLACEHOLDER";
+  var SB_URL = "https://fslwfvmlvvobewqpnodt.supabase.co";
+  var SB_KEY = "sb_publishable_zh_hngKiyoTBg-edwGaPTw_PGTW4Smy";
   var SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
   var configured = SB_URL.indexOf("PLACEHOLDER") < 0 && SB_KEY.indexOf("PLACEHOLDER") < 0;
 
