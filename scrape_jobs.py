@@ -1956,6 +1956,8 @@ render();
     var a = t && t.closest ? t.closest("a.apply") : null;
     if (a) post("apply");
   }, true);
+  // Figures include a one-time import (2026-12-10) of events already recorded in PostHog
+  // before on-page counting started; see public.stats_baseline in Supabase.
   fetch(sb.url + "/rest/v1/rpc/public_stats", {
     method: "POST",
     headers: { apikey: sb.key, Authorization: "Bearer " + sb.key, "Content-Type": "application/json" },
