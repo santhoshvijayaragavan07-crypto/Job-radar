@@ -875,7 +875,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
     <p class="live-strip" id="live-strip" hidden></p>
     <div class="cta-row">
       <a class="cta" href="#matcher">Match my resume</a>
-      <a class="cta ghost" href="#jobs">Browse all jobs</a>
+      <a class="cta ghost" href="jobs.html">Browse all jobs</a>
     </div>
   </div>
 </header>
