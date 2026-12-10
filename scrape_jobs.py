@@ -866,7 +866,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   <div class="hero-in">
     <span class="eyebrow">Updated daily &middot; LinkedIn, Indeed + company career pages</span>
     <h1>Entry-level jobs in every field, ranked for fresher fit.</h1>
-    <p>Job Radar collects the newest fresher openings across software, data, electronics, mechanical, civil, electrical, marketing, business, content, HR and QA, in Chennai, Bengaluru, Coimbatore and remote India, then scores each one so the best matches surface first.</p>
+    <p>Job Radar collects the newest fresher openings across software, data, electronics, mechanical, civil, electrical, marketing, business, content, HR, QA, finance, sales, design, operations and support, in Chennai, Bengaluru, Coimbatore and remote India, then scores each one so the best matches surface first.</p>
     <div class="hero-stats">
       <div class="hs"><b id="total">0</b><span>open roles</span></div>
       <div class="hs"><b id="hot">0</b><span>hot matches</span></div>
@@ -975,7 +975,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
   <section class="about" id="about" aria-label="About">
     <h2>About Job Radar</h2>
-    <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn, Indeed and companies' own career pages for eleven fields, from electronics to marketing, and rebuilds this page. Nothing here is paid for: free sources, free hosting, and no accounts.</p>
+    <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn, Indeed and companies' own career pages for sixteen fields, from electronics to marketing, and rebuilds this page. Nothing here is paid for: free sources, free hosting, and no accounts.</p>
     <p>Scores run from 0 to 99 and are about being fresher-friendly, not about any one field: Hot (80+) means the title or description reads like an entry-level role with recognisable skills; Good (49-79) is worth a look; Maybe covers everything else. Which field suits you is decided by your resume, through the matcher above, not by the score.</p>
     <p>Found a bug, or a field that is missing? <a href="feedback.html">Use the feedback page</a>.</p>
   </section>
