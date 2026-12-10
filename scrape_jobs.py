@@ -1,5 +1,5 @@
 """
-Job Radar - daily job collector and ranker for ECE freshers.
+Job Radar - daily job collector and ranker for freshers in every field.
 Runs once a day via GitHub Actions, or manually with: python scrape_jobs.py
 Outputs: index.html (dashboard), jobs.csv, data/jobs.json
 """
@@ -14,14 +14,22 @@ import pandas as pd
 from jobspy import scrape_jobs
 
 # ------------------- EDIT YOUR SEARCH HERE -------------------
-# The roles you want. Add or remove terms freely.
-ROLE_TERMS = [
-    "embedded engineer",
-    "VLSI engineer",
-    "electronics engineer",
-    "hardware engineer fresher",
-    "CAE engineer",
-]
+# Every field the site covers, with the search terms that feed it.
+# The field name becomes a filter chip on the page. Add or remove freely.
+FIELD_TERMS = {
+    "Electronics": ["embedded engineer", "VLSI engineer", "electronics engineer",
+                    "hardware engineer fresher", "CAE engineer"],
+    "Software": ["software developer fresher", "full stack developer fresher"],
+    "Data": ["data analyst fresher"],
+    "Mechanical": ["mechanical design engineer fresher"],
+    "Civil": ["civil engineer fresher"],
+    "Electrical": ["electrical engineer fresher"],
+    "Marketing": ["digital marketing fresher"],
+    "Business": ["business analyst fresher"],
+    "Content": ["content writer fresher"],
+    "HR": ["hr recruiter fresher"],
+    "QA": ["qa engineer fresher"],
+}
 
 # The cities you can work in.
 LOCATIONS = ["Chennai", "Bengaluru", "Coimbatore"]
@@ -31,30 +39,13 @@ LOCATIONS = ["Chennai", "Bengaluru", "Coimbatore"]
 SITES = ["indeed", "linkedin"]
 
 # How many results to pull per search (higher = slower, more jobs)
-RESULTS_WANTED = 15
+RESULTS_WANTED = 12
 
 # Only keep jobs posted in the last N hours (168 = 1 week)
 HOURS_OLD = 168
 # --------------------------------------------------------------
 
-# Core ECE words. One of these must be in the job TITLE for a top score.
-CORE_ECE = {
-    "embedded": 22, "firmware": 22, "vlsi": 22, "asic": 22, "fpga": 20,
-    "rtl": 20, "physical design": 20, "dft": 16, "soc": 14,
-    "electronics": 18, "semiconductor": 18, "analog": 16, "pcb": 16,
-    "cae": 20, "fea": 20, "ansys": 18, "hypermesh": 18,
-    "iot": 14, "circuit": 12, "hardware": 14, "layout": 14,
-    "verification": 14, "validation": 10,
-}
-
-# Supporting words. Nice to see, but not enough on their own.
-SUPPORT = {
-    "design engineer": 8, "test engineer": 8, "ece": 10, "electrical": 8,
-    "instrumentation": 10, "automation": 8, "robotics": 10,
-    "trainee engineer": 10,
-}
-
-# Points added when the job looks fresher-friendly
+# Points for looking like a fresher job, whatever the field.
 FRESHER_KEYWORDS = {
     "fresher": 30, "freshers": 30, "entry level": 25, "entry-level": 25,
     "trainee": 25, "graduate": 20, "graduates": 20, "junior": 15,
@@ -70,26 +61,56 @@ SENIOR_KEYWORDS = {
     "7+": -40, "8+": -45, "10+": -60, "12+": -60,
 }
 
-# Jobs that are not core ECE. Heavy negatives keep them off the top.
-OFF_TRACK = {
-    "cloud": -35, "devops": -35, "desktop support": -45, "it support": -45,
-    "helpdesk": -45, "full stack": -30, "full-stack": -30, "java": -25,
-    "python developer": -25, "data analyst": -30, "data scientist": -30,
-    "sales": -40, "marketing": -40, "recruiter": -45, "customer": -35,
-    "support engineer": -35, "software support": -40, "web developer": -25,
-    "frontend": -25, "backend": -25, "android": -20, "business analyst": -35,
-    "accountant": -50, "hr ": -40,
-}
+# No field gets a head start. A job earns points for being fresher-friendly
+# and for naming skills we recognise, whichever field it is in. Which field
+# suits a person is decided by their resume, not by this score.
+BASE_POINTS = 4
 
 # Skills we recognise on a posting (matched against title + description).
 SKILL_TAGS = [
+    # engineering and electronics
     "Embedded C", "C++", "Python", "Verilog", "VHDL", "SystemVerilog",
     "UVM", "FPGA", "ASIC", "RTL Design", "MATLAB", "Simulink", "ANSYS",
     "HyperMesh", "OptiStruct", "FEA", "CFD", "IoT", "PCB Design",
     "Altium", "KiCad", "RTOS", "FreeRTOS", "Linux", "CAN", "I2C", "SPI",
     "UART", "ARM", "Microcontrollers", "STM32", "Arduino", "LabVIEW",
     "AutoCAD", "SolidWorks", "CREO", "CATIA", "PLC", "SCADA",
-    "Signal Processing", "Antenna", "RF",
+    "Signal Processing", "Antenna", "RF", "Power Electronics", "VLSI",
+    "Analog Design", "Circuit Design", "Sensors", "Robotics", "Firmware",
+    # software and data
+    "Java", "JavaScript", "TypeScript", "React", "Node.js", "Django",
+    "Flask", "FastAPI", "SQL", "MongoDB", "PostgreSQL", "MySQL",
+    "REST API", "Git", "Docker", "Kubernetes", "AWS", "Azure", "GCP",
+    "HTML", "CSS", "Pandas", "NumPy", "scikit-learn", "TensorFlow",
+    "PyTorch", "OpenCV", "Machine Learning", "Deep Learning", "NLP",
+    "Data Analysis", "Power BI", "Tableau", "Excel", "Statistics",
+    "Selenium", "Manual Testing", "API Testing", "Postman", "JIRA",
+    "Agile", "Scrum", "Data Structures", "OOP", "DBMS", "Networking",
+    "Cyber Security", "Flutter", "React Native", "Kotlin", "PHP",
+    # mechanical, civil, electrical
+    "Fusion 360", "NX CAD", "Mastercam", "CNC", "GD&T", "Six Sigma",
+    "Lean Manufacturing", "HVAC", "Thermodynamics", "Production Planning",
+    "Quality Control", "Supply Chain", "Procurement", "Inventory",
+    "Revit", "STAAD Pro", "ETABS", "Quantity Surveying", "Surveying",
+    "Site Supervision", "Construction Management", "Estimation",
+    "Project Management", "MS Project", "Primavera", "Power Systems",
+    "Switchgear", "Substation", "ETAP", "Electrical Design", "Wiring",
+    # marketing, content, business, HR, finance, support
+    "SEO", "Google Analytics", "Google Ads", "Social Media Marketing",
+    "Content Writing", "Copywriting", "Blogging", "WordPress", "Canva",
+    "Photoshop", "Illustrator", "Premiere Pro", "Figma", "Email Marketing",
+    "CRM", "Salesforce", "HubSpot", "Market Research", "Branding",
+    "Lead Generation", "Digital Marketing", "Customer Service",
+    "Customer Support", "Zendesk", "Business Analysis",
+    "Requirement Gathering", "Stakeholder Management", "Wireframing",
+    "Product Management", "Forecasting", "MS Office", "PowerPoint",
+    "Google Sheets", "VLOOKUP", "Pivot Tables", "Data Visualization",
+    "Recruitment", "Talent Acquisition", "Sourcing", "Screening",
+    "Onboarding", "Payroll", "HRMS", "Employee Engagement",
+    "Accounting", "Tally", "GST", "Taxation", "Bookkeeping",
+    "Financial Analysis", "SAP", "Audit", "Invoicing", "ERP",
+    "Communication", "Teamwork", "Problem Solving", "Leadership",
+    "Presentation", "Documentation", "Research", "Negotiation",
 ]
 
 JOB_TYPES = {
@@ -100,25 +121,20 @@ JOB_TYPES = {
 
 
 def score_job(title, summary=""):
-    """Raw points for fresher-ECE fit. No core ECE word in the title = capped low."""
+    """Raw points for fresher fit, in any field. No category bonus, no category penalty."""
     t = str(title).lower()
     s400 = str(summary or "")[:400].lower()
-    core = sum(p for w, p in CORE_ECE.items() if w in t)
-    support = sum(p for w, p in SUPPORT.items() if w in t)
     fresh = sum(p for w, p in FRESHER_KEYWORDS.items() if w in t or w in s400)
     senior = sum(p for w, p in SENIOR_KEYWORDS.items() if w in t)
-    off = sum(p for w, p in OFF_TRACK.items() if w in t)
-    raw = core + support + fresh + senior + off
-    if core == 0:
-        raw = min(raw, 18)
-    return raw
+    skills = len(find_skills(title, summary))
+    return BASE_POINTS + fresh + senior + min(12, 3 * skills)
 
 
 def display_score(raw):
     """Turn raw points into a friendly 0-99 score for the dashboard."""
     if raw <= 0:
         return 5
-    return min(99, round(100 * min(1.0, raw / 55) ** 0.7))
+    return min(99, round(100 * min(1.0, raw / 60) ** 0.7))
 
 
 def tier(score):
@@ -151,10 +167,16 @@ def safe_str(v):
 
 
 def find_skills(title, summary):
+    """Skills named on a posting. Short names need a real word boundary, so
+    'AWS', 'SAP' or 'IoT' do not match inside another word."""
     text = (str(title) + " " + str(summary or "")).lower()
     found = []
     for skill in SKILL_TAGS:
-        if skill.lower() in text:
+        s = skill.lower()
+        if len(s) <= 4:
+            if re.search(r"(?<![a-z0-9+#])" + re.escape(s) + r"(?![a-z0-9+#])", text):
+                found.append(skill)
+        elif s in text:
             found.append(skill)
     return found[:5]
 
@@ -184,26 +206,28 @@ def fmt_salary(row):
 def collect():
     frames = []
     for location in LOCATIONS + ["Remote"]:
-        for term in ROLE_TERMS:
-            for site in SITES:
-                try:
-                    df = scrape_jobs(
-                        site_name=[site],
-                        search_term=term,
-                        location=location,
-                        results_wanted=RESULTS_WANTED,
-                        hours_old=HOURS_OLD,
-                        country_indeed="India",
-                        linkedin_fetch_description=False,
-                        verbose=0,
-                    )
-                    if df is not None and len(df):
-                        df["search_location"] = location
-                        frames.append(df)
-                        print(f"  {site} / {term} / {location}: {len(df)} jobs")
-                except Exception as e:
-                    # One failing site or search must not stop the whole run
-                    print(f"  skipped {site} / {term} / {location}: {type(e).__name__}")
+        for field, terms in FIELD_TERMS.items():
+            for term in terms:
+                for site in SITES:
+                    try:
+                        df = scrape_jobs(
+                            site_name=[site],
+                            search_term=term,
+                            location=location,
+                            results_wanted=RESULTS_WANTED,
+                            hours_old=HOURS_OLD,
+                            country_indeed="India",
+                            linkedin_fetch_description=False,
+                            verbose=0,
+                        )
+                        if df is not None and len(df):
+                            df["search_location"] = location
+                            df["search_field"] = field
+                            frames.append(df)
+                            print(f"  {site} / {term} / {location}: {len(df)} jobs")
+                    except Exception as e:
+                        # One failing site or search must not stop the whole run
+                        print(f"  skipped {site} / {term} / {location}: {type(e).__name__}")
     if not frames:
         return pd.DataFrame()
     all_jobs = pd.concat(frames, ignore_index=True)
@@ -221,6 +245,7 @@ def build_records(df):
             continue
         company = safe_str(row.get("company"))
         area = safe_str(row.get("search_location"))
+        field = safe_str(row.get("search_field")) or "Other"
         location = clean_location(safe_str(row.get("location")))
         url = safe_str(row.get("job_url")) or safe_str(row.get("job_url_direct"))
         date_str = safe_str(row.get("date_posted"))[:10]
@@ -244,6 +269,7 @@ def build_records(df):
             "company": company,
             "location": location,
             "area": area,
+            "field": field,
             "site": safe_str(row.get("site")),
             "url": url,
             "date_posted": date_str,
@@ -266,9 +292,9 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Job Radar - entry-level ECE jobs in Chennai, Bengaluru, Coimbatore and remote India, collected daily and ranked for fresher fit. Built by Santhosh V.">
+<meta name="description" content="Job Radar - entry-level jobs in every field, in Chennai, Bengaluru, Coimbatore and remote India, collected daily and ranked for fresher fit. Built by Santhosh V.">
 <meta name="theme-color" content="#0a66c2">
-<title>Job Radar - Entry-level ECE jobs, ranked daily</title>
+<title>Job Radar - Entry-level jobs in every field, ranked daily</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230a66c2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
 <style>
   :root { --accent: #0a66c2; --accent-dark: #084d94; --ink: #17202b; --ink-2: #5b6470; --line: #e3e7ec;
@@ -413,6 +439,18 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .cta-row .cta{margin-top:0}
 .cta.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .morewrap { text-align: center; margin: 4px 0 26px; }
+  #more { background: var(--card); border: 1px solid var(--line); color: var(--accent); font-weight: 600; font-size: 0.9rem; padding: 11px 22px; border-radius: 10px; cursor: pointer; }
+  #more:hover { border-color: var(--accent); }
+  .tag.fld { background: var(--good-bg); color: var(--accent-dark); }
+  .chip .n { opacity: .6; font-size: .74rem; margin-left: 2px; }
+  .feedback { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 26px 0; }
+  .feedback h2 { font-size: 1.15rem; margin-bottom: 6px; }
+  .feedback p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
+  .feedback details { margin-top: 14px; }
+  .feedback summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+  .feedback iframe { width: 100%; border: 0; margin-top: 14px; border-radius: 10px; background: #fff; }
+  .fbsmall { font-size: 0.78rem; color: #8a94a1; margin-top: 10px; }
 .cta.ghost:hover{background:var(--good-bg);color:var(--accent-dark)}
 </style>
 <script>
@@ -436,7 +474,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       Job Radar
     </a>
     <div class="nav-links">
-      <a href="#matcher">Match</a><a href="#jobs">Jobs</a><a href="#insights">Insights</a><a href="#about">About</a>
+      <a href="#matcher">Match</a><a href="#jobs">Jobs</a><a href="#insights">Insights</a><a href="#feedback">Feedback</a><a href="#about">About</a>
       <span class="updated-pill">Updated __UPDATED_SHORT__</span>
     </div>
   </div>
@@ -445,8 +483,8 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 <header class="hero" id="top">
   <div class="hero-in">
     <span class="eyebrow">Updated daily &middot; LinkedIn + Indeed</span>
-    <h1>Entry-level ECE jobs, ranked for fresher fit.</h1>
-    <p>Job Radar collects the newest embedded, VLSI, electronics, hardware and CAE openings across Chennai, Bengaluru, Coimbatore and remote India, then scores each one so the best matches surface first.</p>
+    <h1>Entry-level jobs in every field, ranked for fresher fit.</h1>
+    <p>Job Radar collects the newest fresher openings across software, data, electronics, mechanical, civil, electrical, marketing, business, content, HR and QA, in Chennai, Bengaluru, Coimbatore and remote India, then scores each one so the best matches surface first.</p>
     <div class="hero-stats">
       <div class="hs"><b id="total">0</b><span>open roles</span></div>
       <div class="hs"><b id="hot">0</b><span>hot matches</span></div>
@@ -506,6 +544,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       <option value="company">Company A-Z</option>
     </select>
   </div>
+  <div class="chiprows" id="field-chips" role="group" aria-label="Filter by field"></div>
   <div class="chiprows" id="fit-chips" role="group" aria-label="Filter by fit">
     <button class="chip active" data-g="fit" data-f="all">All</button>
     <button class="chip" data-g="fit" data-f="hot">Hot</button>
@@ -527,6 +566,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   </div>
   <p id="count" aria-live="polite"></p>
   <section id="list" aria-label="Job listings"></section>
+  <div class="morewrap"><button type="button" id="more" hidden>Show more jobs</button></div>
 
   <section class="insights" id="insights" aria-label="Insights">
     <h2>Insights</h2>
@@ -538,8 +578,18 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
   <section class="about" id="about" aria-label="About">
     <h2>About Job Radar</h2>
-    <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn and Indeed using Python (JobSpy), removes duplicates, filters out senior and unrelated roles, and scores what remains for fresher-ECE fit.</p>
-    <p>Scores run from 0 to 99: Hot (80+) means a strong title match on core ECE skills with fresher-friendly signals; Good (49-79) is worth a look; Maybe covers everything else. Listings always link back to the original source, where you can verify details and apply.</p>
+    <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn and Indeed for eleven fields, from electronics to marketing, and rebuilds this page. Nothing here is paid for: free sources, free hosting, and no accounts.</p>
+    <p>Scores run from 0 to 99 and are about being fresher-friendly, not about any one field: Hot (80+) means the title or description reads like an entry-level role with recognisable skills; Good (49-79) is worth a look; Maybe covers everything else. Which field suits you is decided by your resume, through the matcher above, not by the score.</p>
+    <p>Found a bug, or a field that is missing? Use the feedback form below.</p>
+  </section>
+  <section class="feedback" id="feedback" aria-label="Feedback">
+    <h2>Tell me what to fix</h2>
+    <p>Two lines is enough: what you were looking for, and what Job Radar got wrong. No account, no email address.</p>
+    <details>
+      <summary>Open the feedback form</summary>
+      <iframe title="Job Radar feedback form" src="https://docs.google.com/forms/d/e/1FAIpQLSfoDfpeY44lW9Fu0KlJuNSWEycwtW_YdUahyGyV1CrxSGQVwQ/viewform?embedded=true" loading="lazy" height="640"></iframe>
+    </details>
+    <p class="fbsmall">Answers go to a Google Form that Santhosh owns. Nothing else on the page is sent with them.</p>
   </section>
 </main>
 
@@ -553,7 +603,9 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
 <script>
 const JOBS = __JOBS_JSON__;
-const state = { fit: "all", area: "all", date: "any", sort: "fit", q: "" };
+const state = { fit: "all", area: "all", date: "any", sort: "fit", q: "", field: "all" };
+const PAGE = 40;
+let shown = PAGE;
 const MATCH_MIN = 40;
 const match = { on: false, scores: {} };
 const saved = new Set(JSON.parse(localStorage.getItem("jr-saved") || "[]"));
@@ -611,6 +663,7 @@ function filtered(){
     if (state.fit === "saved" && !saved.has(j.id)) return false;
     if (["hot", "good"].includes(state.fit) && j.tier !== state.fit) return false;
     if (state.area !== "all" && j.area !== state.area) return false;
+    if (state.field !== "all" && (j.field || "Other") !== state.field) return false;
     if (state.date !== "any" && daysAgo(j.date_posted) > parseInt(state.date)) return false;
     if (state.q && !(j.title + " " + j.company + " " + j.skills.join(" ")).toLowerCase().includes(state.q)) return false;
     return true;
@@ -629,7 +682,7 @@ function card(j){
         '<div class="job-title-row"><h3><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + esc(j.title) + "</a></h3></div>" +
         '<div class="company-line">' + esc(j.company) + (j.industry ? " · " + esc(j.industry) : "") + '</div>' +
         '<div class="facts">' + facts + '<span class="ago">' + ago(j.date_posted) + ' · ' + esc(j.site) + "</span></div>" +
-        (j.skills.length ? '<div class="tags">' + j.skills.map(s => '<span class="tag">' + esc(s) + "</span>").join("") + "</div>" : "") +
+        (j.skills.length || j.field ? '<div class="tags">' + (j.field ? '<span class="tag fld">' + esc(j.field) + "</span>" : "") + j.skills.map(s => '<span class="tag">' + esc(s) + "</span>").join("") + '</div>' : "") +
         (j.snippet ? '<p class="snippet" id="snip-' + j.id + '">' + esc(j.snippet) + '…</p>' : "") +
         '<div class="job-actions">' +
           '<a class="apply" href="' + esc(j.url) + '" target="_blank" rel="noopener">Apply</a>' +
@@ -647,24 +700,43 @@ function render(){
   if (JOBS.length === 0) {
     el("count").textContent = "";
     listEl.innerHTML = '<div class="empty"><b>No fresh jobs today.</b><br>New postings land every morning - check back after 6 AM IST.</div>';
+    el("more").hidden = true;
     return;
   }
   const list = filtered();
+  const page = list.slice(0, shown);
   if (match.on) {
-    el("count").textContent = "Showing " + list.length + " jobs that match your resume, out of " + JOBS.length + " scored";
+    el("count").textContent = "Showing " + page.length + " of " + list.length + " jobs that match your resume, out of " + JOBS.length + " scored";
     el("matchbar").hidden = false;
     el("matchbar-text").textContent = "Sorted by how well each job matches your resume. Jobs under " + MATCH_MIN + "% are hidden.";
   } else {
-    el("count").textContent = "Showing " + list.length + " of " + JOBS.length + " jobs";
+    el("count").textContent = "Showing " + page.length + " of " + list.length + " jobs";
     el("matchbar").hidden = true;
   }
-  listEl.innerHTML = list.length ? list.map(card).join("")
+  listEl.innerHTML = page.length ? page.map(card).join("")
     : '<div class="empty">No jobs match these filters. Try widening them.</div>';
+  const more = el("more");
+  if (more) {
+    const left = list.length - page.length;
+    more.hidden = left <= 0;
+    more.textContent = "Show " + Math.min(PAGE, left) + " more jobs";
+  }
 }
+(function buildFieldChips(){
+  const counts = {};
+  JOBS.forEach(j => { const f = j.field || "Other"; counts[f] = (counts[f] || 0) + 1; });
+  const fields = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const box = el("field-chips");
+  if (fields.length < 2) { box.style.display = "none"; return; }
+  box.innerHTML = '<button class="chip active" data-g="field" data-f="all">All fields</button>' +
+    fields.map(f => '<button class="chip" data-g="field" data-f="' + esc(f) + '">' + esc(f) +
+      ' <span class="n">' + counts[f] + '</span></button>').join("");
+})();
 document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
   document.querySelectorAll('.chip[data-g="' + c.dataset.g + '"]').forEach(x => x.classList.remove("active"));
   c.classList.add("active");
   state[c.dataset.g] = c.dataset.f;
+  shown = PAGE;
   render();
 });
 el("list").addEventListener("click", e => {
@@ -676,8 +748,9 @@ el("list").addEventListener("click", e => {
     if (s) { s.classList.toggle("open"); mb.textContent = s.classList.contains("open") ? "Show less" : "Details"; }
   }
 });
-el("search").oninput = e => { state.q = e.target.value.toLowerCase(); render(); };
-el("sort").onchange = e => { state.sort = e.target.value; render(); };
+el("search").oninput = e => { state.q = e.target.value.toLowerCase(); shown = PAGE; render(); };
+el("sort").onchange = e => { state.sort = e.target.value; shown = PAGE; render(); };
+el("more").onclick = () => { shown += PAGE; render(); };
 
 (function drawInsights(){
   const areas = ["Chennai", "Bengaluru", "Coimbatore", "Remote"];
@@ -702,8 +775,8 @@ function setMatchSort(on){
   state.sort = sel.value;
 }
 window.JR_MATCH = {
-  set(scores){ match.on = true; match.scores = scores || {}; setMatchSort(true); render(); },
-  clear(){ match.on = false; match.scores = {}; setMatchSort(false); render(); }
+  set(scores){ match.on = true; match.scores = scores || {}; shown = PAGE; setMatchSort(true); render(); },
+  clear(){ match.on = false; match.scores = {}; shown = PAGE; setMatchSort(false); render(); }
 };
 el("matchbar-off").onclick = () => el("mm-clear").click();
 
@@ -711,7 +784,16 @@ render();
 </script>
 <script id="matcher-script">
 (function(){
-  var SKILLS = ["python","java","javascript","typescript","c","c++","c#","sql","html","css","react","node","django","flask","fastapi","streamlit","pandas","numpy","matplotlib","scikit-learn","sklearn","tensorflow","keras","pytorch","opencv","mediapipe","nlp","computer vision","deep learning","machine learning","data analysis","statistics","excel","power bi","tableau","git","github","docker","kubernetes","linux","aws","azure","gcp","mongodb","postgresql","mysql","sqlite","rest api","json","verilog","vhdl","fpga","arduino","esp8266","esp32","raspberry pi","pcb design","pcb","kicad","fritzing","embedded systems","embedded c","microcontroller","microcontrollers","iot","matlab","simulink","autocad","ltspice","multisim","asic","rf","soldering","communication","teamwork","problem solving","leadership","presentation","documentation","testing","debugging","agile","scrum","research","uart","spi","i2c","rtl","cmos","systemverilog","uvm","sta","dft","arm","stm32","altium","cadence","virtuoso","tcl","perl","bash","dsp","signal processing","digital design","analog","firmware","rtos","freertos","mqtt","modbus","instrumentation","plc","scada","power electronics","vlsi","soc","semiconductor","solidworks","ansys","catia","creo","manufacturing","quality control","calibration","labview","pcb assembly","smt","inspection","troubleshooting","schematics","circuit design","sensors","robotics","embedded","hardware"];
+  var SKILLS = ["python","java","javascript","typescript","c","c++","c#","sql","html","css","react","node","django","flask","fastapi","streamlit","pandas","numpy","matplotlib","scikit-learn","sklearn","tensorflow","keras","pytorch","opencv","mediapipe","nlp","computer vision","deep learning","machine learning","data analysis","statistics","excel","power bi","tableau","git","github","docker","kubernetes","linux","aws","azure","gcp","mongodb","postgresql","mysql","sqlite","rest api","json","verilog","vhdl","fpga","arduino","esp8266","esp32","raspberry pi","pcb design","pcb","kicad","embedded systems","embedded c","microcontroller","microcontrollers","iot","matlab","simulink","autocad","ltspice","multisim","asic","rf","soldering","communication","teamwork","problem solving","leadership","presentation","documentation","testing","debugging","agile","scrum","research","uart","spi","i2c","rtl","cmos","systemverilog","uvm","sta","dft","arm","stm32","altium","cadence","virtuoso","tcl","perl","bash","dsp","signal processing","digital design","analog","firmware","rtos","freertos","mqtt","modbus","instrumentation","plc","scada","power electronics","vlsi","soc","semiconductor","solidworks","ansys","catia","creo","manufacturing","quality control","calibration","labview","smt","inspection","troubleshooting","schematics","circuit design","sensors","robotics","embedded","hardware",
+"seo","google analytics","google ads","social media","social media marketing","content writing","copywriting","blogging","wordpress","canva","photoshop","illustrator","premiere pro","after effects","figma","adobe","email marketing","crm","salesforce","hubspot","zoho","market research","branding","campaigns","digital marketing","marketing","sales","lead generation","customer service","customer support","zendesk","cold calling","negotiation","community management","public relations","event management","video editing","graphic design","design thinking",
+"recruitment","talent acquisition","sourcing","screening","onboarding","payroll","hrms","human resources","interviewing","employee engagement","performance management",
+"accounting","tally","gst","taxation","bookkeeping","financial analysis","financial modelling","sap","audit","invoicing","quickbooks","erp",
+"revit","staad pro","etabs","quantity surveying","construction management","surveying","site supervision","estimation","project management","primavera","ms project",
+"power systems","switchgear","substation","etap","electrical design","transformer","wiring","energy management",
+"fusion 360","nx","mastercam","cnc","gdt","lean","six sigma","thermodynamics","hvac","maintenance","production planning","inventory","supply chain","procurement","logistics","warehouse",
+"manual testing","selenium","test cases","api testing","postman","automation testing","regression testing","qa","jira","confluence","bug reporting",
+"business analysis","requirement gathering","stakeholder management","wireframing","ux","ui design","product management","forecasting","reporting","ms office","powerpoint","google sheets","vlookup","pivot tables","data visualization","data entry","copy editing","proofreading",
+"kotlin","swift","flutter","react native","spring boot","laravel","php","ruby","rust","scala","vba","power query","etl","airflow","spark","hadoop","big data","looker","qlik","cloud","devops","jenkins","terraform","ansible","ci/cd","microservices","graphql","redis","kafka","oop","data structures","algorithms","operating systems","computer networks","dbms","cyber security","penetration testing","networking","ccna","firewall"];
   var STOP = {};
   ("a an the and or of to in for with on at by from as is are was were be been being this that these those it its we you your our their his her they he she i my me our us not no if then than so such can will would should could may might must have has had do does did about into over under between within without across per via using use used more most less least other others same also very just only any all each both few many much some own role job work working experience skills skill year years month months team teams company candidate candidates please apply application position positions looking required require requirements responsibilities responsibility including include includes etc").split(" ");
   for (var i=0;i<STOP.length;i++) STOP[STOP[i]]=1;
