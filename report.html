@@ -119,7 +119,7 @@ window.JR_SB = { url: "https://fslwfvmlvvobewqpnodt.supabase.co", key: "sb_publi
     if (end < 0) { done.push(''); finish(); return; }
     var jobs = JSON.parse(html.slice(i2, end + 1));
     var companies = {};
-    jobs.forEach(function (j) { if (j && j.company) companies[j.company.toLowerCase()] = 1; });
+    jobs.forEach(function (j) { if (j && j.company) companies[j.company] = 1; });
     set('n-roles', jobs.length);
     set('n-companies', Object.keys(companies).length);
     var d = html.match(/Updated (d{1,2} w{3})/);
