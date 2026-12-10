@@ -1,7 +1,7 @@
 """
 Job Radar - daily job collector and ranker for freshers in every field.
 Runs once a day via GitHub Actions, or manually with: python scrape_jobs.py
-Outputs: index.html (dashboard), jobs.csv, data/jobs.json
+Outputs: dashboard.html (dashboard), jobs.csv, data/jobs.json
 """
 
 import hashlib
@@ -1998,9 +1998,9 @@ def main():
             .replace("__JOBS_JSON__", json.dumps(records, ensure_ascii=False))
             .replace("__UPDATED_SHORT__", now.strftime("%d %b"))
             .replace("__UPDATED__", now.strftime("%d %b %Y, %I:%M %p IST")))
-    with open("index.html", "w", encoding="utf-8") as f:
+    with open("dashboard.html", "w", encoding="utf-8") as f:
         f.write(html)
-    print("Dashboard written to index.html")
+    print("Dashboard written to dashboard.html")
 
 
 if __name__ == "__main__":
