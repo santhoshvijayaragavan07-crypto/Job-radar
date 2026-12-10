@@ -634,6 +634,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .hs span { color: var(--ink-2); font-size: 0.8rem; }
   .live-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; font-size: 0.88rem; color: var(--ink-2); }
   .live-strip b { color: var(--ink); font-size: 0.98rem; }
+  .live-bit { white-space: nowrap; }
   .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; margin-right: 6px; box-shadow: 0 0 0 3px rgba(22,163,74,.15); }
   .live-label { font-weight: 600; color: var(--ink); margin-right: 2px; }
   .live-sep { color: #cbd5e1; }
@@ -1969,6 +1970,7 @@ render();
     if (s && s.applies > 0) bits.push("<b>" + s.applies + "</b> " + (s.applies === 1 ? "visit out to apply" : "visits out to apply"));
     var el = document.getElementById("live-strip");
     if (!el || !bits.length) return;
+    bits = bits.map(function (b) { return '<span class="live-bit">' + b + '</span>'; });
     el.innerHTML = '<span class="live-dot"></span><span class="live-label">In use</span>' + bits.join('<span class="live-sep">  ·  </span>');
     el.hidden = false;
   }).catch(function () {});
