@@ -1,26 +1,94 @@
 {
   "builds": [
-    { "src": "index.html", "use": "@vercel/static" },
-    { "src": "home.html", "use": "@vercel/static" },
-    { "src": "jobs.html", "use": "@vercel/static" },
-    { "src": "job.html", "use": "@vercel/static" },
-    { "src": "insights.html", "use": "@vercel/static" },
-    { "src": "about.html", "use": "@vercel/static" },
-    { "src": "report.html", "use": "@vercel/static" },
-    { "src": "feedback.html", "use": "@vercel/static" },
-    { "src": "404.html", "use": "@vercel/static" },
-    { "src": "assets/app.css", "use": "@vercel/static" },
-    { "src": "favicon.svg", "use": "@vercel/static" },
-    { "src": "data/jobs.json", "use": "@vercel/static" }
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "dashboard.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "home.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "jobs.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "job.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "insights.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "about.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "report.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "feedback.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "404.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "assets/app.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "favicon.svg",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "data/jobs.json",
+      "use": "@vercel/static"
+    }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/home.html" },
-    { "source": "/jobs", "destination": "/jobs.html" },
-    { "source": "/jobs/(.*)", "destination": "/job.html" },
-    { "source": "/insights", "destination": "/insights.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/match", "destination": "/index.html" },
-    { "source": "/report", "destination": "/report.html" },
-    { "source": "/feedback", "destination": "/feedback.html" }
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/jobs",
+      "destination": "/jobs.html"
+    },
+    {
+      "source": "/jobs/(.*)",
+      "destination": "/job.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/match",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/report",
+      "destination": "/report.html"
+    },
+    {
+      "source": "/feedback",
+      "destination": "/feedback.html"
+    }
   ]
 }
