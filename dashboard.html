@@ -1086,7 +1086,9 @@ render();
     wrap.id = "jr-auth-wrap";
     wrap.className = "ph-no-capture";   // holds the signed-in email: never autocapture it
     wrap.innerHTML = '<button type="button" id="jr-signin">Sign in</button>';
-    links.appendChild(wrap);
+    // sits beside the brand, not inside the link row, so a phone keeps it on the
+    // top line while the links get their own scrolling row
+    (document.querySelector(".nav-in") || links.parentNode).appendChild(wrap);
     var my = document.createElement("a");
     my.href = "#my-jobs"; my.id = "jr-my-link"; my.textContent = "My Jobs";
     links.insertBefore(my, links.querySelector(".updated-pill") || null);
