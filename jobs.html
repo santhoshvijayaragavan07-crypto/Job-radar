@@ -135,7 +135,8 @@ function counts(key){
 }
 function buildGroup(host, key, set){
   host.innerHTML = "";
-  const top = counts(key).slice(0, 9);
+  // a filter nobody can reach is noise: drop the zero counts
+  const top = counts(key).slice(0, 9).filter(([v, n]) => n > 0 || set.has(v));
   if (key === "type") top.push(["Not stated", JOBS.filter(j => passes(j, { key: "type", value: "Not stated" })).length]);
   top.forEach(([v, n]) => {
     const l = el("label");
