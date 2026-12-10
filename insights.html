@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var b="/";if(/\.github\.io$/.test(location.hostname)){var s=location.pathname.split("/")[1];b=s?"/"+s+"/":"/";}var e=document.createElement("base");e.setAttribute("href",b);document.head.insertBefore(e,document.head.firstChild);})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insights · Job Radar</title>
@@ -149,15 +151,15 @@ footer.site a{color:var(--muted)}
 <body>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/">Job <span>Radar</span></a>
+    <a class="brand" href="home.html">Job <span>Radar</span></a>
     <nav class="main">
-      <a href="/">Home</a>
-      <a href="/jobs">Jobs</a>
-      <a class="on" href="/insights">Insights</a>
-      <a href="/about">About</a>
+      <a href="home.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a class="on" href="insights.html">Insights</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="hright">
-      <a href="/report.html">Usage report</a>
+      <a href="report.html">Usage report</a>
       <a class="btn" id="signin" href="#">Sign in</a>
     </div>
   </div>
@@ -192,7 +194,7 @@ footer.site a{color:var(--muted)}
 </main>
 
 <footer class="site"><div class="wrap">
-  Counted from the same data the Jobs page shows. <a href="/jobs">See the roles</a> · <a href="/about">About</a>
+  Counted from the same data the Jobs page shows. <a href="jobs.html">See the roles</a> · <a href="about.html">About</a>
 </div></footer>
 
 <style>
@@ -226,7 +228,7 @@ function draw(host, rows, limit){
     host.appendChild(d);
   });
 }
-fetch("/data/jobs.json").then(r => r.json()).then(jobs => {
+fetch("data/jobs.json").then(r => r.json()).then(jobs => {
   const cos = new Set(jobs.map(j => j.company)).size;
   const dates = jobs.map(j => j.date_posted).filter(Boolean).sort();
   let when = "today";
