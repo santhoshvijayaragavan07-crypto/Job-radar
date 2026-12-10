@@ -1,13 +1,19 @@
 # Job-radar# Job Radar - Santhosh V
 
-My personal job radar. Every morning it collects fresh ECE jobs (embedded,
-VLSI, electronics, hardware, CAE) in Chennai, Bengaluru, Coimbatore and remote,
-scores them for fresher-fit, and updates my live dashboard.
+A job radar for freshers in every field. Every morning it collects fresh
+entry-level jobs across eleven fields (electronics, software, data, mechanical,
+civil, electrical, marketing, business, content, HR, QA) in Chennai, Bengaluru,
+Coimbatore and remote, scores them for fresher-fit, and updates the live
+dashboard. Anyone can upload their own resume and get the jobs that match it.
 
 ## How it works
 
-- `scrape_jobs.py` collects jobs from Indeed and LinkedIn (via JobSpy),
-  removes duplicates, drops senior roles, and scores each job.
+- `scrape_jobs.py` collects jobs from Indeed and LinkedIn (via JobSpy) for the
+  search terms listed under `FIELD_TERMS`, removes duplicates, drops senior
+  roles, and scores each job for fresher-fit. The score is field-neutral: it
+  rewards fresher-friendly wording and recognisable skills, and gives no field
+  a head start. A full run makes about 128 searches and takes roughly 20-40
+  minutes on GitHub Actions.
 - `.github/workflows/daily.yml` runs the script every day at 6 AM IST
   (GitHub Actions) and saves the new dashboard.
 - `index.html` is the dashboard. It is a plain static page, so any static
@@ -43,9 +49,17 @@ cdnjs.cloudflare.com for PDF uploads (a paste works offline).
 
 ## Make it yours
 
-Edit the marked section at the top of `scrape_jobs.py` to change roles,
-cities, sites or how many jobs it pulls. Commit the change and the next
-daily run uses it.
+Edit the marked section at the top of `scrape_jobs.py` to change fields,
+search terms, cities, sites or how many jobs it pulls. `FIELD_TERMS` maps a
+field name to the search terms that feed it, and the field name becomes a
+filter chip on the page. Commit the change and the next daily run uses it.
+
+## Feedback
+
+The page has a short feedback form at the bottom: what someone was looking for
+and what the site got wrong. It needs no account and asks for no email
+address. Answers go to a Google Form owned by Santhosh, and a linked Google
+Sheet holds the responses.
 
 ## Note
 
