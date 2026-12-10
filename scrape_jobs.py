@@ -33,6 +33,13 @@ FIELD_TERMS = {
     "Content": ["content writer fresher"],
     "HR": ["hr recruiter fresher"],
     "QA": ["qa engineer fresher"],
+    "Finance": ["finance analyst fresher", "accounts executive fresher",
+                "banking operations fresher", "audit associate fresher"],
+    "Sales": ["sales executive fresher", "business development executive fresher"],
+    "Design": ["ui ux designer fresher", "graphic designer fresher"],
+    "Operations": ["operations executive fresher", "supply chain fresher",
+                   "logistics executive fresher"],
+    "Support": ["customer support executive fresher", "technical support fresher"],
 }
 
 # The cities you can work in.
@@ -264,7 +271,11 @@ ATS_WORKABLE_TERMS = ["embedded engineer", "vlsi engineer", "electronics enginee
                       "hardware engineer", "software developer", "full stack developer",
                       "data analyst", "mechanical design engineer", "civil engineer",
                       "electrical engineer", "digital marketing", "business analyst",
-                      "content writer", "hr recruiter", "qa engineer", "graduate trainee"]
+                      "content writer", "hr recruiter", "qa engineer", "graduate trainee",
+                      "finance analyst", "accounts executive", "sales executive",
+                      "business development executive", "ui ux designer",
+                      "graphic designer", "operations executive", "supply chain",
+                      "customer support executive", "recruiter", "graduate engineer trainee"]
 
 ATS_INDIA = ["india", "bengaluru", "bangalore", "hyderabad", "pune", "chennai", "mumbai",
              "gurgaon", "gurugram", "noida", "new delhi", "delhi", "ahmedabad", "kolkata",
@@ -292,6 +303,17 @@ ATS_FIELD_WORDS = {
     "Content": ["content", "writer", "editor", "copywriter", "documentation"],
     "HR": ["hr ", "human resource", "recruit", "talent", "people operations"],
     "QA": ["qa ", "quality assurance", "tester", "testing", "sdet", "automation test"],
+    "Finance": ["finance", "accounting", "accounts payable", "accounts receivable", "audit",
+                "taxation", "bookkeeping", "banking", "investment", "treasury", "payroll",
+                "financial analyst", "credit analyst", "risk analyst"],
+    "Sales": ["sales", "business development", "account executive", "inside sales",
+              "field sales", "channel sales", "pre-sales", "telesales"],
+    "Design": ["designer", "ui designer", "ux", "graphic", "visual design", "product design",
+               "motion graphics", "video editor"],
+    "Operations": ["operations", "supply chain", "logistics", "procurement", "warehouse",
+                   "inventory", "dispatch", "production planning"],
+    "Support": ["customer support", "customer success", "technical support", "helpdesk",
+                "service desk", "call centre", "call center"],
 }
 
 ATS_TAG_RE = re.compile(r"<[^>]+>")
@@ -733,6 +755,10 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 .matchbar button{background:#fff;border:1px solid #f0b79b;color:#8a3413;font:inherit;font-size:.84rem;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer}
 .matchbar button:hover{background:#fff7f2}
 .mmatch{text-align:center;margin-top:4px}
+.mwhy{display:flex;flex-wrap:wrap;gap:4px 8px;margin:6px 0 2px;font-size:.79rem;line-height:1.5}
+.mwhy .yes{color:#0f7a3d;background:#eaf7ef;border:1px solid #c9e9d6;border-radius:6px;padding:1px 7px}
+.mwhy .no{color:#8a3413;background:#fff3ec;border:1px solid #f6d3bf;border-radius:6px;padding:1px 7px}
+.mwhy .lbl{color:#6b7684;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;align-self:center}
 .mmatch b{display:block;font-size:1.02rem;line-height:1.1;color:var(--hot,#c2410c)}
 .mmatch small{font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:#8a94a1;font-weight:700}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -1018,6 +1044,14 @@ function monoStyle(name){
 function monogram(name){
   return '<span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;' + monoStyle(name) + '">' + esc((name || "?").trim().charAt(0).toUpperCase() || "?") + '</span>';
 }
+function whyLine(w){
+  const hit = (w.hit || []).slice(0, 4), miss = (w.missing || []).slice(0, 4);
+  if (!hit.length && !miss.length) return "";
+  let out = '<div class="mwhy">';
+  if (hit.length) out += '<span class="lbl">your resume matches</span><span class="yes">' + esc(hit.join(", ")) + '</span>';
+  if (miss.length) out += '<span class="lbl">asks for</span><span class="no">' + esc(miss.join(", ")) + '</span>';
+  return out + '</div>';
+}
 function toggleSave(id, btn){
   if (accountMode) return;   // signed in: the account client owns the write
   if (saved.has(id)) { saved.delete(id); btn.classList.remove("saved"); btn.textContent = "♡"; btn.setAttribute("aria-label", "Save job"); }
@@ -1065,6 +1099,7 @@ function card(j){
         '<div class="company-line">' + esc(j.company) + (j.industry ? " · " + esc(j.industry) : "") + '</div>' +
         '<div class="facts">' + facts + '<span class="ago">' + ago(j.date_posted) + ' · ' + esc(j.site) + "</span></div>" +
         (j.skills.length || j.field ? '<div class="tags">' + (j.field ? '<span class="tag fld">' + esc(j.field) + "</span>" : "") + j.skills.map(s => '<span class="tag">' + esc(s) + "</span>").join("") + '</div>' : "") +
+        (match.on && window.JR_WHY && window.JR_WHY[j.id] ? whyLine(window.JR_WHY[j.id]) : "") +
         (j.snippet ? '<p class="snippet" id="snip-' + j.id + '">' + esc(j.snippet) + '…</p>' : "") +
         '<div class="job-actions">' +
           '<a class="apply" href="' + esc(j.url) + '" target="_blank" rel="noopener">Apply</a>' +
@@ -1162,7 +1197,7 @@ function setMatchSort(on){
 }
 window.JR_MATCH = {
   set(scores){ match.on = true; match.scores = scores || {}; shown = PAGE; setMatchSort(true); render(); },
-  clear(){ match.on = false; match.scores = {}; shown = PAGE; setMatchSort(false); render(); }
+  clear(){ match.on = false; match.scores = {}; window.JR_WHY = {}; shown = PAGE; setMatchSort(false); render(); }
 };
 el("matchbar-off").onclick = () => el("mm-clear").click();
 
@@ -1271,7 +1306,7 @@ render();
       var tcov = titleCoverage(j.title, rset, rlow);
       var score = Math.round(100 * (0.45*scov + 0.30*tcov + 0.25*Math.min(1, word/0.35)));
       scores[j.id] = score;
-      rows.push({ id: j.id, score: score, missing: missing });
+      rows.push({ id: j.id, score: score, hit: hit, missing: missing });
     }
     rows.sort(function(a,b){ return b.score - a.score; });
     // skills the strongest matches ask for that the resume does not show
@@ -1389,6 +1424,8 @@ render();
       if (window.JR_MATCH) window.JR_MATCH.clear();
       return;
     }
+    window.JR_WHY = {};
+    for (var q = 0; q < res.rows.length; q++) { var rr = res.rows[q]; window.JR_WHY[rr.id] = { hit: rr.hit || [], missing: rr.missing || [] }; }
     if (window.JR_MATCH) window.JR_MATCH.set(res.scores);
     if (window.posthog && window.posthog.capture) {
       window.posthog.capture("resume_matched", { jobs_matched: matched, skills_found: res.resumeSkills.length, words_read: words });
