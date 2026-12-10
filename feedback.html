@@ -138,7 +138,7 @@
       <p class="note" id="fb-note">No account, no tracking of who you are.</p>
     </div>
     <p class="err" id="fb-err" hidden></p>
-    <div class="hp"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <div class="hp" aria-hidden="true"><label for="jr-hp">Leave this empty</label><input type="text" id="jr-hp" name="jr-hp" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
   </form>
 
   <div class="card done" id="fb-done" hidden>
@@ -213,7 +213,8 @@ function sendToSupabase(data) {
 
 document.getElementById("fb-form").addEventListener("submit", function (ev) {
   ev.preventDefault();
-  if (document.getElementById("website").value) return; // bot
+  var hpField = document.getElementById("jr-hp");
+  if (hpField && hpField.value) { showError("That did not send. Please reload the page and try once more."); return; } // bot
   var btn = document.getElementById("fb-send");
   var err = document.getElementById("fb-err");
   err.hidden = true;
