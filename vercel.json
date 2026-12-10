@@ -1,4 +1,18 @@
 {
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "home.html", "use": "@vercel/static" },
+    { "src": "jobs.html", "use": "@vercel/static" },
+    { "src": "job.html", "use": "@vercel/static" },
+    { "src": "insights.html", "use": "@vercel/static" },
+    { "src": "about.html", "use": "@vercel/static" },
+    { "src": "report.html", "use": "@vercel/static" },
+    { "src": "feedback.html", "use": "@vercel/static" },
+    { "src": "404.html", "use": "@vercel/static" },
+    { "src": "assets/app.css", "use": "@vercel/static" },
+    { "src": "favicon.svg", "use": "@vercel/static" },
+    { "src": "data/jobs.json", "use": "@vercel/static" }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/home.html" },
     { "source": "/jobs", "destination": "/jobs.html" },
