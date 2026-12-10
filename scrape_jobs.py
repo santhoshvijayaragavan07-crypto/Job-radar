@@ -2217,7 +2217,7 @@ render();
     if (s && s.applies > 0) bits.push("<b>" + s.applies + "</b> " + (s.applies === 1 ? "visit out to apply" : "visits out to apply"));
     var el = document.getElementById("live-strip");
     if (!el || !bits.length) return;
-    bits = bits.map(function (b, i) { return (i ? '<span class="live-sep">·</span> ' : '') + '<span class="live-bit">' + b + '</span>'; });
+    bits = bits.map(function (b) { return '<span class="live-bit">' + b + '</span>'; });
     el.innerHTML = '<span class="live-dot"></span><span class="live-label">In use</span>' + bits.join('');
     el.hidden = false;
   }).catch(function () {});
