@@ -782,6 +782,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   #field-chips .chip-label { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); opacity: .7; margin-right: 2px; }
   #field-chips .chip { padding: 6px 13px; font-size: .8rem; line-height: 1.15; }
   #field-chips .chip .n { opacity: .5; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  #field-chips .chip-note { flex-basis: 100%; font-size: .72rem; color: var(--ink-2); opacity: .6; margin-top: 2px; }
   .feedback { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 6px 0 26px; }
   .feedback h2 { font-size: 1.15rem; margin-bottom: 6px; }
   .feedback p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
@@ -1212,6 +1213,10 @@ function buildFieldChips() {
       '<button type="button" class="chip' + (c.on ? " active" : "") + '" data-key="' + esc(c.key) +
       '" aria-pressed="' + (c.on ? "true" : "false") + '">' + esc(c.label) +
       (!c.on && c.count > 0 ? ' <span class="n">' + c.count + '</span>' : '') + '</button>').join("");
+  const note = document.createElement("span");
+  note.className = "chip-note";
+  note.textContent = "Each number is how many jobs you would see with that chip added.";
+  box.appendChild(note);
   box.querySelectorAll("button.chip").forEach(b => {
     b.onclick = () => {
       if (b.dataset.clear) { state.terms = []; state.fields = []; }
