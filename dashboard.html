@@ -64,6 +64,16 @@
   #search { flex: 1; min-width: 180px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; font-size: 0.92rem; color: var(--ink); background: #fbfcfd; }
   #sort { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; font-size: 0.88rem; color: var(--ink); background: #fbfcfd; }
   .chiprows { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  /* On a phone the three lower filter rows used to stack several rows deep
+     before the first job. They scroll sideways now, and the field chips get a
+     little tighter so the list starts much nearer the top. */
+  @media (max-width: 560px) {
+    #fit-chips, #area-chips, #date-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    #fit-chips::-webkit-scrollbar, #area-chips::-webkit-scrollbar, #date-chips::-webkit-scrollbar { display: none; }
+    #fit-chips > *, #area-chips > *, #date-chips > * { flex: 0 0 auto; }
+    #field-chips { gap: 6px; }
+    #field-chips .chip { padding: 5px 10px; font-size: .78rem; }
+  }
   .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 7px 15px; font-size: 0.82rem; cursor: pointer; transition: all .15s; }
   .chip:hover { border-color: var(--accent); color: var(--accent); }
   .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
