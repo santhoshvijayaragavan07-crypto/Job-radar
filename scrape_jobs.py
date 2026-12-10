@@ -1544,6 +1544,10 @@ render();
     + "#jr-auth-card .go[disabled]{opacity:.6;cursor:default}"
     + "#jr-auth-card .close{background:none;border:0;color:#8a94a1;font-size:.82rem;cursor:pointer;margin-top:10px;padding:0}"
     + "#jr-auth-msg{font-size:.82rem;color:#b42318;min-height:1em;margin-bottom:8px}"
+    + ".jr-sent{font-size:.82rem;color:#15803d;margin:2px 0 6px}"
+    + ".jr-big{font-size:1.05rem;font-weight:700;line-height:1.35;color:#0f172a;margin:6px 0 8px}"
+    + ".jr-linkword{color:#15803d;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}"
+    + ".jr-sub{font-size:.78rem;color:#5a6572;line-height:1.45}"
     + ".jr-state{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;"
     + "padding:3px 9px;border-radius:999px;margin-left:8px}"
     + ".jr-state.saved{background:#eef5fd;color:#084d94}.jr-state.applied{background:#ecfdf3;color:#15803d}"
@@ -1643,9 +1647,13 @@ render();
         byId("jr-send").disabled = false;
         if (r.error) { msg(r.error.message); return; }
         byId("jr-email").value = "";
-        byId("jr-auth-msg").style.color = "#15803d";
-        byId("jr-auth-msg").textContent = "Link sent to " + email
-          + ". Open it in this browser and you are signed in. It can take a minute, and check spam the first time.";
+        var safeMail = String(email).replace(/[&<>"]/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+        });
+        byId("jr-auth-msg").innerHTML =
+          '<div class="jr-sent">Mail sent to <b>' + safeMail + '</b></div>'
+          + '<div class="jr-big">Open that mail and click the <span class="jr-linkword">link</span> inside it.</div>'
+          + '<div class="jr-sub">The link is in the email, not on this page. Clicking it signs you in, so there is no code to type. It can take a minute to arrive. If you do not see it, check the spam or promotions folder.</div>';
       });
     });
   }
