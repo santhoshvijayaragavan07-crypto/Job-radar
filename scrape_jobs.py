@@ -258,7 +258,7 @@ def build_records(df):
         if raw < 5:
             continue  # senior and off-track roles are dropped
         score = display_score(raw)
-        snippet = re.sub(r"\s+", " ", summary).strip()[:280]
+        snippet = re.sub(r"\s+", " ", summary).strip()[:200]
         jtype = JOB_TYPES.get(safe_str(row.get("job_type")).lower(), "")
         logo = safe_str(row.get("company_logo"))
         if not logo.startswith("http"):
