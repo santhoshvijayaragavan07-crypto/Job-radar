@@ -11,10 +11,11 @@ the script exits cleanly and the daily job carries on.
 Environment:
   SUPABASE_URL          https://<ref>.supabase.co
   SUPABASE_SERVICE_KEY  service_role key (never the publishable key)
-  SMTP_HOST             default smtp.gmail.com
+  SMTP_HOST             default smtp.gmail.com (smtp-relay.brevo.com now)
   SMTP_PORT             default 587
-  SMTP_USER             the Job Radar mailbox address
-  SMTP_PASS             its app password
+  SMTP_USER             the relay SMTP login
+  SMTP_PASS             the relay SMTP key
+  ALERTS_FROM_EMAIL     verified sender address, defaults to SMTP_USER
   ALERTS_FROM_NAME      default "Job Radar"
 """
 
@@ -109,10 +110,13 @@ def send_mail(to_addr, lines):
     user = os.environ["SMTP_USER"]
     password = os.environ["SMTP_PASS"]
     name = os.environ.get("ALERTS_FROM_NAME", "Job Radar")
+    # A relay logs in with its own SMTP login but only lets a verified sender
+    # address appear in From, so the two are separate values.
+    from_addr = os.environ.get("ALERTS_FROM_EMAIL") or user
 
     msg = EmailMessage()
     msg["Subject"] = lines[0]
-    msg["From"] = "%s <%s>" % (name, user)
+    msg["From"] = "%s <%s>" % (name, from_addr)
     msg["To"] = to_addr
     msg.set_content("\n".join(lines[1:]))
 
