@@ -622,7 +622,19 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 0.88rem; }
   .nav-links a:hover { color: var(--accent); }
   .updated-pill { background: var(--good-bg); color: var(--accent-dark); font-size: 0.74rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
-  @media (max-width: 560px) { .nav-links a { display: none; } }
+  .brand { white-space: nowrap; }
+  /* On a phone the links used to vanish, which left no way to reach Jobs,
+     Insights, Feedback or About at all. They now sit on their own row that
+     scrolls sideways if it has to. */
+  @media (max-width: 560px) {
+    .nav-in { flex-wrap: wrap; row-gap: 0; padding: 10px 16px 0; }
+    .nav-links { order: 3; width: 100%; margin: 8px 0 0; gap: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { display: inline-block; font-size: 0.86rem; white-space: nowrap; padding-bottom: 8px; }
+    .nav-links .updated-pill { display: none; }
+    #jr-auth-wrap { margin-left: auto; }
+    #jr-auth-wrap #jr-signin { white-space: nowrap; padding: 8px 13px; font-size: 0.82rem; }
+  }
 
   .hero { background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
   .hero-in { max-width: 1020px; margin: 0 auto; padding: 52px 18px 40px; }
