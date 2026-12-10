@@ -694,6 +694,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 #matcher .mmlvl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 2px}
 #matcher .mmlvl .mmlvlab{font-size:.83rem;color:var(--ink-2);margin-right:2px}
 #matcher .mmlvl .chip{padding:6px 13px;font-size:.79rem}
+#matcher #mm-level .chip.active{background:var(--accent,#0a66c2) !important;border-color:var(--accent,#0a66c2) !important;color:#fff !important;font-weight:600}
 #matcher input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 #matcher .mmfname{margin:0;color:var(--ink-2,#5b6470);font-size:.85rem}
 #matcher .mmfname b{color:var(--ink,#17202b)}
@@ -772,7 +773,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
 <header class="hero" id="top">
   <div class="hero-in">
-    <span class="eyebrow">Updated daily &middot; LinkedIn + Indeed</span>
+    <span class="eyebrow">Updated daily &middot; LinkedIn, Indeed + company career pages</span>
     <h1>Entry-level jobs in every field, ranked for fresher fit.</h1>
     <p>Job Radar collects the newest fresher openings across software, data, electronics, mechanical, civil, electrical, marketing, business, content, HR and QA, in Chennai, Bengaluru, Coimbatore and remote India, then scores each one so the best matches surface first.</p>
     <div class="hero-stats">
@@ -885,7 +886,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
   <section class="about" id="about" aria-label="About">
     <h2>About Job Radar</h2>
-    <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn and Indeed for eleven fields, from electronics to marketing, and rebuilds this page. Nothing here is paid for: free sources, free hosting, and no accounts.</p>
+    <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn, Indeed and companies' own career pages for eleven fields, from electronics to marketing, and rebuilds this page. Nothing here is paid for: free sources, free hosting, and no accounts.</p>
     <p>Scores run from 0 to 99 and are about being fresher-friendly, not about any one field: Hot (80+) means the title or description reads like an entry-level role with recognisable skills; Good (49-79) is worth a look; Maybe covers everything else. Which field suits you is decided by your resume, through the matcher above, not by the score.</p>
     <p>Found a bug, or a field that is missing? Use the feedback form below.</p>
   </section>
@@ -893,7 +894,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
 <footer>
   <div class="foot-in">
-    Sources: LinkedIn and Indeed. All job listings belong to their original posters - verify the role, salary and company on the source site before applying. Salary and job type are shown only when the listing itself provides them.<br>
+    Sources: LinkedIn, Indeed, and the public job boards of Greenhouse, Lever, Ashby, SmartRecruiters and Workable that companies publish for their own careers pages. All job listings belong to their original posters - verify the role, salary and company on the source site before applying. Salary and job type are shown only when the listing itself provides them.<br>
     Last refreshed __UPDATED__. Built with Python, JobSpy, pandas and GitHub Actions.<br>
     Anonymous usage analytics with PostHog: page views, clicks, referrer, device type and approximate city. No names or contact details, and a resume you upload is read in your browser and never sent anywhere.
   </div>
