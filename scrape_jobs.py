@@ -1095,6 +1095,321 @@ render();
 })();
 </script>
 
+<script id="jr-auth">
+/* Job Radar accounts: email one-time-code sign-in, saved and applied jobs.
+   Self-contained: builds its own UI, so the page markup stays untouched.
+   Nothing is stored unless someone signs in. */
+(function () {
+  var SB_URL = "SUPABASE_URL_PLACEHOLDER";
+  var SB_KEY = "SUPABASE_ANON_KEY_PLACEHOLDER";
+  var SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+  var configured = SB_URL.indexOf("PLACEHOLDER") < 0 && SB_KEY.indexOf("PLACEHOLDER") < 0;
+
+  var sb = null, user = null, mine = {};   // job_id -> {state, applied_at}
+  var byId = function (id) { return document.getElementById(id); };
+
+  var CSS = ""
+    + "#jr-auth-wrap{display:flex;gap:10px;align-items:center}"
+    + "#jr-auth-wrap button{background:none;border:1px solid var(--line,#e3e7ec);color:var(--ink-2,#5b6470);"
+    + "border-radius:9px;padding:7px 13px;font-size:.85rem;font-weight:600;cursor:pointer}"
+    + "#jr-auth-wrap button:hover{border-color:var(--accent,#0a66c2);color:var(--accent,#0a66c2)}"
+    + "#jr-auth-wrap .who{font-size:.8rem;color:var(--ink-2,#5b6470);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+    + "#jr-auth-panel{position:fixed;inset:0;background:#17202b66;display:none;align-items:center;justify-content:center;z-index:200;padding:18px}"
+    + "#jr-auth-panel.on{display:flex}"
+    + "#jr-auth-card{background:#fff;border-radius:14px;max-width:400px;width:100%;padding:24px;box-shadow:0 18px 50px #17202b33}"
+    + "#jr-auth-card h3{font-size:1.1rem;margin-bottom:8px}"
+    + "#jr-auth-card p{font-size:.86rem;color:#5b6470;line-height:1.5;margin-bottom:12px}"
+    + "#jr-auth-card input{width:100%;border:1px solid #e3e7ec;border-radius:9px;padding:11px 13px;font-size:.92rem;margin-bottom:10px}"
+    + "#jr-auth-card .go{width:100%;background:#0a66c2;color:#fff;border:0;border-radius:9px;padding:11px;font-weight:600;font-size:.92rem;cursor:pointer}"
+    + "#jr-auth-card .go[disabled]{opacity:.6;cursor:default}"
+    + "#jr-auth-card .close{background:none;border:0;color:#8a94a1;font-size:.82rem;cursor:pointer;margin-top:10px;padding:0}"
+    + "#jr-auth-msg{font-size:.82rem;color:#b42318;min-height:1em;margin-bottom:8px}"
+    + ".jr-state{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;"
+    + "padding:3px 9px;border-radius:999px;margin-left:8px}"
+    + ".jr-state.saved{background:#eef5fd;color:#084d94}.jr-state.applied{background:#ecfdf3;color:#15803d}"
+    + ".jr-apply-btn{background:none;border:0;color:#0a66c2;font-size:.83rem;font-weight:600;cursor:pointer;padding:6px 0 0}"
+    + "#jr-my{display:none;margin:26px 0 6px;background:#fff;border:1px solid #e3e7ec;border-radius:14px;padding:20px 22px}"
+    + "#jr-my.on{display:block}"
+    + "#jr-my h2{font-size:1.1rem;margin-bottom:4px}"
+    + "#jr-my p.sub{font-size:.86rem;color:#5b6470;margin-bottom:12px}"
+    + ".jr-row{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border-top:1px solid #eef1f4;padding:10px 0}"
+    + ".jr-row:first-of-type{border-top:0}"
+    + ".jr-row a{color:#17202b;font-weight:600;font-size:.92rem;text-decoration:none}"
+    + ".jr-row a:hover{color:#0a66c2;text-decoration:underline}"
+    + ".jr-row .co{color:#5b6470;font-size:.82rem}"
+    + ".jr-row button{background:none;border:0;color:#8a94a1;font-size:.78rem;cursor:pointer}"
+    + ".jr-row button:hover{color:#b42318}";
+
+  function style() {
+    var s = document.createElement("style");
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  function nav() {
+    var links = document.querySelector(".nav-links");
+    if (!links || byId("jr-auth-wrap")) return;
+    var wrap = document.createElement("span");
+    wrap.id = "jr-auth-wrap";
+    wrap.innerHTML = '<button type="button" id="jr-signin">Sign in</button>';
+    links.appendChild(wrap);
+    var my = document.createElement("a");
+    my.href = "#my-jobs"; my.id = "jr-my-link"; my.textContent = "My Jobs"; my.style.display = "none";
+    links.insertBefore(my, links.querySelector(".updated-pill") || null);
+    byId("jr-signin").onclick = function () { openPanel(); };
+  }
+
+  function panel() {
+    if (byId("jr-auth-panel")) return;
+    var p = document.createElement("div");
+    p.id = "jr-auth-panel";
+    p.innerHTML = ''
+      + '<div id="jr-auth-card" role="dialog" aria-modal="true" aria-label="Sign in to Job Radar">'
+      + '<h3>Sign in to Job Radar</h3>'
+      + '<p>We email you a 6-digit code. No password, no Google account.</p>'
+      + '<p>What we store: your email address, and which jobs you save or mark as applied. '
+      + 'Your resume is still read in your browser and never uploaded or stored.</p>'
+      + '<div id="jr-auth-msg"></div>'
+      + '<input id="jr-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address">'
+      + '<button type="button" class="go" id="jr-send">Email me a code</button>'
+      + '<div id="jr-code-step" hidden>'
+      + '<input id="jr-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" aria-label="6-digit code from the email">'
+      + '<button type="button" class="go" id="jr-verify">Sign in</button>'
+      + '</div>'
+      + '<button type="button" class="close" id="jr-close">Close</button>'
+      + '</div>';
+    document.body.appendChild(p);
+    byId("jr-close").onclick = function () { p.classList.remove("on"); };
+    p.onclick = function (e) { if (e.target === p) p.classList.remove("on"); };
+    byId("jr-send").onclick = sendCode;
+    byId("jr-verify").onclick = verifyCode;
+  }
+
+  function msg(t) { var m = byId("jr-auth-msg"); if (m) m.textContent = t || ""; }
+
+  function openPanel() {
+    if (!configured) { alert("Sign-in is not switched on yet."); return; }
+    panel();
+    byId("jr-auth-panel").classList.add("on");
+    byId("jr-email").focus();
+  }
+
+  function loadSdk(cb) {
+    if (window.supabase && window.supabase.createClient) return cb(null);
+    var s = document.createElement("script");
+    s.src = SDK;
+    s.onload = function () { cb(null); };
+    s.onerror = function () { cb(new Error("load")); };
+    document.head.appendChild(s);
+  }
+
+  function client(cb) {
+    if (sb) return cb(null, sb);
+    loadSdk(function (err) {
+      if (err) { msg("Could not load the sign-in library. Check your connection."); return cb(err); }
+      sb = window.supabase.createClient(SB_URL, SB_KEY);
+      cb(null, sb);
+    });
+  }
+
+  function sendCode() {
+    var email = (byId("jr-email").value || "").trim();
+    if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) { msg("That does not look like an email address."); return; }
+    msg("");
+    byId("jr-send").disabled = true;
+    client(function (err, c) {
+      if (err) { byId("jr-send").disabled = false; return; }
+      c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } })
+        .then(function (r) {
+          byId("jr-send").disabled = false;
+          if (r.error) { msg(r.error.message); return; }
+          byId("jr-code-step").hidden = false;
+          byId("jr-code").focus();
+          msg("");
+          byId("jr-auth-msg").style.color = "#15803d";
+          byId("jr-auth-msg").textContent = "Code sent to " + email + ". It can take a minute.";
+        });
+    });
+  }
+
+  function verifyCode() {
+    var email = (byId("jr-email").value || "").trim();
+    var code = (byId("jr-code").value || "").trim();
+    if (!/^\\d{6}$/.test(code)) { msg("Enter the 6-digit code from the email."); return; }
+    byId("jr-verify").disabled = true;
+    client(function (err, c) {
+      if (err) { byId("jr-verify").disabled = false; return; }
+      c.auth.verifyOtp({ email: email, token: code, type: "email" }).then(function (r) {
+        byId("jr-verify").disabled = false;
+        if (r.error) { msg(r.error.message); return; }
+        byId("jr-auth-panel").classList.remove("on");
+        msg("");
+        if (r.data && r.data.user) signedIn(r.data.user);
+      });
+    });
+  }
+
+  function signedIn(u) {
+    user = u;
+    var wrap = byId("jr-auth-wrap");
+    var link = byId("jr-my-link");
+    if (!wrap) return;
+    if (u) {
+      wrap.innerHTML = '<span class="who" title="' + u.email + '">' + u.email + '</span>'
+        + '<button type="button" id="jr-signout">Sign out</button>';
+      byId("jr-signout").onclick = function () { sb.auth.signOut(); };
+      if (link) link.style.display = "";
+      pull();
+    } else {
+      mine = {};
+      wrap.innerHTML = '<button type="button" id="jr-signin">Sign in</button>';
+      byId("jr-signin").onclick = openPanel;
+      if (link) link.style.display = "none";
+      byId("jr-my").classList.remove("on");
+      renderMy();
+      markCards();
+    }
+  }
+
+  function pull() {
+    if (!sb || !user) return;
+    sb.from("saved_jobs").select("job_id,state,applied_at").then(function (r) {
+      mine = {};
+      (r.data || []).forEach(function (row) { mine[row.job_id] = row; });
+      mergeLocal();
+      renderMy();
+      markCards();
+    });
+  }
+
+  // jobs saved while signed out live in localStorage; fold them in on first sign-in
+  function mergeLocal() {
+    var local = [];
+    try { local = JSON.parse(localStorage.getItem("jr-saved") || "[]"); } catch (e) { local = []; }
+    var todo = local.filter(function (id) { return !mine[id]; });
+    if (!todo.length) return;
+    var rows = todo.map(function (id) { return { user_id: user.id, job_id: id, state: "saved" }; });
+    sb.from("saved_jobs").upsert(rows, { onConflict: "user_id,job_id" }).then(function () { pull(); });
+  }
+
+  function setState(id, state) {
+    if (!user) return;
+    var row = { user_id: user.id, job_id: id, state: state };
+    if (state === "applied") row.applied_at = new Date().toISOString();
+    sb.from("saved_jobs").upsert(row, { onConflict: "user_id,job_id" }).then(function () {
+      mine[id] = row;
+      renderMy(); markCards();
+    });
+  }
+
+  function drop(id) {
+    if (!user) return;
+    sb.from("saved_jobs").delete().eq("user_id", user.id).eq("job_id", id).then(function () {
+      delete mine[id];
+      renderMy(); markCards();
+    });
+  }
+
+  function jobById(id) {
+    if (typeof JOBS === "undefined") return null;
+    for (var i = 0; i < JOBS.length; i++) if (JOBS[i].id === id) return JOBS[i];
+    return null;
+  }
+
+  function mySection() {
+    if (byId("jr-my")) return byId("jr-my");
+    var s = document.createElement("section");
+    s.id = "jr-my";
+    s.setAttribute("aria-label", "My jobs");
+    s.innerHTML = '<h2>My Jobs</h2><p class="sub">The jobs you saved or marked as applied, kept against your email. '
+      + 'Email alerts about these jobs are not switched on yet.</p><div id="jr-my-list"></div>';
+    var list = byId("list");
+    if (list && list.parentNode) list.parentNode.insertBefore(s, list);
+    return s;
+  }
+
+  function renderMy() {
+    var box = byId("jr-my-list");
+    if (!box) return;
+    var ids = Object.keys(mine);
+    if (!ids.length) {
+      box.innerHTML = '<p class="sub">Nothing yet. Use the heart to save a job, or "I applied" on a job you applied to.</p>';
+      return;
+    }
+    var rows = ids.map(function (id) {
+      var j = jobById(id) || {};
+      var st = mine[id].state || "saved";
+      return '<div class="jr-row"><span><a href="' + (j.url || "#") + '" target="_blank" rel="noopener">'
+        + (j.title || id) + '</a><span class="jr-state ' + st + '">' + st + '</span><br>'
+        + '<span class="co">' + (j.company || "") + (j.location ? " · " + j.location : "") + '</span></span>'
+        + '<button type="button" data-drop="' + id + '">Remove</button></div>';
+    });
+    box.innerHTML = rows.join("");
+    box.querySelectorAll("[data-drop]").forEach(function (b) {
+      b.onclick = function () { drop(b.getAttribute("data-drop")); };
+    });
+  }
+
+  function markCards() {
+    document.querySelectorAll("#list .job").forEach(function (card) {
+      var heart = card.querySelector(".save");
+      if (!heart) return;
+      var id = heart.dataset.id;
+      var state = mine[id] && mine[id].state;
+      var actions = card.querySelector(".job-actions");
+      var old = card.querySelector(".jr-apply-btn");
+      if (old) old.remove();
+      if (state) {
+        var tag = card.querySelector(".jr-state");
+        if (!tag) {
+          tag = document.createElement("span");
+          tag.className = "jr-state " + state;
+          tag.textContent = state;
+          var h3 = card.querySelector("h3");
+          if (h3) h3.appendChild(tag);
+        }
+      }
+      if (user && actions && state !== "applied") {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "jr-apply-btn"; b.textContent = "I applied";
+        b.onclick = function () { setState(id, "applied"); };
+        actions.appendChild(b);
+      }
+    });
+  }
+
+  function boot() {
+    if (!configured) return;           // no project connected yet: leave the page exactly as it is
+    style(); nav(); panel(); mySection();
+    client(function (err, c) {
+      if (err) return;
+      c.auth.getSession().then(function (r) {
+        signedIn(r.data && r.data.session ? r.data.session.user : null);
+      });
+      c.auth.onAuthStateChange(function (ev, session) {
+        signedIn(session ? session.user : null);
+      });
+    });
+    // the heart is the page's own save control: mirror it when signed in
+    document.addEventListener("click", function (e) {
+      var sv = e.target.closest && e.target.closest(".save");
+      if (!sv || !user) return;
+      var id = sv.dataset.id;
+      if (sv.classList.contains("saved")) setState(id, "saved"); else drop(id);
+    });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#my-jobs"]');
+      if (!a) return;
+      byId("jr-my").classList.add("on");
+      renderMy();
+      byId("jr-my").scrollIntoView({ block: "start" });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
 """
