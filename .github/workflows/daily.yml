@@ -17,13 +17,22 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Keep yesterday's snapshot for the change check
+        run: |
+          if [ -f data/jobs.json ]; then cp data/jobs.json data/jobs_prev.json; fi
       - run: python scrape_jobs.py
+      - name: Email the people tracking a job that changed
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: python alerts.py
       - name: Save updated dashboard
         run: |
           git config user.name "job-radar-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add index.html jobs.csv data/jobs.json
+          git add index.html jobs.csv data/jobs.json data/jobs_prev.json
           git commit -m "Job update $(date -u +%Y-%m-%d)" || echo "No changes today"
           git pull --rebase
           git push
-          
