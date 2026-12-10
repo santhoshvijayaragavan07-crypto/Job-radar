@@ -1208,7 +1208,7 @@ function buildFieldChips() {
   box.style.display = "";
   const anyOn = useTerms ? state.terms.length : state.fields.length;
   box.innerHTML = '<span class="chip-label">' + label + '</span>' +
-    '<button type="button" class="chip' + (anyOn ? "" : " active") + '" data-clear="1">All</button>' +
+    '<button type="button" class="chip' + (anyOn ? "" : " active") + '" data-clear="1">Clear</button>' +
     chips.filter(c => c.count > 0 || c.on).map(c =>
       '<button type="button" class="chip' + (c.on ? " active" : "") + '" data-key="' + esc(c.key) +
       '" aria-pressed="' + (c.on ? "true" : "false") + '">' + esc(c.label) +
