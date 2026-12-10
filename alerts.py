@@ -28,6 +28,8 @@ import urllib.parse
 import urllib.request
 from email.message import EmailMessage
 
+PUBLISHABLE = "sb_publishable_zh_hngKiyoTBg-edwGaPTw_PGTW4Smy"
+
 PREV = "data/jobs_prev.json"
 CUR = "data/jobs.json"
 SITE = "https://job-radar-3k11.vercel.app/"
@@ -81,8 +83,10 @@ def diff(prev, cur, watched_ids):
 
 def api(path, method="GET", body=None, key=None, base=None, prefer=None):
     url = (base or os.environ["SUPABASE_URL"]).rstrip("/") + path
+    # New-style secret keys go in Authorization; the apikey header carries the
+    # publishable key (it is public and already shipped in the page).
     headers = {
-        "apikey": key,
+        "apikey": os.environ.get("SUPABASE_PUBLISHABLE_KEY", PUBLISHABLE),
         "Authorization": "Bearer " + key,
         "Content-Type": "application/json",
     }
@@ -90,8 +94,12 @@ def api(path, method="GET", body=None, key=None, base=None, prefer=None):
         headers["Prefer"] = prefer
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=45) as r:
-        raw = r.read().decode("utf-8")
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            raw = r.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[:400]
+        raise RuntimeError("%s %s -> HTTP %s: %s" % (method, path, exc.code, detail)) from None
     return json.loads(raw) if raw.strip() else None
 
 
