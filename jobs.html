@@ -136,7 +136,7 @@ function buildGroup(host, key, set){
     const l = el("label");
     const cb = el("input"); cb.type = "checkbox"; cb.value = v;
     cb.checked = set.has(v);
-    cb.addEventListener("change", () => { cb.checked ? set.add(v) : set.delete(v); shown = PAGE; render(); });
+    cb.addEventListener("change", () => { cb.checked ? set.add(v) : set.delete(v); shown = PAGE; buildAll(); render(); });
     l.appendChild(cb); l.appendChild(el("span", null, v));
     // a ticked filter shows no number: the count line already states the result
     if (!cb.checked) l.appendChild(el("span", "n", String(n)));
@@ -148,7 +148,7 @@ function buildRadio(host, name, opts, key){
   opts.forEach(([v, txt]) => {
     const l = el("label");
     const r = el("input"); r.type = "radio"; r.name = name; r.value = v; r.checked = state[key] === v;
-    r.addEventListener("change", () => { state[key] = v; shown = PAGE; render(); });
+    r.addEventListener("change", () => { state[key] = v; shown = PAGE; buildAll(); render(); });
     l.appendChild(r); l.appendChild(el("span", null, txt));
     host.appendChild(l);
   });
@@ -247,7 +247,7 @@ function buildAll(){
     [["", "Any"], ["remote", "Remote only"], ["onsite", "On-site only"]], "remote");
 }
 
-document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; shown = PAGE; render(); });
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; shown = PAGE; buildAll(); render(); });
 document.getElementById("sort").addEventListener("change", render);
 document.getElementById("moreBtn").addEventListener("click", () => { shown += PAGE; render(); });
 document.getElementById("reset").addEventListener("click", () => {
