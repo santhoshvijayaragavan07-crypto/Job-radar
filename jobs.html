@@ -135,8 +135,11 @@ function counts(key){
 }
 function buildGroup(host, key, set){
   host.innerHTML = "";
-  // a filter nobody can reach is noise: drop the zero counts
-  const top = counts(key).slice(0, 9).filter(([v, n]) => n > 0 || set.has(v));
+  // a filter nobody can reach is noise, so zero counts are dropped, and a filter
+  // that is already ticked always stays in the list however low it ranks
+  const all = counts(key).filter(([v, n]) => n > 0 || set.has(v));
+  const top = all.filter(([v]) => set.has(v));
+  all.forEach(e => { if (top.length < 9 && !set.has(e[0])) top.push(e); });
   if (key === "type") top.push(["Not stated", JOBS.filter(j => passes(j, { key: "type", value: "Not stated" })).length]);
   top.forEach(([v, n]) => {
     const l = el("label");
