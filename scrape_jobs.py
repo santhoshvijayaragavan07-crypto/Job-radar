@@ -778,6 +778,10 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   #more:hover { border-color: var(--accent); }
   .tag.fld { background: var(--good-bg); color: var(--accent-dark); }
   .chip .n { opacity: .6; font-size: .74rem; margin-left: 2px; }
+  #field-chips { align-items: center; gap: 7px; margin: 16px 0 8px; }
+  #field-chips .chip-label { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); opacity: .7; margin-right: 2px; }
+  #field-chips .chip { padding: 6px 13px; font-size: .8rem; line-height: 1.15; }
+  #field-chips .chip .n { opacity: .5; margin-left: 4px; font-variant-numeric: tabular-nums; }
   .feedback { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 6px 0 26px; }
   .feedback h2 { font-size: 1.15rem; margin-bottom: 6px; }
   .feedback p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
@@ -1001,7 +1005,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
 <script>
 const JOBS = __JOBS_JSON__;
-const state = { fit: "all", area: "all", date: "any", sort: "fit", q: "", field: "all", level: "all" };
+const state = { fit: "all", area: "all", date: "any", sort: "fit", q: "", field: "all", level: "all", fields: [], terms: [] };
 const PAGE = 40;
 let shown = PAGE;
 const MATCH_MIN = 40;
@@ -1082,18 +1086,28 @@ function levelOf(j){
   if (/(^|\\W)(graduate|graduates|entry level|entry-level|campus|trainee|apprentice|junior|associate)(\\W|$)/.test(hay)) return "fresher";
   return "";
 }
+// One predicate decides both what the list shows and what a chip counts, so a
+// number on a chip is always exactly how many jobs selecting it returns.
+function chipHit(j) {
+  return (window.JR_WHY && window.JR_WHY[j.id] && window.JR_WHY[j.id].hit) || [];
+}
+function passes(j, skip) {
+  if (match.on && (match.scores[j.id] || 0) < MATCH_MIN) return false;
+  if (state.fit === "saved" && !isSaved(j.id)) return false;
+  if (["hot", "good"].includes(state.fit) && j.tier !== state.fit) return false;
+  if (state.area !== "all" && j.area !== state.area) return false;
+  if (state.level !== "all" && levelOf(j) !== state.level) return false;
+  if (state.date !== "any" && daysAgo(j.date_posted) > parseInt(state.date)) return false;
+  if (state.q && !(j.title + " " + j.company + " " + j.skills.join(" ")).toLowerCase().includes(state.q)) return false;
+  if (skip !== "terms" && state.terms.length) {
+    const hit = chipHit(j);
+    if (!hit.some(t => state.terms.indexOf(t) >= 0)) return false;
+  }
+  if (skip !== "fields" && !state.terms.length && state.fields.length && state.fields.indexOf(j.field || "Other") < 0) return false;
+  return true;
+}
 function filtered(){
-  let list = JOBS.filter(j => {
-    if (match.on && (match.scores[j.id] || 0) < MATCH_MIN) return false;
-    if (state.fit === "saved" && !isSaved(j.id)) return false;
-    if (["hot", "good"].includes(state.fit) && j.tier !== state.fit) return false;
-    if (state.area !== "all" && j.area !== state.area) return false;
-    if (state.field !== "all" && (j.field || "Other") !== state.field) return false;
-    if (state.level !== "all" && levelOf(j) !== state.level) return false;
-    if (state.date !== "any" && daysAgo(j.date_posted) > parseInt(state.date)) return false;
-    if (state.q && !(j.title + " " + j.company + " " + j.skills.join(" ")).toLowerCase().includes(state.q)) return false;
-    return true;
-  });
+  let list = JOBS.filter(j => passes(j));
   if (state.sort === "match" && match.on) list.sort((a, b) => (match.scores[b.id] || 0) - (match.scores[a.id] || 0));
   else if (state.sort === "new") list.sort((a, b) => daysAgo(a.date_posted) - daysAgo(b.date_posted));
   else if (state.sort === "company") list.sort((a, b) => a.company.localeCompare(b.company));
@@ -1150,18 +1164,63 @@ function render(){
     more.hidden = left <= 0;
     more.textContent = "Show " + Math.min(PAGE, left) + " more jobs";
   }
+  buildFieldChips();
 }
-(function buildFieldChips(){
-  const counts = {};
-  JOBS.forEach(j => { const f = j.field || "Other"; counts[f] = (counts[f] || 0) + 1; });
-  const fields = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+// With a resume in play the chips are the terms that resume actually shares with
+// today's listings, so the row is about this resume and not a fixed list.
+function chipTerms() {
+  const c = {};
+  JOBS.forEach(j => {
+    if (match.on && (match.scores[j.id] || 0) < MATCH_MIN) return;
+    chipHit(j).forEach(t => { c[t] = (c[t] || 0) + 1; });
+  });
+  return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 12);
+}
+function buildFieldChips() {
   const box = el("field-chips");
-  if (fields.length < 2) { box.style.display = "none"; return; }
-  box.innerHTML = '<button class="chip active" data-g="field" data-f="all">All fields</button>' +
-    fields.map(f => '<button class="chip" data-g="field" data-f="' + esc(f) + '">' + esc(f) +
-      ' <span class="n">' + counts[f] + '</span></button>').join("");
-})();
-document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  if (!box) return;
+  const useTerms = match.on && window.JR_WHY && Object.keys(window.JR_WHY).length > 0;
+  let chips = [], label = "";
+  if (useTerms) {
+    label = "From your resume";
+    chips = chipTerms().map(t => ({
+      key: t, label: t, on: state.terms.indexOf(t) >= 0,
+      count: JOBS.filter(j => passes(j, "terms") && chipHit(j).indexOf(t) >= 0).length
+    }));
+  } else {
+    label = "Fields";
+    const seen = {};
+    JOBS.forEach(j => { seen[j.field || "Other"] = 1; });
+    chips = Object.keys(seen).map(f => ({
+      key: f, label: f, on: state.fields.indexOf(f) >= 0,
+      count: JOBS.filter(j => passes(j, "fields") && (j.field || "Other") === f).length
+    })).sort((a, b) => b.count - a.count);
+  }
+  if (chips.length < 2) { box.style.display = "none"; return; }
+  box.style.display = "";
+  const anyOn = useTerms ? state.terms.length : state.fields.length;
+  box.innerHTML = '<span class="chip-label">' + label + '</span>' +
+    '<button type="button" class="chip' + (anyOn ? "" : " active") + '" data-clear="1">All</button>' +
+    chips.filter(c => c.count > 0 || c.on).map(c =>
+      '<button type="button" class="chip' + (c.on ? " active" : "") + '" data-key="' + esc(c.key) +
+      '" aria-pressed="' + (c.on ? "true" : "false") + '">' + esc(c.label) +
+      (c.count > 0 ? ' <span class="n">' + c.count + '</span>' : '') + '</button>').join("");
+  box.querySelectorAll("button.chip").forEach(b => {
+    b.onclick = () => {
+      if (b.dataset.clear) { state.terms = []; state.fields = []; }
+      else if (useTerms) {
+        const i = state.terms.indexOf(b.dataset.key);
+        if (i >= 0) state.terms.splice(i, 1); else state.terms.push(b.dataset.key);
+      } else {
+        const i = state.fields.indexOf(b.dataset.key);
+        if (i >= 0) state.fields.splice(i, 1); else state.fields.push(b.dataset.key);
+      }
+      shown = PAGE;
+      render();
+    };
+  });
+}
+document.querySelectorAll('.chip:not([data-key]):not([data-clear])').forEach(c => c.onclick = () => {
   document.querySelectorAll('.chip[data-g="' + c.dataset.g + '"]').forEach(x => x.classList.remove("active"));
   c.classList.add("active");
   state[c.dataset.g] = c.dataset.f;
@@ -1204,8 +1263,8 @@ function setMatchSort(on){
   state.sort = sel.value;
 }
 window.JR_MATCH = {
-  set(scores){ match.on = true; match.scores = scores || {}; shown = PAGE; setMatchSort(true); render(); },
-  clear(){ match.on = false; match.scores = {}; window.JR_WHY = {}; shown = PAGE; setMatchSort(false); render(); }
+  set(scores){ match.on = true; match.scores = scores || {}; state.terms = []; state.fields = []; shown = PAGE; setMatchSort(true); render(); },
+  clear(){ match.on = false; match.scores = {}; window.JR_WHY = {}; state.terms = []; state.fields = []; shown = PAGE; setMatchSort(false); render(); }
 };
 el("matchbar-off").onclick = () => el("mm-clear").click();
 
