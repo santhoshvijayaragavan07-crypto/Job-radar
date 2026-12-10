@@ -759,6 +759,9 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 .mwhy .yes{color:#0f7a3d;background:#eaf7ef;border:1px solid #c9e9d6;border-radius:6px;padding:1px 7px}
 .mwhy .no{color:#8a3413;background:#fff3ec;border:1px solid #f6d3bf;border-radius:6px;padding:1px 7px}
 .mwhy .lbl{color:#6b7684;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.job-title-row{display:flex;align-items:flex-start;gap:10px}
+.mtop{display:inline-flex;align-items:baseline;gap:5px;margin-left:auto;background:#eef5fd;border:1px solid #cfe1f7;color:#0a4f9e;font-weight:700;font-size:.95rem;padding:3px 11px;border-radius:999px;white-space:nowrap}
+.mtop small{font-weight:600;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:#4b7bb5}
 .mmatch b{display:block;font-size:1.02rem;line-height:1.1;color:var(--hot,#c2410c)}
 .mmatch small{font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:#8a94a1;font-weight:700}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -1095,7 +1098,8 @@ function card(j){
   return '<article class="job ' + j.tier + '">' +
     '<div class="job-top">' + logo(j) +
       '<div class="job-main">' +
-        '<div class="job-title-row"><h3><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + esc(j.title) + "</a></h3></div>" +
+        '<div class="job-title-row"><h3><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + esc(j.title) + "</a></h3>" +
+          (match.on ? '<span class="mtop">' + (match.scores[j.id] || 0) + '%<small>match</small></span>' : "") + "</div>" +
         '<div class="company-line">' + esc(j.company) + (j.industry ? " · " + esc(j.industry) : "") + '</div>' +
         '<div class="facts">' + facts + '<span class="ago">' + ago(j.date_posted) + ' · ' + esc(j.site) + "</span></div>" +
         (j.skills.length || j.field ? '<div class="tags">' + (j.field ? '<span class="tag fld">' + esc(j.field) + "</span>" : "") + j.skills.map(s => '<span class="tag">' + esc(s) + "</span>").join("") + '</div>' : "") +
@@ -1106,9 +1110,6 @@ function card(j){
           '<button class="save' + (isSaved(j.id) ? " saved" : "") + '" data-id="' + j.id + '" aria-label="' + (isSaved(j.id) ? "Unsave job" : "Save job") + '">' + (isSaved(j.id) ? "♥" : "♡") + "</button>" +
           (j.snippet ? '<button class="more-btn" data-id="' + j.id + '">Details</button>' : "") +
         "</div>" +
-      "</div>" +
-      '<div class="job-side">' + ring(j.score, j.tier) +
-        (match.on ? '<div class="mmatch"><b>' + (match.scores[j.id] || 0) + '%</b><small>match</small></div>' : "") +
       "</div>" +
     "</div></article>";
 }
