@@ -1,4 +1,4 @@
-# Job-radar# Job Radar - Santhosh V
+# Job Radar - Santhosh V
 
 A job radar for freshers in every field. Every morning it collects fresh
 entry-level jobs across eleven fields (electronics, software, data, mechanical,
@@ -21,7 +21,7 @@ dashboard. Anyone can upload their own resume and get the jobs that match it.
 
 ## Setup (about 10 minutes, no coding needed)
 
-1. On github.com, create a new **public** repository called `job-radar`.
+1. On github.com, create a new **public** repository called `Job-radar`.
 2. Upload these files (Add file -> Upload files). Keep the folder structure:
    - `scrape_jobs.py`
    - `requirements.txt`
@@ -30,7 +30,7 @@ dashboard. Anyone can upload their own resume and get the jobs that match it.
 3. Go to the **Actions** tab, enable workflows, select "Daily Job Radar" and
    click **Run workflow** once. Wait for the green tick (2-5 minutes).
 4. On vercel.com, sign up with GitHub, choose **Add New -> Project**, import
-   `job-radar`, leave all settings at default (Framework: Other), and Deploy.
+   `Job-radar`, leave all settings at default (Framework: Other), and Deploy.
 5. Done. Your dashboard is live at your Vercel link, and it refreshes itself
    every morning.
 
