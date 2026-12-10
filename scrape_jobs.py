@@ -1091,7 +1091,7 @@ function levelOf(j){
 function chipHit(j) {
   return (window.JR_WHY && window.JR_WHY[j.id] && window.JR_WHY[j.id].hit) || [];
 }
-function passes(j, skip) {
+function passes(j, skip, sel) {
   if (match.on && (match.scores[j.id] || 0) < MATCH_MIN) return false;
   if (state.fit === "saved" && !isSaved(j.id)) return false;
   if (["hot", "good"].includes(state.fit) && j.tier !== state.fit) return false;
@@ -1099,11 +1099,13 @@ function passes(j, skip) {
   if (state.level !== "all" && levelOf(j) !== state.level) return false;
   if (state.date !== "any" && daysAgo(j.date_posted) > parseInt(state.date)) return false;
   if (state.q && !(j.title + " " + j.company + " " + j.skills.join(" ")).toLowerCase().includes(state.q)) return false;
-  if (skip !== "terms" && state.terms.length) {
+  const T = (sel && sel.terms) || state.terms;
+  const F = (sel && sel.fields) || state.fields;
+  if (skip !== "terms" && T.length) {
     const hit = chipHit(j);
-    if (!hit.some(t => state.terms.indexOf(t) >= 0)) return false;
+    if (!hit.some(t => T.indexOf(t) >= 0)) return false;
   }
-  if (skip !== "fields" && !state.terms.length && state.fields.length && state.fields.indexOf(j.field || "Other") < 0) return false;
+  if (skip !== "fields" && !T.length && F.length && F.indexOf(j.field || "Other") < 0) return false;
   return true;
 }
 function filtered(){
@@ -1185,7 +1187,10 @@ function buildFieldChips() {
     label = "From your resume";
     chips = chipTerms().map(t => ({
       key: t, label: t, on: state.terms.indexOf(t) >= 0,
-      count: JOBS.filter(j => passes(j, "terms") && chipHit(j).indexOf(t) >= 0).length
+      // A chip's number is exactly what clicking it now returns. A chip that is
+      // already on shows none, because the count line states the total.
+      count: state.terms.indexOf(t) >= 0 ? 0
+        : JOBS.filter(j => passes(j, null, { terms: state.terms.concat([t]), fields: [] })).length
     }));
   } else {
     label = "Fields";
@@ -1193,8 +1198,10 @@ function buildFieldChips() {
     JOBS.forEach(j => { seen[j.field || "Other"] = 1; });
     chips = Object.keys(seen).map(f => ({
       key: f, label: f, on: state.fields.indexOf(f) >= 0,
-      count: JOBS.filter(j => passes(j, "fields") && (j.field || "Other") === f).length
-    })).sort((a, b) => b.count - a.count);
+      sortCount: JOBS.filter(j => (j.field || "Other") === f).length,
+      count: state.fields.indexOf(f) >= 0 ? 0
+        : JOBS.filter(j => passes(j, null, { terms: [], fields: state.fields.concat([f]) })).length
+    })).sort((a, b) => b.sortCount - a.sortCount);
   }
   if (chips.length < 2) { box.style.display = "none"; return; }
   box.style.display = "";
@@ -1204,7 +1211,7 @@ function buildFieldChips() {
     chips.filter(c => c.count > 0 || c.on).map(c =>
       '<button type="button" class="chip' + (c.on ? " active" : "") + '" data-key="' + esc(c.key) +
       '" aria-pressed="' + (c.on ? "true" : "false") + '">' + esc(c.label) +
-      (c.count > 0 ? ' <span class="n">' + c.count + '</span>' : '') + '</button>').join("");
+      (!c.on && c.count > 0 ? ' <span class="n">' + c.count + '</span>' : '') + '</button>').join("");
   box.querySelectorAll("button.chip").forEach(b => {
     b.onclick = () => {
       if (b.dataset.clear) { state.terms = []; state.fields = []; }
