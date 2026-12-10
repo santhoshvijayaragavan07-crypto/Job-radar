@@ -1620,8 +1620,8 @@ render();
     + "border-radius:9px;padding:7px 13px;font-size:.85rem;font-weight:600;cursor:pointer}"
     + "#jr-auth-wrap button:hover{border-color:var(--accent,#0a66c2);color:var(--accent,#0a66c2)}"
     + "#jr-auth-wrap .who{font-size:.8rem;color:var(--ink-2,#5b6470);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-    + "#jr-signin{background:var(--accent,#0a66c2);border:1px solid var(--accent,#0a66c2);color:#fff;font-weight:600;padding:9px 16px;border-radius:999px;font-size:.88rem;cursor:pointer}"
-    + "#jr-signin:hover{filter:brightness(1.06)}"
+    + "#jr-auth-wrap #jr-signin{background:var(--accent,#0a66c2);border:1px solid var(--accent,#0a66c2);color:#fff;font-weight:600;padding:9px 16px;border-radius:999px;font-size:.88rem;cursor:pointer}"
+    + "#jr-auth-wrap #jr-signin:hover{filter:brightness(1.06);color:#fff}"
     + "#jr-auth-card .jr-why{font-size:.8rem;color:#5b6470;background:#f1f4f8;border-radius:9px;padding:9px 11px;margin-bottom:14px}"
     + "#jr-auth-card #jr-auth-msg{font-size:.84rem;line-height:1.45;margin:10px 0 0;min-height:0}"
     + "#jr-auth-panel{position:fixed;inset:0;background:#17202b66;display:none;align-items:center;justify-content:center;z-index:200;padding:18px}"
@@ -2047,8 +2047,7 @@ render();
     var s = document.createElement("section");
     s.id = "jr-my";
     s.setAttribute("aria-label", "My jobs");
-    s.innerHTML = '<h2>My Jobs</h2><p class="sub">The jobs you saved or marked as applied, kept against your email. '
-      + 'Email alerts about these jobs are not switched on yet.</p><div id="jr-import"></div>'
+    s.innerHTML = '<h2>My Jobs</h2><p class="sub" id="jr-my-sub"></p><div id="jr-import"></div>'
       + '<p id="jr-my-msg" class="sub" role="status"></p><div id="jr-my-list"></div>';
     var list = byId("list");
     if (list && list.parentNode) list.parentNode.insertBefore(s, list);
@@ -2058,6 +2057,10 @@ render();
   function renderMy() {
     var box = byId("jr-my-list");
     if (!box) return;
+    var sub = byId("jr-my-sub");
+    if (sub) sub.textContent = accountMode
+      ? "The jobs you saved or marked as applied, kept against your email. Email alerts about these jobs are not switched on yet."
+      : "Kept in this browser with no account. Sign in only if you want these marks on your other devices.";
     var m = mineNow();
     var ids = Object.keys(m);
     if (!ids.length) {
