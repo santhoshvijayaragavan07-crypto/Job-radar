@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role · Job Radar</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A fresher role listed on Job Radar, with the source, the city and a direct link to the original posting.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Job Radar">
+<meta property="og:title" content="Role · Job Radar">
+<meta property="og:description" content="Fresher jobs across India, rebuilt every morning at 6 AM IST.">
+<meta property="og:image" content="https://job-radar-3k11.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Role · Job Radar">
+<meta name="twitter:description" content="Fresher jobs across India, rebuilt every morning at 6 AM IST.">
+<meta name="twitter:image" content="https://job-radar-3k11.vercel.app/og.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/">Job <span>Radar</span></a>
+    <nav class="main">
+      <a href="/">Home</a>
+      <a class="on" href="/jobs">Jobs</a>
+      <a href="/match">Match</a>
+      <a href="/insights">Insights</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="hright">
+      <a href="/report.html">Usage report</a>
+      <a class="btn" id="signin" href="#">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="jobwrap">
+    <article class="job" id="job">
+      <a class="back" href="/jobs">&larr; All roles</a>
+      <h1 id="title">Loading</h1>
+      <div class="co" id="co"></div>
+      <p class="srcnote" id="srcnote" hidden></p>
+      <div class="desc" id="desc"></div>
+    </article>
+
+    <aside class="panel" id="panel">
+      <div id="panelMono"></div>
+      <h2 id="panelTitle"></h2>
+      <div class="co" id="panelCo"></div>
+      <div class="facts" id="panelFacts"></div>
+      <a class="btn primary" id="apply" href="#" rel="noopener">Apply on the original site</a>
+      <p class="note">The application happens on the original site. Job Radar does not take applications.</p>
+    </aside>
+  </div>
+
+  <section class="sect" id="relatedWrap" hidden style="max-width:820px">
+    <h2 id="relatedHead">Similar roles</h2>
+    <div class="cards" id="related"></div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  The application itself happens on the original site. Job Radar does not take applications.
+  <a href="/about">About</a> · <a href="/report.html">Usage report</a>
+</div></footer>
+
+<script>
+const TINTS = ["#1f5f4f", "#2f4858", "#5b4b8a", "#8a4b3a", "#2d6a8f", "#6b5b3e"];
+function tint(name){
+  let h = 0; const s = String(name || "?");
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003;
+  return TINTS[h % TINTS.length];
+}
+function mono(name){
+  const d = document.createElement("div");
+  d.className = "mono";
+  d.style.background = tint(name);
+  d.textContent = (String(name || "?").trim()[0] || "?").toUpperCase();
+  d.setAttribute("aria-hidden", "true");
+  return d;
+}
+function idFromPath(){
+  const p = location.pathname.replace(/\/+$/, "");
+  const m = p.match(/\/jobs\/([^\/]+)$/);
+  if (m) return decodeURIComponent(m[1]);
+  return new URLSearchParams(location.search).get("id") || "";
+}
+function ago(d){
+  const t = Date.parse(d + "T00:00:00Z");
+  if (isNaN(t)) return "";
+  const days = Math.round((Date.now() - t) / 86400000);
+  return days <= 0 ? "today" : (days === 1 ? "1 day ago" : days + " days ago");
+}
+function row(k, v){
+  if (!v) return;
+  const d = document.createElement("div");
+  d.appendChild(document.createElement("span")).textContent = k;
+  const s = document.createElement("span"); s.textContent = v; d.appendChild(s);
+  document.getElementById("panelFacts").appendChild(d);
+}
+
+const LABELS = ["Company","Location","Experience","Work Mode","Work mode","Job Type","Job type","Salary range","Salary","CTC","Requirements","Responsibilities","Job Overview","Job Description","About the role","Qualification","Qualifications","Skills"];
+// Some feeds wrap text in mathematical-alphanumeric characters (bold, italic, sans, monospace).
+// Map every one of those blocks back to ASCII so the text reads normally everywhere.
+const MATH = [
+  [0x1D400,0x1D419,65],[0x1D41A,0x1D433,97],
+  [0x1D434,0x1D44D,65],[0x1D44E,0x1D467,97],
+  [0x1D468,0x1D481,65],[0x1D482,0x1D49B,97],
+  [0x1D5D4,0x1D5ED,65],[0x1D5EE,0x1D607,97],
+  [0x1D670,0x1D689,65],[0x1D68A,0x1D6A3,97],
+  [0x1D7CE,0x1D7D7,48],[0x1D7D8,0x1D7E1,48],[0x1D7E2,0x1D7EB,48],
+  [0x1D7EC,0x1D7F5,48],[0x1D7F6,0x1D7FF,48]
+];
+function deBold(str){
+  let out = "";
+  for (const ch of str){
+    const c = ch.codePointAt(0);
+    let rep = ch;
+    for (const r of MATH){ if (c >= r[0] && c <= r[1]){ rep = String.fromCharCode(r[2] + (c - r[0])); break; } }
+    out += rep;
+  }
+  return out;
+}
+function cleanText(s){ return deBold(String(s || "")).replace(/\*\*/g, "").replace(/\r/g, "").replace(/[ \t]+/g, " ").trim(); }
+function trimTail(s){
+  const t = s.trim();
+  if (!t || /[.!?)]$/.test(t)) return t;
+  const cut = t.replace(/[ ,;:]*\b(and|We|we|The|the|Our|our|You|you|This|this|is|are|will|to|for|with|a|an)\b[^.!?)]*$/, "").trim();
+  return (cut.length > 3 ? cut : t).replace(/[\s,;:\-–—]+$/, "");
+}
+function cutAtWord(s){
+  const t = s.trim();
+  if (/[.!?)]$/.test(t)) return t;
+  const m = t.match(/^[\s\S]*[.!?)]/);
+  if (m && m[0].length > 60) return m[0].trim();
+  const sp = t.lastIndexOf(" ");
+  return (sp > 0 ? t.slice(0, sp) : t).trim().replace(/[\s,;:\-–—]+$/, "");
+}
+function renderDesc(raw, host){
+  host.innerHTML = "";
+  const text = cleanText(raw);
+  if (!text) return null;
+  const re = new RegExp("(" + LABELS.join("|") + ")\\s*:", "g");
+  const marks = []; let m;
+  while ((m = re.exec(text)) !== null) marks.push({ i: m.index, label: m[1], end: re.lastIndex });
+  if (marks.length >= 2){
+    const parsed = {};
+    const intro = text.slice(0, marks[0].i).trim();
+    if (intro){ const p = document.createElement("p"); p.textContent = intro; host.appendChild(p); }
+    marks.forEach((mk, k) => {
+      const body = text.slice(mk.end, k + 1 < marks.length ? marks[k + 1].i : text.length).trim();
+      if (!body) return;
+      const l = document.createElement("div"); l.className = "label"; l.textContent = mk.label;
+      host.appendChild(l);
+      const val = trimTail(cutAtWord(body));
+      const p = document.createElement("p"); p.textContent = val; host.appendChild(p);
+      const key = mk.label.toLowerCase().trim();
+      if (!(key in parsed)) parsed[key] = val;
+    });
+    return parsed;
+  }
+  const p = document.createElement("p");
+  p.textContent = trimTail(cutAtWord(text));
+  host.appendChild(p);
+  return {};
+}
+
+fetch("/data/jobs.json").then(r => r.json()).then(jobs => {
+  const want = idFromPath();
+  const j = jobs.find(x => x.id === want) || jobs.find(x => x.id === want.replace(/\.html$/, ""));
+  if (!j){
+    document.getElementById("title").textContent = "Role not found";
+    document.getElementById("co").textContent = "This role is not in the current list. It may have been filled, or the link may be old.";
+    document.getElementById("panel").hidden = true;
+    return;
+  }
+  document.title = j.title + " · " + j.company + " · Job Radar";
+  const ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute("content", j.title + " at " + j.company);
+  const ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute("content", (j.title + " at " + j.company + " · " + (j.area || j.location) + " · listed on Job Radar.").slice(0, 200));
+
+  document.getElementById("title").textContent = j.title;
+  document.getElementById("co").textContent = j.company;
+  document.getElementById("panelMono").appendChild(mono(j.company));
+  document.getElementById("panelTitle").textContent = j.title;
+  document.getElementById("panelCo").textContent = j.company;
+  document.getElementById("apply").href = j.url;
+
+  const parsed = renderDesc(j.snippet, document.getElementById("desc"));
+  const pv = (...keys) => { for (const k of keys){ const v = parsed && parsed[k]; if (v) return v; } return ""; };
+
+  row("Location", pv("location") || j.area || j.location);
+  row("Job type", pv("job type") || j.type || "Not stated");
+  row("Work mode", pv("work mode") || (j.remote ? "Remote" : "On-site"));
+  row("Role family", j.field);
+  row("Source", j.site);
+  row("Posted", ago(j.date_posted));
+
+  const had = !!parsed;
+  const note = document.getElementById("srcnote");
+  if (!had || cleanText(j.snippet).length < 700 || !/[.!?)]\s*$/.test(cleanText(j.snippet))){
+    note.hidden = false;
+    note.textContent = "This is the listing text Job Radar collected. The full description and the application are on the original site.";
+  }
+
+  const same = jobs.filter(x => x.id !== j.id && (x.field === j.field || x.area === j.area))
+    .sort((a, b) => (a.field === j.field ? -1 : 0) - (b.field === j.field ? -1 : 0) || b.score - a.score)
+    .slice(0, 3);
+  if (same.length){
+    document.getElementById("relatedHead").textContent = "Similar roles in " + (j.field || j.area);
+    const host = document.getElementById("related");
+    same.forEach(x => {
+      const a = document.createElement("a"); a.className = "card"; a.href = "/jobs/" + x.id;
+      a.appendChild(mono(x.company));
+      const h = document.createElement("h2"); h.textContent = x.title; a.appendChild(h);
+      const co = document.createElement("div"); co.className = "co"; co.textContent = x.company; a.appendChild(co);
+      const meta = document.createElement("div"); meta.className = "meta";
+      [x.area || x.location, x.type || "", ago(x.date_posted)].forEach(v => { if (v){ const s = document.createElement("span"); s.textContent = v; meta.appendChild(s); } });
+      const b = document.createElement("span"); b.className = "badge"; b.textContent = x.site; meta.appendChild(b);
+      a.appendChild(meta);
+      host.appendChild(a);
+    });
+    document.getElementById("relatedWrap").hidden = false;
+  }
+});
+</script>
+</body>
+</html>
