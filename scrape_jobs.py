@@ -1428,13 +1428,12 @@ render();
 })();
 </script>
 
-<script id="jr-auth">
-/* Job Radar accounts: email one-time-code sign-in, saved and applied jobs.
+<script id="jr-auth">/* Job Radar accounts: email one-time-code sign-in, saved and applied jobs.
    Self-contained: builds its own UI, so the page markup stays untouched.
    Nothing is stored unless someone signs in. */
 (function () {
-  var SB_URL = "https://fslwfvmlvvobewqpnodt.supabase.co";
-  var SB_KEY = "sb_publishable_zh_hngKiyoTBg-edwGaPTw_PGTW4Smy";
+  var SB_URL = "SUPABASE_URL_PLACEHOLDER";
+  var SB_KEY = "SUPABASE_ANON_KEY_PLACEHOLDER";
   var SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
   var configured = SB_URL.indexOf("PLACEHOLDER") < 0 && SB_KEY.indexOf("PLACEHOLDER") < 0;
 
@@ -1499,23 +1498,18 @@ render();
     p.innerHTML = ''
       + '<div id="jr-auth-card" role="dialog" aria-modal="true" aria-label="Sign in to Job Radar">'
       + '<h3>Sign in to Job Radar</h3>'
-      + '<p>We email you a 6-digit code. No password, no Google account.</p>'
+      + '<p>We email you a sign-in link. No password, no Google account.</p>'
       + '<p>What we store: your email address, and which jobs you save or mark as applied. '
       + 'Your resume is still read in your browser and never uploaded or stored.</p>'
       + '<div id="jr-auth-msg"></div>'
       + '<input id="jr-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address">'
-      + '<button type="button" class="go" id="jr-send">Email me a code</button>'
-      + '<div id="jr-code-step" hidden>'
-      + '<input id="jr-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" aria-label="6-digit code from the email">'
-      + '<button type="button" class="go" id="jr-verify">Sign in</button>'
-      + '</div>'
+      + '<button type="button" class="go" id="jr-send">Email me a sign-in link</button>'
       + '<button type="button" class="close" id="jr-close">Close</button>'
       + '</div>';
     document.body.appendChild(p);
     byId("jr-close").onclick = function () { p.classList.remove("on"); };
     p.onclick = function (e) { if (e.target === p) p.classList.remove("on"); };
     byId("jr-send").onclick = sendCode;
-    byId("jr-verify").onclick = verifyCode;
   }
 
   function msg(t) { var m = byId("jr-auth-msg"); if (m) m.textContent = t || ""; }
@@ -1547,37 +1541,21 @@ render();
 
   function sendCode() {
     var email = (byId("jr-email").value || "").trim();
-    if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) { msg("That does not look like an email address."); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg("That does not look like an email address."); return; }
     msg("");
     byId("jr-send").disabled = true;
     client(function (err, c) {
       if (err) { byId("jr-send").disabled = false; return; }
-      c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } })
-        .then(function (r) {
-          byId("jr-send").disabled = false;
-          if (r.error) { msg(r.error.message); return; }
-          byId("jr-code-step").hidden = false;
-          byId("jr-code").focus();
-          msg("");
-          byId("jr-auth-msg").style.color = "#15803d";
-          byId("jr-auth-msg").textContent = "Code sent to " + email + ". It can take a minute.";
-        });
-    });
-  }
-
-  function verifyCode() {
-    var email = (byId("jr-email").value || "").trim();
-    var code = (byId("jr-code").value || "").trim();
-    if (!/^\\d{6}$/.test(code)) { msg("Enter the 6-digit code from the email."); return; }
-    byId("jr-verify").disabled = true;
-    client(function (err, c) {
-      if (err) { byId("jr-verify").disabled = false; return; }
-      c.auth.verifyOtp({ email: email, token: code, type: "email" }).then(function (r) {
-        byId("jr-verify").disabled = false;
+      c.auth.signInWithOtp({
+        email: email,
+        options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname }
+      }).then(function (r) {
+        byId("jr-send").disabled = false;
         if (r.error) { msg(r.error.message); return; }
-        byId("jr-auth-panel").classList.remove("on");
-        msg("");
-        if (r.data && r.data.user) signedIn(r.data.user);
+        byId("jr-email").value = "";
+        byId("jr-auth-msg").style.color = "#15803d";
+        byId("jr-auth-msg").textContent = "Link sent to " + email
+          + ". Open it in this browser and you are signed in. It can take a minute, and check spam the first time.";
       });
     });
   }
