@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var b="/";if(/\.github\.io$/.test(location.hostname)){var s=location.pathname.split("/")[1];b=s?"/"+s+"/":"/";}var e=document.createElement("base");e.setAttribute("href",b);document.head.insertBefore(e,document.head.firstChild);})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Radar · fresher jobs, ranked</title>
-<link rel="stylesheet" href="/assets/app.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Fresher jobs across software, data, electronics, mechanical, civil, electrical, marketing, business, content, HR and QA, collected every morning at 6 AM IST and ranked for fresher fit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Job Radar">
@@ -23,16 +25,16 @@
 <body>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/">Job <span>Radar</span></a>
+    <a class="brand" href="home.html">Job <span>Radar</span></a>
     <nav class="main">
-      <a class="on" href="/">Home</a>
-      <a href="/jobs">Jobs</a>
-      <a href="/match">Match</a>
-      <a href="/insights">Insights</a>
-      <a href="/about">About</a>
+      <a class="on" href="home.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="index.html">Match</a>
+      <a href="insights.html">Insights</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="hright">
-      <a href="/report.html">Usage report</a>
+      <a href="report.html">Usage report</a>
       <a class="btn" id="signin" href="#">Sign in</a>
     </div>
   </div>
@@ -51,13 +53,13 @@
   <section class="hero">
     <h1>Entry-level jobs in every field, ranked for fresher fit.</h1>
     <p>Job Radar collects the newest fresher openings across software, data, electronics, mechanical, civil, electrical, marketing, business, content, HR and QA, in Chennai, Bengaluru, Coimbatore and remote India, then scores each one so the best matches surface first.</p>
-    <p style="margin-top:18px"><a class="btn primary" href="/jobs">Browse all roles</a> <a class="btn" href="/match">Match my resume</a></p>
+    <p style="margin-top:18px"><a class="btn primary" href="jobs.html">Browse all roles</a> <a class="btn" href="index.html">Match my resume</a></p>
   </section>
 
   <section class="sect">
     <h2>Newest roles</h2>
     <div class="cards" id="newest"></div>
-    <p style="margin-top:18px"><a class="btn" href="/jobs">See all open roles</a></p>
+    <p style="margin-top:18px"><a class="btn" href="jobs.html">See all open roles</a></p>
   </section>
 
   <section class="sect">
@@ -72,13 +74,13 @@
   <section class="sect">
     <h2>Tell me what to fix</h2>
     <p class="prose" style="margin:0 0 12px;color:var(--muted)">Five short questions on its own page: how useful the list is, whether you found anything worth applying to, and the one thing you would change. About a minute, no account, no email address.</p>
-    <a class="btn" href="/feedback.html">Open the feedback page</a>
+    <a class="btn" href="feedback.html">Open the feedback page</a>
   </section>
 </main>
 
 <footer class="site"><div class="wrap">
   Built and maintained by Santhosh V. Rebuilt every morning at 6 AM IST from public sources.
-  <a href="/about">About</a> · <a href="/report.html">Usage report</a>
+  <a href="about.html">About</a> · <a href="report.html">Usage report</a>
 </div></footer>
 
 <script>
@@ -101,7 +103,7 @@ function ago(d){
   const days = Math.round((Date.now() - t) / 86400000);
   return days <= 0 ? "today" : (days === 1 ? "1 day ago" : days + " days ago");
 }
-fetch("/data/jobs.json").then(r => r.json()).then(jobs => {
+fetch("data/jobs.json").then(r => r.json()).then(jobs => {
   document.getElementById("n-roles").textContent = jobs.length.toLocaleString();
   document.getElementById("n-co").textContent = new Set(jobs.map(j => j.company)).size.toLocaleString();
   document.getElementById("n-src").textContent = new Set(jobs.map(j => j.site)).size.toLocaleString();
@@ -109,7 +111,7 @@ fetch("/data/jobs.json").then(r => r.json()).then(jobs => {
   const host = document.getElementById("newest");
   newest.forEach(j => {
     const a = document.createElement("a");
-    a.className = "card"; a.href = "/jobs/" + j.id;
+    a.className = "card"; a.href = "job.html?id=" + encodeURIComponent(j.id);
     a.appendChild(mono(j.company));
     const h = document.createElement("h2"); h.textContent = j.title; a.appendChild(h);
     const co = document.createElement("div"); co.className = "co"; co.textContent = j.company; a.appendChild(co);
