@@ -8,6 +8,10 @@ import hashlib
 import json
 import os
 import re
+import time
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 import pandas as pd
@@ -203,6 +207,277 @@ def fmt_salary(row):
     return ""
 
 
+
+# ---------------------------------------------------------------------------
+# Company career pages, straight from the applicant tracking systems.
+#
+# Most product companies and startups publish their openings on an ATS, and
+# every one of those ATSs exposes a public, unauthenticated job-board API that
+# its own careers page calls. Those are the endpoints read here - no logins, no
+# CAPTCHA or bot-check workarounds, nothing whose terms forbid it. Each job
+# keeps the posting's own URL, so Apply goes to the company's posting and never
+# to a search page.
+#
+# Big Indian services firms (TCS, Infosys, Wipro and the like) run their own
+# portals with no public feed, so they are not covered here and cannot be.
+# ---------------------------------------------------------------------------
+
+ATS_GREENHOUSE = [
+    "mongodb", "databricks", "stripe", "sigmoid", "zenoti", "gitlab",
+    "hackerrank", "elastic", "twilio", "groww", "airbnb", "coinbase",
+    "metropolis", "samsara", "flexport", "earnin", "druva", "figma",
+    "brex", "robinhood", "reddit", "lyft", "pinterest", "asana",
+    "instacart", "dropbox", "gusto", "clear", "discord", "airtable",
+    "slice", "porter", "ramp",
+]
+
+ATS_LEVER = [
+    "meesho", "zeta", "dozee", "cred", "fampay", "porter",
+]
+
+ATS_ASHBY = [
+    "sarvam", "kong", "openai", "clickhouse", "vultr", "elevenlabs",
+    "cerebras", "atlan", "diagrid", "notion", "temporal", "cartesia",
+    "fal-ai", "amplitude", "deepgram", "zapier", "sierra", "ramp",
+    "perplexity", "plaid", "baseten", "cohere", "langchain", "rogo",
+    "decagon", "n8n", "supabase", "1password", "modal", "suno",
+    "vanta", "hex", "tenex", "render", "reducto", "parloa",
+    "sentry", "replit", "dust", "linear", "webflow", "openrouter",
+    "coder", "workos", "attio", "astronomer", "synthesia", "tavus",
+    "merge", "pika", "oyster", "glitch", "miro", "zilliz",
+    "posthog", "infisical", "pinecone", "lancedb", "glide", "persona",
+    "resend", "influxdata", "railway", "prefect", "materialize", "speakeasy",
+    "llamaindex", "navi", "unstructured", "restate", "doppler", "inngest",
+    "svix", "runway", "clerk", "checkly", "opsmill", "scaler",
+    "weaviate", "stacker", "hightouch", "neon", "unit", "paragon",
+    "bunny", "bubble",
+]
+
+ATS_SMARTRECRUITERS = [
+    "Sutherland", "Continental", "RobertBosch", "Thales",
+]
+
+# Workable publishes one cross-company search for its own job board. It returns
+# 20 per page and starts refusing above that, so we drive it with the same terms
+# the rest of the site uses, one page each.
+ATS_WORKABLE_TERMS = ["embedded engineer", "vlsi engineer", "electronics engineer",
+                      "hardware engineer", "software developer", "full stack developer",
+                      "data analyst", "mechanical design engineer", "civil engineer",
+                      "electrical engineer", "digital marketing", "business analyst",
+                      "content writer", "hr recruiter", "qa engineer", "graduate trainee"]
+
+ATS_INDIA = ["india", "bengaluru", "bangalore", "hyderabad", "pune", "chennai", "mumbai",
+             "gurgaon", "gurugram", "noida", "new delhi", "delhi", "ahmedabad", "kolkata",
+             "jaipur", "indore", "coimbatore", "kochi", "cochin", "trivandrum",
+             "thiruvananthapuram", "chandigarh", "mysore", "mysuru", "nagpur",
+             "visakhapatnam", "bhubaneswar", "thane", "vadodara", "surat", "lucknow",
+             "madurai", "trichy", "tiruchirappalli", "salem", "vellore", "tirupati",
+             "warangal", "guntur", "nashik", "goa", "dehradun", "jodhpur", "udaipur",
+             "raipur", "ranchi", "patna", "bhopal", "kanpur", "agra", "tirunelveli",
+             "erode", "hosur", "manipal", "mangalore", "belgaum", "hubli", "aurangabad",
+             "kolhapur", "solapur", "amritsar", "ludhiana", "jalandhar", "guwahati",
+             "siliguri", "durgapur", "asansol", "cuttack", "rourkela", "tirupur",
+             "tiruppur", "pondicherry", "puducherry", "nagercoil", "thoothukudi",
+             "dindigul", "karur", "namakkal"]
+
+ATS_FIELD_WORDS = {
+    "Electronics": ["embedded", "vlsi", "electronics", "hardware", "asic", "fpga", "pcb", "rf ", "signal integrity", "verilog", "cae"],
+    "Software": ["software", "developer", "full stack", "fullstack", "backend", "frontend", "web", "python", "java", "react", "node"],
+    "Data": ["data analyst", "data science", "data engineer", "analytics", "machine learning", "business intelligence"],
+    "Mechanical": ["mechanical", "design engineer", "cad", "solidworks", "catia", "hvac", "manufacturing"],
+    "Civil": ["civil", "structural", "site engineer", "construction", "quantity survey"],
+    "Electrical": ["electrical", "power system", "substation", "switchgear", "electric"],
+    "Marketing": ["marketing", "seo", "social media", "brand", "growth", "campaign"],
+    "Business": ["business analyst", "operations", "strategy", "consultant", "product manager", "sales"],
+    "Content": ["content", "writer", "editor", "copywriter", "documentation"],
+    "HR": ["hr ", "human resource", "recruit", "talent", "people operations"],
+    "QA": ["qa ", "quality assurance", "tester", "testing", "sdet", "automation test"],
+}
+
+ATS_TAG_RE = re.compile(r"<[^>]+>")
+ATS_UA = ("JobRadarBot/1.0 (personal job board; "
+          "+https://github.com/santhoshvijayaragavan07-crypto/Job-radar)")
+ATS_COLUMNS = ["title", "company", "location", "job_url", "description", "date_posted",
+               "site", "job_type", "is_remote", "search_field", "search_location"]
+
+
+def ats_is_india(text):
+    if not text:
+        return False
+    low = text.lower()
+    if re.search(r"\bindia\b", low):
+        return True
+    return any(k in low for k in ATS_INDIA)
+
+
+def ats_clean(html, limit=1200):
+    if not html:
+        return ""
+    text = ATS_TAG_RE.sub(" ", str(html))
+    text = (text.replace("&amp;", "&").replace("&nbsp;", " ").replace("&quot;", '"')
+                .replace("&#39;", "'").replace("&lt;", "<").replace("&gt;", ">"))
+    return re.sub(r"\s+", " ", text).strip()[:limit]
+
+
+def ats_get(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": ATS_UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def ats_field_for(title, summary):
+    hay = (title + " " + summary).lower()
+    best, best_hits = "Other", 0
+    for field, words in ATS_FIELD_WORDS.items():
+        hits = sum(1 for w in words if w in hay)
+        if hits > best_hits:
+            best, best_hits = field, hits
+    return best
+
+
+def ats_row(title, company, location, url, summary, date_posted, site, job_type=""):
+    return {
+        "title": title or "", "company": company or "", "location": location or "",
+        "job_url": url or "", "description": summary or "", "date_posted": date_posted or "",
+        "site": site, "job_type": job_type or "",
+        "is_remote": "remote" in (location or "").lower(),
+        "search_field": ats_field_for(title or "", summary or ""),
+        "search_location": "India",
+    }
+
+
+def ats_greenhouse(token):
+    rows = []
+    data = ats_get("https://boards-api.greenhouse.io/v1/boards/%s/jobs?content=true" % token)
+    for j in data.get("jobs") or []:
+        loc = (j.get("location") or {}).get("name") or ""
+        if not ats_is_india(loc):
+            continue
+        rows.append(ats_row(j.get("title"), j.get("company_name") or token.title(), loc,
+                            j.get("absolute_url"), ats_clean(j.get("content")),
+                            (j.get("updated_at") or "")[:10], "Greenhouse"))
+    return rows
+
+
+def ats_lever(token):
+    rows = []
+    for j in ats_get("https://api.lever.co/v0/postings/%s?mode=json" % token) or []:
+        cats = j.get("categories") or {}
+        loc = cats.get("location") or ""
+        if not ats_is_india(loc):
+            continue
+        rows.append(ats_row(j.get("text"), token.title(), loc, j.get("hostedUrl"),
+                            ats_clean(j.get("descriptionPlain") or j.get("description")),
+                            time.strftime("%Y-%m-%d", time.gmtime((j.get("createdAt") or 0) / 1000)),
+                            "Lever", cats.get("commitment") or ""))
+    return rows
+
+
+def ats_ashby(token):
+    rows = []
+    for j in ats_get("https://api.ashbyhq.com/posting-api/job-board/%s" % token).get("jobs") or []:
+        locs = [j.get("location") or ""] + [(s or {}).get("location", "")
+                                            for s in (j.get("secondaryLocations") or [])]
+        loc = ", ".join(x for x in locs if x)
+        if not ats_is_india(loc):
+            continue
+        rows.append(ats_row(j.get("title"), token.replace("-", " ").title(), loc, j.get("jobUrl"),
+                            ats_clean(j.get("descriptionPlain") or j.get("descriptionHtml")),
+                            (j.get("publishedAt") or "")[:10], "Ashby",
+                            j.get("employmentType") or ""))
+    return rows
+
+
+def ats_smartrecruiters(token):
+    rows, offset = [], 0
+    while offset < 600:
+        data = ats_get("https://api.smartrecruiters.com/v1/companies/%s/postings"
+                       "?limit=100&offset=%d" % (token, offset))
+        content = data.get("content") or []
+        for j in content:
+            loc = j.get("location") or {}
+            where = " ".join(str(loc.get(k) or "") for k in ("city", "region", "country"))
+            if not ats_is_india(where):
+                continue
+            url = ""
+            try:
+                detail = ats_get("https://api.smartrecruiters.com/v1/companies/%s/postings/%s"
+                                 % (token, j.get("id")))
+                url = detail.get("applyUrl") or detail.get("postingUrl") or ""
+            except Exception:
+                url = ""
+            if not url:
+                continue
+            rows.append(ats_row(j.get("name"), (j.get("company") or {}).get("name") or token,
+                                where.strip(" ,"), url, "",
+                                (j.get("releasedDate") or "")[:10], "SmartRecruiters",
+                                (j.get("typeOfEmployment") or {}).get("label") or ""))
+        offset += 100
+        if offset >= (data.get("totalFound") or 0) or not content:
+            break
+    return rows
+
+
+def ats_workable(term):
+    rows = []
+    url = ("https://jobs.workable.com/api/v1/jobs?location=India&limit=20&query="
+           + urllib.parse.quote(term))
+    for j in ats_get(url).get("jobs") or []:
+        loc = j.get("location") or {}
+        where = ", ".join(x for x in [loc.get("city"), loc.get("subregion"), loc.get("countryName")]
+                          if x) or "India"
+        rows.append(ats_row(j.get("title"), (j.get("company") or {}).get("title") or "",
+                            where + (" (remote)" if j.get("workplace") == "remote" else ""),
+                            j.get("url"), ats_clean(j.get("description")),
+                            (j.get("created") or "")[:10], "Workable",
+                            j.get("employmentType") or ""))
+    return rows
+
+
+def collect_ats():
+    """Every India posting we can read straight from a company's own job board."""
+    jobs, failures = [], []
+    tasks = ([("greenhouse", t) for t in ATS_GREENHOUSE] + [("lever", t) for t in ATS_LEVER]
+             + [("ashby", t) for t in ATS_ASHBY]
+             + [("smartrecruiters", t) for t in ATS_SMARTRECRUITERS])
+    fns = {"greenhouse": ats_greenhouse, "lever": ats_lever,
+           "ashby": ats_ashby, "smartrecruiters": ats_smartrecruiters}
+
+    def one(task):
+        ats, token = task
+        try:
+            return fns[ats](token), None
+        except Exception as e:
+            return [], "%s:%s:%s" % (ats, token, type(e).__name__)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for rows, err in pool.map(one, tasks):
+            jobs.extend(rows)
+            if err:
+                failures.append(err)
+
+    for term in ATS_WORKABLE_TERMS:
+        try:
+            jobs.extend(ats_workable(term))
+        except Exception as e:
+            failures.append("workable:%s:%s" % (term, type(e).__name__))
+        time.sleep(0.8)
+
+    seen, unique = set(), []
+    for j in jobs:
+        key = (j["title"].lower().strip(), j["company"].lower().strip())
+        if key in seen or not j["job_url"]:
+            continue
+        seen.add(key)
+        unique.append(j)
+
+    print("  company career pages: %d postings from %d companies (%d boards unreachable)"
+          % (len(unique), len({j["company"] for j in unique}), len(failures)))
+    if not unique:
+        return pd.DataFrame(columns=ATS_COLUMNS)
+    return pd.DataFrame(unique, columns=ATS_COLUMNS)
+
+
 def collect():
     frames = []
     for location in LOCATIONS + ["Remote"]:
@@ -228,6 +503,9 @@ def collect():
                     except Exception as e:
                         # One failing site or search must not stop the whole run
                         print(f"  skipped {site} / {term} / {location}: {type(e).__name__}")
+    ats = collect_ats()
+    if ats is not None and len(ats):
+        frames.append(ats)
     if not frames:
         return pd.DataFrame()
     all_jobs = pd.concat(frames, ignore_index=True)
@@ -235,6 +513,10 @@ def collect():
     all_jobs["dedupe_key"] = all_jobs["title"].map(norm) + "|" + all_jobs["company"].map(norm)
     all_jobs = all_jobs.drop_duplicates(subset="dedupe_key")
     return all_jobs
+
+
+KEEP_EMPTY = {"id", "title", "company", "location", "url", "date_posted", "score",
+              "tier", "field", "site", "skills", "snippet", "remote"}
 
 
 def build_records(df):
@@ -263,7 +545,7 @@ def build_records(df):
         logo = safe_str(row.get("company_logo"))
         if not logo.startswith("http"):
             logo = ""
-        records.append({
+        rec = {
             "id": hashlib.md5(norm(title + "|" + company).encode()).hexdigest()[:10],
             "title": title,
             "company": company,
@@ -282,7 +564,10 @@ def build_records(df):
             "logo": logo,
             "skills": find_skills(title, summary),
             "snippet": snippet,
-        })
+        }
+        # Keep the page light: leave out the optional keys when they are empty.
+        records.append({k: v for k, v in rec.items()
+                        if v not in ("", None) or k in KEEP_EMPTY})
     records.sort(key=lambda r: (r["score"], r["date_posted"]), reverse=True)
     return records
 
@@ -1095,321 +1380,6 @@ render();
 })();
 </script>
 
-<script id="jr-auth">
-/* Job Radar accounts: email one-time-code sign-in, saved and applied jobs.
-   Self-contained: builds its own UI, so the page markup stays untouched.
-   Nothing is stored unless someone signs in. */
-(function () {
-  var SB_URL = "SUPABASE_URL_PLACEHOLDER";
-  var SB_KEY = "SUPABASE_ANON_KEY_PLACEHOLDER";
-  var SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
-  var configured = SB_URL.indexOf("PLACEHOLDER") < 0 && SB_KEY.indexOf("PLACEHOLDER") < 0;
-
-  var sb = null, user = null, mine = {};   // job_id -> {state, applied_at}
-  var byId = function (id) { return document.getElementById(id); };
-
-  var CSS = ""
-    + "#jr-auth-wrap{display:flex;gap:10px;align-items:center}"
-    + "#jr-auth-wrap button{background:none;border:1px solid var(--line,#e3e7ec);color:var(--ink-2,#5b6470);"
-    + "border-radius:9px;padding:7px 13px;font-size:.85rem;font-weight:600;cursor:pointer}"
-    + "#jr-auth-wrap button:hover{border-color:var(--accent,#0a66c2);color:var(--accent,#0a66c2)}"
-    + "#jr-auth-wrap .who{font-size:.8rem;color:var(--ink-2,#5b6470);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-    + "#jr-auth-panel{position:fixed;inset:0;background:#17202b66;display:none;align-items:center;justify-content:center;z-index:200;padding:18px}"
-    + "#jr-auth-panel.on{display:flex}"
-    + "#jr-auth-card{background:#fff;border-radius:14px;max-width:400px;width:100%;padding:24px;box-shadow:0 18px 50px #17202b33}"
-    + "#jr-auth-card h3{font-size:1.1rem;margin-bottom:8px}"
-    + "#jr-auth-card p{font-size:.86rem;color:#5b6470;line-height:1.5;margin-bottom:12px}"
-    + "#jr-auth-card input{width:100%;border:1px solid #e3e7ec;border-radius:9px;padding:11px 13px;font-size:.92rem;margin-bottom:10px}"
-    + "#jr-auth-card .go{width:100%;background:#0a66c2;color:#fff;border:0;border-radius:9px;padding:11px;font-weight:600;font-size:.92rem;cursor:pointer}"
-    + "#jr-auth-card .go[disabled]{opacity:.6;cursor:default}"
-    + "#jr-auth-card .close{background:none;border:0;color:#8a94a1;font-size:.82rem;cursor:pointer;margin-top:10px;padding:0}"
-    + "#jr-auth-msg{font-size:.82rem;color:#b42318;min-height:1em;margin-bottom:8px}"
-    + ".jr-state{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;"
-    + "padding:3px 9px;border-radius:999px;margin-left:8px}"
-    + ".jr-state.saved{background:#eef5fd;color:#084d94}.jr-state.applied{background:#ecfdf3;color:#15803d}"
-    + ".jr-apply-btn{background:none;border:0;color:#0a66c2;font-size:.83rem;font-weight:600;cursor:pointer;padding:6px 0 0}"
-    + "#jr-my{display:none;margin:26px 0 6px;background:#fff;border:1px solid #e3e7ec;border-radius:14px;padding:20px 22px}"
-    + "#jr-my.on{display:block}"
-    + "#jr-my h2{font-size:1.1rem;margin-bottom:4px}"
-    + "#jr-my p.sub{font-size:.86rem;color:#5b6470;margin-bottom:12px}"
-    + ".jr-row{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border-top:1px solid #eef1f4;padding:10px 0}"
-    + ".jr-row:first-of-type{border-top:0}"
-    + ".jr-row a{color:#17202b;font-weight:600;font-size:.92rem;text-decoration:none}"
-    + ".jr-row a:hover{color:#0a66c2;text-decoration:underline}"
-    + ".jr-row .co{color:#5b6470;font-size:.82rem}"
-    + ".jr-row button{background:none;border:0;color:#8a94a1;font-size:.78rem;cursor:pointer}"
-    + ".jr-row button:hover{color:#b42318}";
-
-  function style() {
-    var s = document.createElement("style");
-    s.textContent = CSS;
-    document.head.appendChild(s);
-  }
-
-  function nav() {
-    var links = document.querySelector(".nav-links");
-    if (!links || byId("jr-auth-wrap")) return;
-    var wrap = document.createElement("span");
-    wrap.id = "jr-auth-wrap";
-    wrap.innerHTML = '<button type="button" id="jr-signin">Sign in</button>';
-    links.appendChild(wrap);
-    var my = document.createElement("a");
-    my.href = "#my-jobs"; my.id = "jr-my-link"; my.textContent = "My Jobs"; my.style.display = "none";
-    links.insertBefore(my, links.querySelector(".updated-pill") || null);
-    byId("jr-signin").onclick = function () { openPanel(); };
-  }
-
-  function panel() {
-    if (byId("jr-auth-panel")) return;
-    var p = document.createElement("div");
-    p.id = "jr-auth-panel";
-    p.innerHTML = ''
-      + '<div id="jr-auth-card" role="dialog" aria-modal="true" aria-label="Sign in to Job Radar">'
-      + '<h3>Sign in to Job Radar</h3>'
-      + '<p>We email you a 6-digit code. No password, no Google account.</p>'
-      + '<p>What we store: your email address, and which jobs you save or mark as applied. '
-      + 'Your resume is still read in your browser and never uploaded or stored.</p>'
-      + '<div id="jr-auth-msg"></div>'
-      + '<input id="jr-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address">'
-      + '<button type="button" class="go" id="jr-send">Email me a code</button>'
-      + '<div id="jr-code-step" hidden>'
-      + '<input id="jr-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" aria-label="6-digit code from the email">'
-      + '<button type="button" class="go" id="jr-verify">Sign in</button>'
-      + '</div>'
-      + '<button type="button" class="close" id="jr-close">Close</button>'
-      + '</div>';
-    document.body.appendChild(p);
-    byId("jr-close").onclick = function () { p.classList.remove("on"); };
-    p.onclick = function (e) { if (e.target === p) p.classList.remove("on"); };
-    byId("jr-send").onclick = sendCode;
-    byId("jr-verify").onclick = verifyCode;
-  }
-
-  function msg(t) { var m = byId("jr-auth-msg"); if (m) m.textContent = t || ""; }
-
-  function openPanel() {
-    if (!configured) { alert("Sign-in is not switched on yet."); return; }
-    panel();
-    byId("jr-auth-panel").classList.add("on");
-    byId("jr-email").focus();
-  }
-
-  function loadSdk(cb) {
-    if (window.supabase && window.supabase.createClient) return cb(null);
-    var s = document.createElement("script");
-    s.src = SDK;
-    s.onload = function () { cb(null); };
-    s.onerror = function () { cb(new Error("load")); };
-    document.head.appendChild(s);
-  }
-
-  function client(cb) {
-    if (sb) return cb(null, sb);
-    loadSdk(function (err) {
-      if (err) { msg("Could not load the sign-in library. Check your connection."); return cb(err); }
-      sb = window.supabase.createClient(SB_URL, SB_KEY);
-      cb(null, sb);
-    });
-  }
-
-  function sendCode() {
-    var email = (byId("jr-email").value || "").trim();
-    if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) { msg("That does not look like an email address."); return; }
-    msg("");
-    byId("jr-send").disabled = true;
-    client(function (err, c) {
-      if (err) { byId("jr-send").disabled = false; return; }
-      c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } })
-        .then(function (r) {
-          byId("jr-send").disabled = false;
-          if (r.error) { msg(r.error.message); return; }
-          byId("jr-code-step").hidden = false;
-          byId("jr-code").focus();
-          msg("");
-          byId("jr-auth-msg").style.color = "#15803d";
-          byId("jr-auth-msg").textContent = "Code sent to " + email + ". It can take a minute.";
-        });
-    });
-  }
-
-  function verifyCode() {
-    var email = (byId("jr-email").value || "").trim();
-    var code = (byId("jr-code").value || "").trim();
-    if (!/^\\d{6}$/.test(code)) { msg("Enter the 6-digit code from the email."); return; }
-    byId("jr-verify").disabled = true;
-    client(function (err, c) {
-      if (err) { byId("jr-verify").disabled = false; return; }
-      c.auth.verifyOtp({ email: email, token: code, type: "email" }).then(function (r) {
-        byId("jr-verify").disabled = false;
-        if (r.error) { msg(r.error.message); return; }
-        byId("jr-auth-panel").classList.remove("on");
-        msg("");
-        if (r.data && r.data.user) signedIn(r.data.user);
-      });
-    });
-  }
-
-  function signedIn(u) {
-    user = u;
-    var wrap = byId("jr-auth-wrap");
-    var link = byId("jr-my-link");
-    if (!wrap) return;
-    if (u) {
-      wrap.innerHTML = '<span class="who" title="' + u.email + '">' + u.email + '</span>'
-        + '<button type="button" id="jr-signout">Sign out</button>';
-      byId("jr-signout").onclick = function () { sb.auth.signOut(); };
-      if (link) link.style.display = "";
-      pull();
-    } else {
-      mine = {};
-      wrap.innerHTML = '<button type="button" id="jr-signin">Sign in</button>';
-      byId("jr-signin").onclick = openPanel;
-      if (link) link.style.display = "none";
-      byId("jr-my").classList.remove("on");
-      renderMy();
-      markCards();
-    }
-  }
-
-  function pull() {
-    if (!sb || !user) return;
-    sb.from("saved_jobs").select("job_id,state,applied_at").then(function (r) {
-      mine = {};
-      (r.data || []).forEach(function (row) { mine[row.job_id] = row; });
-      mergeLocal();
-      renderMy();
-      markCards();
-    });
-  }
-
-  // jobs saved while signed out live in localStorage; fold them in on first sign-in
-  function mergeLocal() {
-    var local = [];
-    try { local = JSON.parse(localStorage.getItem("jr-saved") || "[]"); } catch (e) { local = []; }
-    var todo = local.filter(function (id) { return !mine[id]; });
-    if (!todo.length) return;
-    var rows = todo.map(function (id) { return { user_id: user.id, job_id: id, state: "saved" }; });
-    sb.from("saved_jobs").upsert(rows, { onConflict: "user_id,job_id" }).then(function () { pull(); });
-  }
-
-  function setState(id, state) {
-    if (!user) return;
-    var row = { user_id: user.id, job_id: id, state: state };
-    if (state === "applied") row.applied_at = new Date().toISOString();
-    sb.from("saved_jobs").upsert(row, { onConflict: "user_id,job_id" }).then(function () {
-      mine[id] = row;
-      renderMy(); markCards();
-    });
-  }
-
-  function drop(id) {
-    if (!user) return;
-    sb.from("saved_jobs").delete().eq("user_id", user.id).eq("job_id", id).then(function () {
-      delete mine[id];
-      renderMy(); markCards();
-    });
-  }
-
-  function jobById(id) {
-    if (typeof JOBS === "undefined") return null;
-    for (var i = 0; i < JOBS.length; i++) if (JOBS[i].id === id) return JOBS[i];
-    return null;
-  }
-
-  function mySection() {
-    if (byId("jr-my")) return byId("jr-my");
-    var s = document.createElement("section");
-    s.id = "jr-my";
-    s.setAttribute("aria-label", "My jobs");
-    s.innerHTML = '<h2>My Jobs</h2><p class="sub">The jobs you saved or marked as applied, kept against your email. '
-      + 'Email alerts about these jobs are not switched on yet.</p><div id="jr-my-list"></div>';
-    var list = byId("list");
-    if (list && list.parentNode) list.parentNode.insertBefore(s, list);
-    return s;
-  }
-
-  function renderMy() {
-    var box = byId("jr-my-list");
-    if (!box) return;
-    var ids = Object.keys(mine);
-    if (!ids.length) {
-      box.innerHTML = '<p class="sub">Nothing yet. Use the heart to save a job, or "I applied" on a job you applied to.</p>';
-      return;
-    }
-    var rows = ids.map(function (id) {
-      var j = jobById(id) || {};
-      var st = mine[id].state || "saved";
-      return '<div class="jr-row"><span><a href="' + (j.url || "#") + '" target="_blank" rel="noopener">'
-        + (j.title || id) + '</a><span class="jr-state ' + st + '">' + st + '</span><br>'
-        + '<span class="co">' + (j.company || "") + (j.location ? " · " + j.location : "") + '</span></span>'
-        + '<button type="button" data-drop="' + id + '">Remove</button></div>';
-    });
-    box.innerHTML = rows.join("");
-    box.querySelectorAll("[data-drop]").forEach(function (b) {
-      b.onclick = function () { drop(b.getAttribute("data-drop")); };
-    });
-  }
-
-  function markCards() {
-    document.querySelectorAll("#list .job").forEach(function (card) {
-      var heart = card.querySelector(".save");
-      if (!heart) return;
-      var id = heart.dataset.id;
-      var state = mine[id] && mine[id].state;
-      var actions = card.querySelector(".job-actions");
-      var old = card.querySelector(".jr-apply-btn");
-      if (old) old.remove();
-      if (state) {
-        var tag = card.querySelector(".jr-state");
-        if (!tag) {
-          tag = document.createElement("span");
-          tag.className = "jr-state " + state;
-          tag.textContent = state;
-          var h3 = card.querySelector("h3");
-          if (h3) h3.appendChild(tag);
-        }
-      }
-      if (user && actions && state !== "applied") {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "jr-apply-btn"; b.textContent = "I applied";
-        b.onclick = function () { setState(id, "applied"); };
-        actions.appendChild(b);
-      }
-    });
-  }
-
-  function boot() {
-    if (!configured) return;           // no project connected yet: leave the page exactly as it is
-    style(); nav(); panel(); mySection();
-    client(function (err, c) {
-      if (err) return;
-      c.auth.getSession().then(function (r) {
-        signedIn(r.data && r.data.session ? r.data.session.user : null);
-      });
-      c.auth.onAuthStateChange(function (ev, session) {
-        signedIn(session ? session.user : null);
-      });
-    });
-    // the heart is the page's own save control: mirror it when signed in
-    document.addEventListener("click", function (e) {
-      var sv = e.target.closest && e.target.closest(".save");
-      if (!sv || !user) return;
-      var id = sv.dataset.id;
-      if (sv.classList.contains("saved")) setState(id, "saved"); else drop(id);
-    });
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest('a[href="#my-jobs"]');
-      if (!a) return;
-      byId("jr-my").classList.add("on");
-      renderMy();
-      byId("jr-my").scrollIntoView({ block: "start" });
-    });
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-})();
-</script>
 </body>
 </html>
 """
