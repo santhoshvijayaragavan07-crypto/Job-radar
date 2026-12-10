@@ -9,30 +9,56 @@ dashboard. Anyone can upload their own resume and get the jobs that match it.
 ## How it works
 
 - `scrape_jobs.py` collects jobs from Indeed and LinkedIn (via JobSpy) for the
-  search terms listed under `FIELD_TERMS`, removes duplicates, drops senior
-  roles, and scores each job for fresher-fit. The score is field-neutral: it
-  rewards fresher-friendly wording and recognisable skills, and gives no field
-  a head start. A full run makes about 128 searches and takes roughly 20-40
-  minutes on GitHub Actions.
+ search terms listed under `FIELD_TERMS`, removes duplicates, drops senior
+ roles, and scores each job for fresher-fit. The score is field-neutral: it
+ rewards fresher-friendly wording and recognisable skills, and gives no field
+ a head start. A full run makes about 128 searches and takes roughly 20-40
+ minutes on GitHub Actions.
 - `.github/workflows/daily.yml` runs the script every day at 6 AM IST
-  (GitHub Actions) and saves the new dashboard.
-- `index.html` is the dashboard. It is a plain static page, so any static
-  host (Vercel, GitHub Pages, Netlify) can serve it.
+ (GitHub Actions) and saves the new dashboard.
+- `data/jobs.json` is the job list the pages read. The pages fetch it in the
+ browser, so the site stays a set of plain static files: any static host
+ (Vercel, GitHub Pages, Netlify) can serve it, with no server and no build step.
+
+## Pages and routes
+
+`vercel.json` maps the clean routes to the files. Each page is standalone and
+reads `data/jobs.json` in the browser.
+
+| Route | File | What it is |
+| --- | --- | --- |
+| `/` | `home.html` | Landing page: live counts, the newest roles, how the matching works, and the feedback link |
+| `/jobs` | `jobs.html` | The board: search, filters for source, role family, location, job type, posted date and work mode, sort, and 30 more per tap |
+| `/jobs/<id>` | `job.html` | One role: the listing text that was collected, the facts, similar roles, and the apply button that goes to the original posting |
+| `/match` | `index.html` | The resume matcher, unchanged: upload a resume and every role is scored against it in the browser |
+| `/insights` | `insights.html` | Counts by area, role family, company and source, taken from the same list the board shows |
+| `/about` | `about.html` | What the site collects, what it does not, and where the numbers come from |
+| `/report` | `report.html` | Usage numbers with the time they were read |
+| `/feedback` | `feedback.html` | The feedback form |
+
+Two honest limits worth knowing before reading the numbers: the job list has no
+experience or salary field, so the type filter says "Not stated" for listings
+that do not declare one, and companies that run their own portals with no public
+feed (the large IT services firms) are not covered at all.
+
+The same files are also served by GitHub Pages, where there are no rewrites, so
+`404.html` maps the clean routes to their `.html` files and passes
+`/jobs/<id>` through as `job.html?id=<id>`.
 
 ## Setup (about 10 minutes, no coding needed)
 
 1. On github.com, create a new **public** repository called `Job-radar`.
 2. Upload these files (Add file -> Upload files). Keep the folder structure:
-   - `scrape_jobs.py`
-   - `requirements.txt`
-   - `.github/workflows/daily.yml` (create with "Add file -> Create new file"
-     and type the full path as the name)
+ - `scrape_jobs.py`
+ - `requirements.txt`
+ - `.github/workflows/daily.yml` (create with "Add file -> Create new file"
+ and type the full path as the name)
 3. Go to the **Actions** tab, enable workflows, select "Daily Job Radar" and
-   click **Run workflow** once. Wait for the green tick (2-5 minutes).
+ click **Run workflow** once. Wait for the green tick (2-5 minutes).
 4. On vercel.com, sign up with GitHub, choose **Add New -> Project**, import
-   `Job-radar`, leave all settings at default (Framework: Other), and Deploy.
+ `Job-radar`, leave all settings at default (Framework: Other), and Deploy.
 5. Done. Your dashboard is live at your Vercel link, and it refreshes itself
-   every morning.
+ every morning.
 
 ## Matching jobs to a resume
 
