@@ -444,11 +444,13 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   #more:hover { border-color: var(--accent); }
   .tag.fld { background: var(--good-bg); color: var(--accent-dark); }
   .chip .n { opacity: .6; font-size: .74rem; margin-left: 2px; }
-  .feedback { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 26px 0; }
+  .feedback { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin: 6px 0 26px; }
   .feedback h2 { font-size: 1.15rem; margin-bottom: 6px; }
   .feedback p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
   .feedback details { margin-top: 14px; }
-  .feedback summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+  .feedback summary { cursor: pointer; display: inline-block; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.9rem; padding: 10px 20px; border-radius: 9px; list-style: none; }
+  .feedback summary::-webkit-details-marker { display: none; }
+  .feedback summary:hover { background: var(--accent-dark); }
   .feedback iframe { width: 100%; border: 0; margin-top: 14px; border-radius: 10px; background: #fff; }
   .fbsmall { font-size: 0.78rem; color: #8a94a1; margin-top: 10px; }
 .cta.ghost:hover{background:var(--good-bg);color:var(--accent-dark)}
@@ -567,6 +569,16 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   <p id="count" aria-live="polite"></p>
   <section id="list" aria-label="Job listings"></section>
   <div class="morewrap"><button type="button" id="more" hidden>Show more jobs</button></div>
+  <section class="feedback" id="feedback" aria-label="Feedback">
+    <h2>Tell me what to fix</h2>
+    <p>Two lines is enough: what you were looking for, and what Job Radar got wrong. No account, no email address.</p>
+    <details>
+      <summary>Open the feedback form</summary>
+      <iframe title="Job Radar feedback form" src="https://docs.google.com/forms/d/e/1FAIpQLSfoDfpeY44lW9Fu0KlJuNSWEycwtW_YdUahyGyV1CrxSGQVwQ/viewform?embedded=true" loading="lazy" height="640"></iframe>
+    </details>
+    <p class="fbsmall">Answers go to a Google Form that Santhosh owns. Nothing else on the page is sent with them.</p>
+  </section>
+
 
   <section class="insights" id="insights" aria-label="Insights">
     <h2>Insights</h2>
@@ -581,15 +593,6 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
     <p>Job Radar is a personal job tracker built and maintained by Santhosh V, a final-year B.E. ECE student. Every morning at 6 AM IST, a GitHub Actions workflow collects the latest postings from LinkedIn and Indeed for eleven fields, from electronics to marketing, and rebuilds this page. Nothing here is paid for: free sources, free hosting, and no accounts.</p>
     <p>Scores run from 0 to 99 and are about being fresher-friendly, not about any one field: Hot (80+) means the title or description reads like an entry-level role with recognisable skills; Good (49-79) is worth a look; Maybe covers everything else. Which field suits you is decided by your resume, through the matcher above, not by the score.</p>
     <p>Found a bug, or a field that is missing? Use the feedback form below.</p>
-  </section>
-  <section class="feedback" id="feedback" aria-label="Feedback">
-    <h2>Tell me what to fix</h2>
-    <p>Two lines is enough: what you were looking for, and what Job Radar got wrong. No account, no email address.</p>
-    <details>
-      <summary>Open the feedback form</summary>
-      <iframe title="Job Radar feedback form" src="https://docs.google.com/forms/d/e/1FAIpQLSfoDfpeY44lW9Fu0KlJuNSWEycwtW_YdUahyGyV1CrxSGQVwQ/viewform?embedded=true" loading="lazy" height="640"></iframe>
-    </details>
-    <p class="fbsmall">Answers go to a Google Form that Santhosh owns. Nothing else on the page is sent with them.</p>
   </section>
 </main>
 
