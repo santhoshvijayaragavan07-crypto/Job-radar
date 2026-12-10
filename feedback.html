@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tell Job Radar what is working and what to fix. Takes about a minute, no account needed.">
+<meta name="theme-color" content="#0a66c2">
+<title>Feedback - Job Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230a66c2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root { --accent:#0a66c2; --accent-dark:#084d94; --ink:#17202b; --ink-2:#5b6470; --line:#e3e7ec;
+          --card:#fff; --bg:#f6f8fa; --radius:14px; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px 64px; }
+  header.top { border-bottom:1px solid var(--line); background:var(--card); position:sticky; top:0; z-index:5; }
+  header.top .inner { max-width:760px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:14px; }
+  .brand { display:inline-flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.2px;
+           color:var(--ink); text-decoration:none; font-size:1.02rem; }
+  .brand svg { width:22px; height:22px; }
+  header.top .spacer { flex:1; }
+  header.top a.back { font-size:.9rem; font-weight:600; text-decoration:none; color:var(--ink-2); }
+  header.top a.back:hover { color:var(--accent); }
+  h1 { font-size:1.72rem; line-height:1.25; letter-spacing:-.4px; margin:38px 0 8px; }
+  .lede { color:var(--ink-2); margin:0 0 26px; font-size:1.02rem; }
+  form.card, .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+                     padding:26px 26px 22px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .q { padding:20px 0; border-top:1px solid var(--line); }
+  .q:first-of-type { border-top:0; padding-top:0; }
+  .q label.qtitle { display:block; font-weight:650; font-size:.98rem; margin-bottom:4px; }
+  .q .hint { color:var(--ink-2); font-size:.86rem; margin:0 0 12px; }
+  .scale { display:flex; align-items:center; gap:14px; }
+  .scale output { font-variant-numeric:tabular-nums; font-weight:800; font-size:1.5rem; color:var(--accent);
+                  min-width:2.6em; text-align:right; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:99px;
+                      background:linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct,50%), #e6ebf1 var(--pct,50%), #e6ebf1 100%);
+                      outline:none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+                      background:#fff; border:3px solid var(--accent); box-shadow:0 1px 4px rgba(16,24,40,.18); cursor:pointer; }
+  input[type=range]::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:#fff;
+                      border:3px solid var(--accent); cursor:pointer; }
+  .scalelabels { display:flex; justify-content:space-between; color:var(--ink-2); font-size:.78rem; margin-top:6px; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opt { position:relative; }
+  .opt input { position:absolute; opacity:0; pointer-events:none; }
+  .opt span { display:inline-block; padding:8px 14px; border:1px solid var(--line); border-radius:999px;
+              font-size:.88rem; color:var(--ink-2); background:var(--card); cursor:pointer; transition:all .15s; }
+  .opt span:hover { border-color:var(--accent); color:var(--accent); }
+  .opt input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .opt input:focus-visible + span { outline:2px solid var(--accent-dark); outline-offset:2px; }
+  select, textarea { width:100%; font:inherit; font-size:.94rem; color:var(--ink); background:var(--card);
+                     border:1px solid var(--line); border-radius:10px; padding:11px 13px; }
+  select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  textarea { min-height:96px; resize:vertical; }
+  .actions { display:flex; align-items:center; gap:16px; padding-top:22px; border-top:1px solid var(--line); }
+  button.primary { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:13px 24px;
+                   font:inherit; font-weight:700; font-size:.95rem; cursor:pointer; }
+  button.primary:hover { background:var(--accent-dark); }
+  button.primary:disabled { opacity:.6; cursor:not-allowed; }
+  .note { color:var(--ink-2); font-size:.83rem; margin:0; }
+  .err { color:#b42318; font-size:.88rem; margin:12px 0 0; }
+  .done { text-align:center; padding:44px 26px; }
+  .done h2 { margin:0 0 8px; font-size:1.3rem; }
+  .done p { color:var(--ink-2); margin:0 auto 18px; max-width:44ch; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  footer.foot { color:var(--ink-2); font-size:.83rem; text-align:center; margin-top:34px; }
+  footer.foot a { color:var(--ink-2); }
+  @media (max-width:520px) { h1 { font-size:1.45rem; margin-top:26px; } form.card { padding:20px 18px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#0a66c2"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#fff"/></svg>
+      Job Radar
+    </a>
+    <span class="spacer"></span>
+    <a class="back" href="index.html">&larr; Back to jobs</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>How is Job Radar working for you?</h1>
+  <p class="lede">Five questions, about a minute. No account, no email needed. Whatever you say goes straight to Santhosh, who builds this.</p>
+
+  <form class="card" id="fb-form" novalidate>
+    <div class="q">
+      <label class="qtitle" for="rating">How useful is Job Radar to you?</label>
+      <p class="hint">Slide it anywhere from 0 (not useful at all) to 100 (I found something I am applying to).</p>
+      <div class="scale">
+        <input type="range" id="rating" min="0" max="100" step="5" value="60" aria-describedby="rating-out">
+        <output id="rating-out" for="rating">60</output>
+      </div>
+      <div class="scalelabels"><span>Not useful</span><span>Very useful</span></div>
+    </div>
+
+    <div class="q">
+      <label class="qtitle">Did you find anything worth applying to?</label>
+      <p class="hint">Any honest answer helps, including "nothing yet".</p>
+      <div class="opts" role="radiogroup" aria-label="Did you find anything worth applying to?">
+        <label class="opt"><input type="radio" name="found" value="lots" checked><span>Yes, several</span></label>
+        <label class="opt"><input type="radio" name="found" value="few"><span>One or two</span></label>
+        <label class="opt"><input type="radio" name="found" value="none-yet"><span>Not yet</span></label>
+        <label class="opt"><input type="radio" name="found" value="no"><span>Nothing close</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="qtitle" for="field">Which field are you looking in?</label>
+      <p class="hint">So the list can be tuned for the people actually using it.</p>
+      <select id="field">
+        <option value="">Pick one (optional)</option>
+        <option>Electronics</option><option>Software</option><option>Data</option>
+        <option>Mechanical</option><option>Civil</option><option>Electrical</option>
+        <option>Marketing</option><option>Business</option><option>Content</option>
+        <option>HR</option><option>QA</option><option>Other</option>
+      </select>
+    </div>
+
+    <div class="q">
+      <label class="qtitle" for="fix">What is the one thing you would fix?</label>
+      <p class="hint">A sentence is plenty. This is the question that changes what gets built next.</p>
+      <textarea id="fix" maxlength="800" placeholder="For example: more Chennai jobs, or show the salary more often"></textarea>
+    </div>
+
+    <div class="q">
+      <label class="qtitle" for="thoughts">Anything else you want to say?</label>
+      <p class="hint">Optional. Bugs, missing fields, a job you wish was there.</p>
+      <textarea id="thoughts" maxlength="1200"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit" id="fb-send">Send feedback</button>
+      <p class="note" id="fb-note">No account, no tracking of who you are.</p>
+    </div>
+    <p class="err" id="fb-err" hidden></p>
+    <div class="hp"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+  </form>
+
+  <div class="card done" id="fb-done" hidden>
+    <h2>Thank you, that is in.</h2>
+    <p id="fb-done-text">Your feedback went straight through. It genuinely shapes what gets built next.</p>
+    <a class="back" href="index.html">Back to the job list &rarr;</a>
+  </div>
+
+  <footer class="foot">
+    <p>Job Radar is a free, personal job board for fresher roles in India. <a href="index.html">See the jobs</a>.</p>
+  </footer>
+</div>
+
+<script>
+// Same Supabase project as the accounts work. Until it is configured, the
+// submit hands off to the short Google Form so no response is lost.
+var SUPABASE_URL = "https://fslwfvmlvvobewqpnodt.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_zh_hngKiyoTBg-edwGaPTw_PGTW4Smy";
+var FALLBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfoDfpeY44lW9Fu0KlJuNSWEycwtW_YdUahyGyV1CrxSGQVwQ/viewform";
+
+var rating = document.getElementById("rating");
+var out = document.getElementById("rating-out");
+function paint() {
+  out.textContent = rating.value;
+  rating.style.setProperty("--pct", rating.value + "%");
+}
+rating.addEventListener("input", paint);
+paint();
+
+function showError(msg) {
+  var e = document.getElementById("fb-err");
+  e.textContent = msg;
+  e.hidden = false;
+}
+
+function payload() {
+  var found = document.querySelector('input[name="found"]:checked');
+  return {
+    rating: parseInt(rating.value, 10),
+    found_jobs: found ? found.value : "",
+    field: document.getElementById("field").value || "",
+    fix_text: document.getElementById("fix").value.trim().slice(0, 800),
+    thoughts: document.getElementById("thoughts").value.trim().slice(0, 1200),
+    page: location.pathname,
+    referrer: document.referrer ? location.host : "",
+    created_at: new Date().toISOString()
+  };
+}
+
+function finish() {
+  document.getElementById("fb-form").hidden = true;
+  document.getElementById("fb-done").hidden = false;
+  document.getElementById("fb-done").scrollIntoView({ block: "center" });
+}
+
+function sendToSupabase(data) {
+  var url = SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/feedback";
+  return fetch(url, {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify(data)
+  }).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return true;
+  });
+}
+
+document.getElementById("fb-form").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  if (document.getElementById("website").value) return; // bot
+  var btn = document.getElementById("fb-send");
+  var err = document.getElementById("fb-err");
+  err.hidden = true;
+
+  var last = parseInt(localStorage.getItem("jr-fb-last") || "0", 10);
+  if (Date.now() - last < 30000) {
+    showError("You just sent one. Give it half a minute before sending another.");
+    return;
+  }
+
+  var data = payload();
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+
+  var configured = SUPABASE_URL.indexOf("PLACEHOLDER") === -1 && SUPABASE_ANON_KEY.indexOf("PLACEHOLDER") === -1;
+  if (!configured) {
+    // Nothing is lost before the database exists: hand off to the short form.
+    localStorage.setItem("jr-fb-last", String(Date.now()));
+    var draft = "Rating: " + data.rating + "/100\nFound jobs: " + data.found_jobs +
+                "\nField: " + data.field + "\nFix: " + data.fix_text + "\nMore: " + data.thoughts;
+    try { navigator.clipboard && navigator.clipboard.writeText(draft); } catch (e) {}
+    window.open(FALLBACK_FORM, "_blank", "noopener");
+    document.getElementById("fb-done-text").textContent =
+      "The short form just opened in a new tab, and your answers are on your clipboard to paste in. Until the new feedback database is live, that form is where responses land.";
+    finish();
+    return;
+  }
+
+  sendToSupabase(data).then(function () {
+    localStorage.setItem("jr-fb-last", String(Date.now()));
+    try { if (window.posthog) window.posthog.capture("feedback_sent", { rating: data.rating, found_jobs: data.found_jobs }); } catch (e) {}
+    finish();
+  }).catch(function (e) {
+    btn.disabled = false;
+    btn.textContent = "Send feedback";
+    showError("That did not send (" + e.message + "). Try again, or email it to the address in the footer.");
+  });
+});
+</script>
+</body>
+</html>
