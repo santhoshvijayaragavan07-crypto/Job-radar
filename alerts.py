@@ -104,6 +104,15 @@ def api(path, method="GET", body=None, key=None, base=None, prefer=None):
     return json.loads(raw) if raw.strip() else None
 
 
+def _scrub(text):
+    """Never let the SMTP login or password reach a log line."""
+    for key in ("SMTP_PASS", "SMTP_USER"):
+        val = os.environ.get(key) or ""
+        if val and val in text:
+            text = text.replace(val, "***")
+    return text
+
+
 def send_mail(to_addr, lines):
     host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
     port = int(os.environ.get("SMTP_PORT", "587"))
@@ -207,7 +216,7 @@ def main():
         try:
             send_mail(to_addr, lines)
         except Exception as exc:  # noqa: BLE001 - one bad address must not stop the rest
-            print("alerts: send failed for %s: %s" % (to_addr, exc))
+            print("alerts: send failed for %s: %s" % (to_addr, _scrub(str(exc))))
             failed += len(rows)
             continue
         api("/rest/v1/alerts_sent", method="POST", key=key, prefer="return=minimal",
