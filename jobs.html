@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs · Job Radar</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Fresher jobs across India, collected every morning from public job feeds and company career pages, with filters for source, role family, city and work mode.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Job Radar">
+<meta property="og:title" content="Jobs · Job Radar">
+<meta property="og:description" content="920 fresher roles from 7 public sources, rebuilt every morning at 6 AM IST.">
+<meta property="og:url" content="https://job-radar-3k11.vercel.app/jobs">
+<meta property="og:image" content="https://job-radar-3k11.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jobs · Job Radar">
+<meta name="twitter:description" content="920 fresher roles from 7 public sources, rebuilt every morning at 6 AM IST.">
+<meta name="twitter:image" content="https://job-radar-3k11.vercel.app/og.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/">Job <span>Radar</span></a>
+    <nav class="main">
+      <a href="/">Home</a>
+      <a class="on" href="/jobs">Jobs</a>
+      <a href="/match">Match</a>
+      <a href="/insights">Insights</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="hright">
+      <a href="/report.html">Usage report</a>
+      <a class="btn" id="signin" href="#">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="board">
+    <aside class="rail" id="rail">
+      <div class="railhead">
+        <strong style="font-size:14px">Filters</strong>
+        <button class="btn" id="closeRail" type="button">Done</button>
+      </div>
+      <h2>Filters<span class="n" id="railCount" hidden></span></h2>
+      <div class="fgroup">
+        <h3>Search</h3>
+        <input type="search" id="q" placeholder="Role, company or skill">
+      </div>
+      <div class="fgroup"><h3>Source</h3><div id="f-source"></div></div>
+      <div class="fgroup"><h3>Role family</h3><div id="f-field"></div></div>
+      <div class="fgroup"><h3>Location</h3><div id="f-area"></div></div>
+      <div class="fgroup"><h3>Job type</h3><div id="f-type"></div></div>
+      <div class="fgroup"><h3>Posted</h3><div id="f-date"></div></div>
+      <div class="fgroup"><h3>Work mode</h3><div id="f-remote"></div></div>
+      <button class="reset" id="reset" type="button" hidden>Clear all</button>
+    </aside>
+
+    <section>
+      <div class="listhead">
+        <h1>Open roles</h1>
+        <span class="count" id="count"></span>
+        <select id="sort" aria-label="Sort">
+          <option value="new">Newest first</option>
+          <option value="match">Best match</option>
+          <option value="co">Company A to Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" hidden>No roles match those filters. Clear one and try again.</div>
+      <div class="more"><button class="btn" id="moreBtn" type="button">Show 30 more</button></div>
+      <button class="btn primary filterbtn" id="openRail" type="button">Filters</button>
+    </section>
+  </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  Built by one student. Jobs are collected from public company career pages and public job feeds.
+  <a href="/about">About</a> · <a href="/report.html">Usage report</a>
+</div></footer>
+
+<script>
+const PAGE = 30;
+const TINTS = ["#1f5f4f", "#2f4858", "#5b4b8a", "#8a4b3a", "#2d6a8f", "#6b5b3e"];
+let JOBS = [], shown = PAGE;
+const state = { q: "", source: new Set(), field: new Set(), area: new Set(), type: new Set(), date: "", remote: "" };
+
+function tint(name){
+  let h = 0;
+  const s = String(name || "?");
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003;
+  return TINTS[h % TINTS.length];
+}
+function mono(name){
+  const d = document.createElement("div");
+  d.className = "mono";
+  d.style.background = tint(name);
+  d.textContent = (String(name || "?").trim()[0] || "?").toUpperCase();
+  d.setAttribute("aria-hidden", "true");
+  return d;
+}
+function ago(d){
+  const t = Date.parse(d + "T00:00:00Z");
+  if (isNaN(t)) return "";
+  const days = Math.round((Date.now() - t) / 86400000);
+  if (days <= 0) return "today";
+  if (days === 1) return "1 day ago";
+  if (days < 30) return days + " days ago";
+  return Math.round(days / 30) + " mo ago";
+}
+function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function counts(key){
+  const m = new Map();
+  JOBS.forEach(j => { const v = j[key]; if (v === undefined || v === null || v === "") return; m.set(v, (m.get(v) || 0) + 1); });
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+function buildGroup(host, key, set){
+  host.innerHTML = "";
+  const top = counts(key).slice(0, 9);
+  if (key === "type") top.push(["Not stated", JOBS.filter(j => !j.type).length]);
+  top.forEach(([v, n]) => {
+    const l = el("label");
+    const cb = el("input"); cb.type = "checkbox"; cb.value = v;
+    cb.checked = set.has(v);
+    cb.addEventListener("change", () => { cb.checked ? set.add(v) : set.delete(v); shown = PAGE; render(); });
+    l.appendChild(cb); l.appendChild(el("span", null, v)); l.appendChild(el("span", "n", String(n)));
+    host.appendChild(l);
+  });
+}
+function buildRadio(host, name, opts, key){
+  host.innerHTML = "";
+  opts.forEach(([v, txt]) => {
+    const l = el("label");
+    const r = el("input"); r.type = "radio"; r.name = name; r.value = v; r.checked = state[key] === v;
+    r.addEventListener("change", () => { state[key] = v; shown = PAGE; render(); });
+    l.appendChild(r); l.appendChild(el("span", null, txt));
+    host.appendChild(l);
+  });
+}
+
+function activeChips(){
+  const out = [];
+  if (state.q) out.push(["Search: " + state.q, () => { state.q = ""; document.getElementById("q").value = ""; }]);
+  [["source", "Source"], ["field", "Role"], ["area", "Location"], ["type", "Type"]].forEach(([k, label]) => {
+    state[k].forEach(v => out.push([label + ": " + v, () => state[k].delete(v)]));
+  });
+  if (state.date) out.push(["Posted: last " + state.date + (state.date === "1" ? " day" : " days"), () => { state.date = ""; }]);
+  if (state.remote) out.push([state.remote === "remote" ? "Remote only" : "On-site only", () => { state.remote = ""; }]);
+  return out;
+}
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return JOBS.filter(j => {
+    if (state.source.size && !state.source.has(j.site)) return false;
+    if (state.field.size && !state.field.has(j.field)) return false;
+    if (state.area.size && !state.area.has(j.area)) return false;
+    if (state.type.size && !state.type.has(j.type || "Not stated")) return false;
+    if (state.remote === "remote" && !j.remote) return false;
+    if (state.remote === "onsite" && j.remote) return false;
+    if (state.date){
+      const t = Date.parse(j.date_posted + "T00:00:00Z");
+      if (isNaN(t) || (Date.now() - t) / 86400000 > Number(state.date)) return false;
+    }
+    if (q){
+      const hay = (j.title + " " + j.company + " " + (j.skills || []).join(" ") + " " + j.area).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function render(){
+  const rows = filtered();
+  const sort = document.getElementById("sort").value;
+  if (sort === "new") rows.sort((a, b) => (b.date_posted || "").localeCompare(a.date_posted || "") || b.score - a.score);
+  else if (sort === "match") rows.sort((a, b) => b.score - a.score);
+  else rows.sort((a, b) => a.company.localeCompare(b.company));
+
+  document.getElementById("count").textContent = rows.length.toLocaleString() + " of " + JOBS.length.toLocaleString();
+
+  const chips = activeChips();
+  const chipHost = document.getElementById("chips");
+  chipHost.innerHTML = "";
+  chips.forEach(([label, undo]) => {
+    const c = el("button", "chip", label);
+    c.type = "button";
+    c.appendChild(el("span", null, " ×"));
+    c.addEventListener("click", () => { undo(); shown = PAGE; buildAll(); render(); });
+    chipHost.appendChild(c);
+  });
+  const railCount = document.getElementById("railCount");
+  railCount.hidden = chips.length === 0;
+  railCount.textContent = String(chips.length);
+  document.getElementById("reset").hidden = chips.length === 0;
+
+  const host = document.getElementById("cards");
+  host.innerHTML = "";
+  document.getElementById("empty").hidden = rows.length > 0;
+  rows.slice(0, shown).forEach(j => {
+    const a = el("a", "card");
+    a.href = "/jobs/" + j.id;
+    a.appendChild(mono(j.company));
+    a.appendChild(el("h2", null, j.title));
+    a.appendChild(el("div", "co", j.company));
+    const meta = el("div", "meta");
+    meta.appendChild(el("span", null, j.area || j.location));
+    if (j.type) meta.appendChild(el("span", null, j.type));
+    if (j.remote) meta.appendChild(el("span", null, "Remote"));
+    meta.appendChild(el("span", null, ago(j.date_posted)));
+    meta.appendChild(el("span", "badge", j.site));
+    a.appendChild(meta);
+    a.appendChild(el("div", "chev", "\u203a"));
+    host.appendChild(a);
+  });
+  const more = document.getElementById("moreBtn");
+  more.hidden = rows.length <= shown;
+  more.textContent = "Show 30 more (" + Math.max(0, rows.length - shown) + " left)";
+}
+
+function buildAll(){
+  buildGroup(document.getElementById("f-source"), "site", state.source);
+  buildGroup(document.getElementById("f-field"), "field", state.field);
+  buildGroup(document.getElementById("f-area"), "area", state.area);
+  buildGroup(document.getElementById("f-type"), "type", state.type);
+  buildRadio(document.getElementById("f-date"), "date",
+    [["", "Any time"], ["1", "Last 24 hours"], ["3", "Last 3 days"], ["7", "Last 7 days"], ["14", "Last 14 days"]], "date");
+  buildRadio(document.getElementById("f-remote"), "remote",
+    [["", "Any"], ["remote", "Remote only"], ["onsite", "On-site only"]], "remote");
+}
+
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; shown = PAGE; render(); });
+document.getElementById("sort").addEventListener("change", render);
+document.getElementById("moreBtn").addEventListener("click", () => { shown += PAGE; render(); });
+document.getElementById("reset").addEventListener("click", () => {
+  state.q = ""; state.source.clear(); state.field.clear(); state.area.clear(); state.type.clear();
+  state.date = ""; state.remote = ""; shown = PAGE;
+  document.getElementById("q").value = "";
+  buildAll(); render();
+});
+document.getElementById("openRail").addEventListener("click", () => document.getElementById("rail").classList.add("open"));
+document.getElementById("closeRail").addEventListener("click", () => document.getElementById("rail").classList.remove("open"));
+
+fetch("/data/jobs.json").then(r => r.json()).then(jobs => {
+  JOBS = jobs;
+  buildAll();
+  render();
+});
+</script>
+</body>
+</html>
