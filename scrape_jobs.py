@@ -1558,13 +1558,7 @@ render();
     + ".jr-row a:hover{color:#0a66c2;text-decoration:underline}"
     + ".jr-row .co{color:#5b6470;font-size:.82rem}"
     + ".jr-row button{background:none;border:0;color:#8a94a1;font-size:.78rem;cursor:pointer}"
-    + ".jr-row button:hover{color:#b42318}"
-    + "#jr-auth-card #jr-step2 .jr-hint{color:#5b6470;font-size:.8rem;margin:-4px 0 10px}"
-    + "#jr-auth-card #jr-code{width:100%;border:1px solid #c8d2dd;border-radius:10px;padding:12px;font-size:1.4rem;font-weight:700;letter-spacing:8px;text-align:center;margin-bottom:10px}"
-    + "#jr-code-msg{font-size:.82rem;min-height:1em;margin-bottom:8px}"
-    + ".jr-links{display:flex;justify-content:space-between;gap:10px;margin-top:10px}"
-    + ".jr-links button{background:none;border:0;color:#0a66c2;font:inherit;font-size:.84rem;cursor:pointer;padding:2px 0}"
-    + ".jr-links button[disabled]{color:#8a94a1;cursor:default}";
+    + ".jr-row button:hover{color:#b42318}";
 
   function style() {
     var s = document.createElement("style");
@@ -1594,129 +1588,18 @@ render();
     p.innerHTML = ''
       + '<div id="jr-auth-card" role="dialog" aria-modal="true" aria-label="Sign in to Job Radar">'
       + '<h3>Sign in to Job Radar</h3>'
-      + '<div id="jr-step1">'
-      + '<p>We email you a 6-digit code. Type it on the next screen. No password, no Google account.</p>'
+      + '<p>We email you a sign-in link. No password, no Google account.</p>'
       + '<p>What we store: your email address, and which jobs you save or mark as applied. '
       + 'Your resume is still read in your browser and never uploaded or stored.</p>'
       + '<div id="jr-auth-msg"></div>'
       + '<input id="jr-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address">'
-      + '<button type="button" class="go" id="jr-send">Email me a code</button>'
-      + '</div>'
-      + '<div id="jr-step2" hidden>'
-      + '<p>Enter the 6-digit code we sent to <b id="jr-code-email"></b>.</p>'
-      + '<p class="jr-hint">It can take a minute to arrive. If it is not there, check your spam folder. '
-      + 'If the email has a sign-in link instead of a code, open that link and you are in.</p>'
-      + '<div id="jr-code-msg"></div>'
-      + '<input id="jr-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="The 6-digit code from your email">'
-      + '<button type="button" class="go" id="jr-verify">Verify and sign in</button>'
-      + '<div class="jr-links">'
-      + '<button type="button" id="jr-resend">Resend code</button>'
-      + '<button type="button" id="jr-change">Change email</button>'
-      + '</div>'
-      + '</div>'
+      + '<button type="button" class="go" id="jr-send">Email me a sign-in link</button>'
       + '<button type="button" class="close" id="jr-close">Close</button>'
       + '</div>';
     document.body.appendChild(p);
     byId("jr-close").onclick = function () { p.classList.remove("on"); };
     p.onclick = function (e) { if (e.target === p) p.classList.remove("on"); };
     byId("jr-send").onclick = sendCode;
-    byId("jr-verify").onclick = doVerify;
-    byId("jr-resend").onclick = sendAgain;
-    byId("jr-change").onclick = backToEmail;
-    byId("jr-code").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); doVerify(); } };
-  }
-
-  var otpEmail = "", otpTick = null;
-
-  function step(n) {
-    var a = byId("jr-step1"), b = byId("jr-step2");
-    if (a) a.hidden = (n !== 1);
-    if (b) b.hidden = (n !== 2);
-  }
-
-  function cmsg(t, ok) {
-    var m = byId("jr-code-msg");
-    if (!m) return;
-    m.style.color = ok ? "#15803d" : "#b91c1c";
-    m.textContent = t || "";
-  }
-
-  function plainAuthError(m) {
-    var s = String(m || "").toLowerCase();
-    if (s.indexOf("expired") >= 0) return "That code has expired. Tap Resend code to get a new one.";
-    if (s.indexOf("invalid") >= 0 || s.indexOf("token") >= 0) return "That code is not right. Check the 6 digits and try again.";
-    if (s.indexOf("rate") >= 0 || s.indexOf("too many") >= 0 || s.indexOf("seconds") >= 0) return "Too many tries just now. Wait a minute, then ask for a new code.";
-    return m || "That did not work. Try again.";
-  }
-
-  function showCode(email) {
-    otpEmail = email;
-    byId("jr-code-email").textContent = email;
-    var c = byId("jr-code");
-    c.value = "";
-    step(2);
-    cmsg("", true);
-    cooldown(45);
-    if (c.focus) c.focus();
-  }
-
-  function cooldown(sec) {
-    var b = byId("jr-resend");
-    if (!b) return;
-    if (otpTick) { clearInterval(otpTick); otpTick = null; }
-    var left = sec;
-    b.disabled = true;
-    b.textContent = "Resend code in " + left + "s";
-    otpTick = setInterval(function () {
-      left = left - 1;
-      if (left <= 0) {
-        clearInterval(otpTick); otpTick = null;
-        b.disabled = false; b.textContent = "Resend code";
-      } else {
-        b.textContent = "Resend code in " + left + "s";
-      }
-    }, 1000);
-  }
-
-  function sendAgain() {
-    if (!otpEmail) return;
-    cmsg("Sending a new code...", true);
-    client(function (err, c) {
-      if (err) return;
-      c.auth.signInWithOtp({ email: otpEmail, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } })
-        .then(function (r) {
-          if (r.error) { cmsg(plainAuthError(r.error.message), false); return; }
-          cmsg("New code sent to " + otpEmail + ". It can take a minute.", true);
-          cooldown(45);
-        }, function () { cmsg("Could not reach the server. Check your connection.", false); });
-    });
-  }
-
-  function doVerify() {
-    var code = (byId("jr-code").value || "").replace(/[^0-9]/g, "");
-    if (code.length !== 6) { cmsg("Type all 6 digits of the code.", false); return; }
-    var b = byId("jr-verify");
-    b.disabled = true; b.textContent = "Checking...";
-    cmsg("", true);
-    client(function (err, c) {
-      if (err) { b.disabled = false; b.textContent = "Verify and sign in"; return; }
-      c.auth.verifyOtp({ email: otpEmail, token: code, type: "email" }).then(function (r) {
-        b.disabled = false; b.textContent = "Verify and sign in";
-        if (r.error) { cmsg(plainAuthError(r.error.message), false); return; }
-        byId("jr-auth-panel").classList.remove("on");
-        step(1);
-      }, function () {
-        b.disabled = false; b.textContent = "Verify and sign in";
-        cmsg("Could not reach the server. Check your connection and try again.", false);
-      });
-    });
-  }
-
-  function backToEmail() {
-    step(1);
-    byId("jr-email").value = otpEmail || "";
-    byId("jr-auth-msg").textContent = "";
-    if (byId("jr-email").focus) byId("jr-email").focus();
   }
 
   function msg(t) { var m = byId("jr-auth-msg"); if (m) m.textContent = t || ""; }
@@ -1759,9 +1642,10 @@ render();
       }).then(function (r) {
         byId("jr-send").disabled = false;
         if (r.error) { msg(r.error.message); return; }
+        byId("jr-email").value = "";
         byId("jr-auth-msg").style.color = "#15803d";
-        byId("jr-auth-msg").textContent = "";
-        showCode(email);
+        byId("jr-auth-msg").textContent = "Link sent to " + email
+          + ". Open it in this browser and you are signed in. It can take a minute, and check spam the first time.";
       });
     });
   }
