@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Radar: usage report</title>
+<style>
+  :root { --ink:#111827; --ink-2:#4b5563; --line:#e5e7eb; --bg:#fafafa; --accent:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 1rem; margin: 34px 0 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); font-weight: 600; }
+  p { margin: 0 0 14px; }
+  .sub { color: var(--ink-2); margin-bottom: 26px; }
+  .back { font-size: .9rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; font-size: .9rem; color: var(--ink-2); width: 46%; }
+  td b { font-size: 1.25rem; }
+  td small { display: block; color: var(--ink-2); font-size: .85rem; line-height: 1.5; margin-top: 2px; }
+  .asof { margin-top: 26px; padding: 12px 14px; background:#fff; border:1px solid var(--line); border-radius:8px; font-size:.9rem; color:var(--ink-2); }
+  .note { font-size: .9rem; color: var(--ink-2); }
+  footer { margin-top: 34px; font-size: .85rem; color: var(--ink-2); border-top:1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="/">&larr; Job Radar</a></p>
+  <h1>Usage report</h1>
+  <p class="sub">What Job Radar has actually done, in numbers. This is a small student project, so the numbers are small, and they are shown as they are.</p>
+
+  <h2>People using it</h2>
+  <table>
+    <tr>
+      <th>People who have signed in</th>
+      <td><b id="n-users">&ndash;</b><small>Counted from accounts created on the site's own sign-in.</small></td>
+    </tr>
+    <tr>
+      <th>Resumes matched</th>
+      <td><b id="n-resumes">&ndash;</b><small>Counted each time someone runs their resume against the job list, once per visit.</small></td>
+    </tr>
+    <tr>
+      <th>Visits out to apply</th>
+      <td><b id="n-applies">&ndash;</b><small>Counted each time someone clicks an Apply link, once per visit.</small></td>
+    </tr>
+  </table>
+
+  <h2>Jobs in the list</h2>
+  <table>
+    <tr>
+      <th>Open roles</th>
+      <td><b id="n-roles">&ndash;</b><small>Every job currently listed, collected from company career pages and public job feeds.</small></td>
+    </tr>
+    <tr>
+      <th>Companies hiring</th>
+      <td><b id="n-companies">&ndash;</b><small>Distinct companies behind those roles.</small></td>
+    </tr>
+  </table>
+
+  <div class="asof" id="asof">Loading the latest numbers&hellip;</div>
+
+  <h2>What this page does not show</h2>
+  <p class="note">No names, email addresses, IP addresses or individual visits. Only totals. If a number could point to one person, it is not here.</p>
+
+  <h2>How fresh it is</h2>
+  <p class="note">The people numbers are read from the site's own database each time this page loads, so they are current as of the time shown above. The job numbers come from the last daily rebuild of the job list, which runs once every morning, so they are as old as the date shown.</p>
+
+  <footer>
+    Early-stage project, built and run by one student. Figures are not projected or estimated.
+  </footer>
+</main>
+<script>
+window.JR_SB = { url: "https://fslwfvmlvvobewqpnodt.supabase.co", key: "sb_publishable_zh_hngKiyoTBg-edwGaPTw_PGTW4Smy" };
+(function () {
+  function set(id, v) { var el = document.getElementById(id); if (el && typeof v === 'number' && v >= 0) el.textContent = v; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function nowLabel() {
+    var d = new Date();
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' +
+           pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  var asof = document.getElementById('asof');
+  var sb = window.JR_SB;
+  var done = [];
+  function finish() {
+    if (done.length < 2) return;
+    asof.textContent = 'As of ' + nowLabel() + ' (IST). ' + done.join(' ');
+  }
+
+  if (sb) {
+    fetch(sb.url + '/rest/v1/rpc/public_stats', {
+      method: 'POST',
+      headers: { apikey: sb.key, Authorization: 'Bearer ' + sb.key, 'Content-Type': 'application/json' },
+      body: '{}'
+    }).then(function (r) { return r.json(); }).then(function (s) {
+      if (s) { set('n-users', s.users); set('n-resumes', s.resumes); set('n-applies', s.applies); }
+      done.push('People numbers read live from the site database.');
+      finish();
+    }).catch(function () {
+      asof.textContent = 'Could not load the people numbers just now. Reload to try again.';
+    });
+  } else {
+    done.push('');
+    finish();
+  }
+
+  fetch('/index.html').then(function (r) { return r.text(); }).then(function (html) {
+    var m = html.match(/const JOBS = ([[sS]*?]);/);
+    if (!m) { done.push(''); finish(); return; }
+    var jobs = JSON.parse(m[1]);
+    var companies = {};
+    jobs.forEach(function (j) { if (j && j.company) companies[j.company.toLowerCase()] = 1; });
+    set('n-roles', jobs.length);
+    set('n-companies', Object.keys(companies).length);
+    var d = html.match(/Updated (d{1,2} w{3})/);
+    done.push('Job numbers from the ' + (d ? d[1] : 'latest') + ' rebuild of the job list.');
+    finish();
+  }).catch(function () { done.push(''); finish(); });
+})();
+</script>
+</body>
+</html>
