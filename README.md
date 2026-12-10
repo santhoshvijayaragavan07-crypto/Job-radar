@@ -1,9 +1,10 @@
 # Job Radar - Santhosh V
 
 A job radar for freshers in every field. Every morning it collects fresh
-entry-level jobs across eleven fields (electronics, software, data, mechanical,
-civil, electrical, marketing, business, content, HR, QA) in Chennai, Bengaluru,
-Coimbatore and remote, scores them for fresher-fit, and updates the live
+entry-level jobs across sixteen fields (electronics, software, data, mechanical,
+civil, electrical, marketing, business, content, HR, QA, finance, sales,
+design, operations, support) in Chennai, Bengaluru, Coimbatore and remote,
+scores them for fresher-fit, and updates the live
 dashboard. Anyone can upload their own resume and get the jobs that match it.
 
 ## How it works
