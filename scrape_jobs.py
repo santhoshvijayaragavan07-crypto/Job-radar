@@ -1018,7 +1018,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       <span class="foot-tag">Entry-level jobs in every field, collected daily and ranked for fresher fit.</span>
       <nav class="foot-links" aria-label="Footer">
         <a href="#matcher">Match</a><a href="#jobs">Jobs</a><a href="#insights">Insights</a><a href="feedback.html">Feedback</a><a href="#about">About</a>
-      </nav>
+      <a href="report.html">Usage report</a></nav>
     </div>
     Sources: LinkedIn, Indeed, and the public job boards of Greenhouse, Lever, Ashby, SmartRecruiters and Workable that companies publish for their own careers pages. All job listings belong to their original posters - verify the role, salary and company on the source site before applying. Salary and job type are shown only when the listing itself provides them.<br>
     Last refreshed __UPDATED__. Built with Python, JobSpy, pandas and GitHub Actions.<br>
