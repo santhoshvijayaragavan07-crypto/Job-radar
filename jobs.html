@@ -116,21 +116,30 @@ function ago(d){
 }
 function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
+// A number next to a filter has to be the number of jobs you would see if you
+// ticked it, so it is counted with every other active filter applied.
 function counts(key){
   const m = new Map();
-  JOBS.forEach(j => { const v = j[key]; if (v === undefined || v === null || v === "") return; m.set(v, (m.get(v) || 0) + 1); });
+  JOBS.forEach(j => {
+    const v = j[key];
+    if (v === undefined || v === null || v === "") return;
+    if (!passes(j, { key: key, value: v })) return;
+    m.set(v, (m.get(v) || 0) + 1);
+  });
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
 function buildGroup(host, key, set){
   host.innerHTML = "";
   const top = counts(key).slice(0, 9);
-  if (key === "type") top.push(["Not stated", JOBS.filter(j => !j.type).length]);
+  if (key === "type") top.push(["Not stated", JOBS.filter(j => passes(j, { key: "type", value: "Not stated" })).length]);
   top.forEach(([v, n]) => {
     const l = el("label");
     const cb = el("input"); cb.type = "checkbox"; cb.value = v;
     cb.checked = set.has(v);
     cb.addEventListener("change", () => { cb.checked ? set.add(v) : set.delete(v); shown = PAGE; render(); });
-    l.appendChild(cb); l.appendChild(el("span", null, v)); l.appendChild(el("span", "n", String(n)));
+    l.appendChild(cb); l.appendChild(el("span", null, v));
+    // a ticked filter shows no number: the count line already states the result
+    if (!cb.checked) l.appendChild(el("span", "n", String(n)));
     host.appendChild(l);
   });
 }
@@ -156,26 +165,28 @@ function activeChips(){
   return out;
 }
 
-function filtered(){
+// ov = {key, value}: count as if that one value were ticked as well, which is
+// exactly what clicking it would do.
+function passes(j, ov){
+  const grp = k => (ov && ov.key === k) ? new Set([...state[k], ov.value]) : state[k];
   const q = state.q.trim().toLowerCase();
-  return JOBS.filter(j => {
-    if (state.source.size && !state.source.has(j.site)) return false;
-    if (state.field.size && !state.field.has(j.field)) return false;
-    if (state.area.size && !state.area.has(j.area)) return false;
-    if (state.type.size && !state.type.has(j.type || "Not stated")) return false;
-    if (state.remote === "remote" && !j.remote) return false;
-    if (state.remote === "onsite" && j.remote) return false;
-    if (state.date){
-      const t = Date.parse(j.date_posted + "T00:00:00Z");
-      if (isNaN(t) || (Date.now() - t) / 86400000 > Number(state.date)) return false;
-    }
-    if (q){
-      const hay = (j.title + " " + j.company + " " + (j.skills || []).join(" ") + " " + j.area).toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  if (grp("source").size && !grp("source").has(j.site)) return false;
+  if (grp("field").size && !grp("field").has(j.field)) return false;
+  if (grp("area").size && !grp("area").has(j.area)) return false;
+  if (grp("type").size && !grp("type").has(j.type || "Not stated")) return false;
+  if (state.remote === "remote" && !j.remote) return false;
+  if (state.remote === "onsite" && j.remote) return false;
+  if (state.date){
+    const t = Date.parse(j.date_posted + "T00:00:00Z");
+    if (isNaN(t) || (Date.now() - t) / 86400000 > Number(state.date)) return false;
+  }
+  if (q){
+    const hay = (j.title + " " + j.company + " " + (j.skills || []).join(" ") + " " + j.area).toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
 }
+function filtered(){ return JOBS.filter(j => passes(j, null)); }
 
 function render(){
   const rows = filtered();
