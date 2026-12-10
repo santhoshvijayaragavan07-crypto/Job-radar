@@ -34,16 +34,12 @@
   <h2>People using it</h2>
   <table>
     <tr>
-      <th>People who have signed in</th>
-      <td><b id="n-users">&ndash;</b><small>Counted from accounts created on the site's own sign-in.</small></td>
+      <th>Accounts created</th>
+      <td><b id="n-users">&ndash;</b><small>Accounts on the site's sign-in. Includes the owner's own account.</small></td>
     </tr>
     <tr>
       <th>Resumes matched</th>
-      <td><b id="n-resumes">&ndash;</b><small>Counted each time someone runs their resume against the job list, once per visit.</small></td>
-    </tr>
-    <tr>
-      <th>Visits out to apply</th>
-      <td><b id="n-applies">&ndash;</b><small>Counted each time someone clicks an Apply link, once per visit.</small></td>
+      <td><b id="n-resumes">&ndash;</b><small>Includes a one-time import (10 Dec 2026) of matches recorded in the site analytics before on-page counting began. Our own test runs are not counted.</small></td>
     </tr>
   </table>
 
@@ -97,7 +93,7 @@ window.JR_SB = { url: "https://fslwfvmlvvobewqpnodt.supabase.co", key: "sb_publi
       headers: { apikey: sb.key, Authorization: 'Bearer ' + sb.key, 'Content-Type': 'application/json' },
       body: '{}'
     }).then(function (r) { return r.json(); }).then(function (s) {
-      if (s) { set('n-users', s.users); set('n-resumes', s.resumes); set('n-applies', s.applies); }
+      if (s) { set('n-users', s.users); set('n-resumes', s.resumes); }
       done.push('People numbers read live from the site database.');
       finish();
     }).catch(function () {
