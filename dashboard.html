@@ -1084,18 +1084,21 @@ render();
       + '<button type="button" id="jr-tab-signup" role="tab" aria-selected="false">Sign up</button>'
       + '</div>'
       + '<p id="jr-auth-lead">Log in to the account you already made.</p>'
-      + '<p>We email you a sign-in link. No password, no Google account.</p>'
+      + '<p>Your email and a password. No Google account, no link to click.</p>'
       + '<p>What we store: your email address, and which jobs you save or mark as applied. '
       + 'Your resume is still read in your browser and never uploaded or stored.</p>'
       + '<div id="jr-auth-msg"></div>'
       + '<input id="jr-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address">'
-      + '<button type="button" class="go" id="jr-send">Email me a log-in link</button>'
+      + '<input id="jr-pass" type="password" autocomplete="current-password" placeholder="Password (6 characters or more)" aria-label="Your password">'
+      + '<button type="button" class="go" id="jr-send">Log in</button>'
+      + '<button type="button" id="jr-forgot" style="background:none;border:0;color:#5b6470;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:8px 0 0">Forgot your password?</button>'
       + '<button type="button" class="close" id="jr-close">Close</button>'
       + '</div>';
     document.body.appendChild(p);
     byId("jr-close").onclick = function () { p.classList.remove("on"); };
     p.onclick = function (e) { if (e.target === p) p.classList.remove("on"); };
-    byId("jr-send").onclick = sendCode;
+    byId("jr-send").onclick = submitAuth;
+    byId("jr-forgot").onclick = sendReset;
     byId("jr-tab-login").onclick = function () { setAuthMode("login"); };
     byId("jr-tab-signup").onclick = function () { setAuthMode("signup"); };
   }
@@ -1112,7 +1115,11 @@ render();
     byId("jr-auth-lead").textContent = authMode === "signup"
       ? "Create your Job Radar account. Saved jobs stay on that account."
       : "Log in to the account you already made.";
-    byId("jr-send").textContent = authMode === "signup" ? "Email me a sign-up link" : "Email me a log-in link";
+    byId("jr-send").textContent = authMode === "signup" ? "Create account" : "Log in";
+    var pass = byId("jr-pass");
+    if (pass) pass.setAttribute("autocomplete", authMode === "signup" ? "new-password" : "current-password");
+    var fg = byId("jr-forgot");
+    if (fg) fg.style.display = authMode === "signup" ? "none" : "";
     msg("");
   }
 
@@ -1123,8 +1130,12 @@ render();
     panel();
     setAuthMode("login");
     byId("jr-auth-panel").classList.add("on");
+    byId("jr-auth-title").textContent = "Job Radar account";
     byId("jr-email").style.display = "";
+    byId("jr-pass").style.display = "";
     byId("jr-send").style.display = "";
+    byId("jr-send").onclick = submitAuth;
+    byId("jr-forgot").style.display = authMode === "signup" ? "none" : "";
     byId("jr-auth-msg").innerHTML = "";
     byId("jr-email").focus();
   }
@@ -1149,47 +1160,96 @@ render();
     });
   }
 
-  function sendCode() {
+  function authBusy(on) { var b = byId("jr-send"); if (b) b.disabled = !!on; }
+
+  function submitAuth() {
     var email = (byId("jr-email").value || "").trim();
+    var pass = (byId("jr-pass") || {}).value || "";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg("That does not look like an email address."); return; }
+    if (pass.length < 6) { msg("Password needs at least 6 characters."); return; }
     msg("");
-    byId("jr-send").disabled = true;
+    authBusy(true);
     client(function (err, c) {
-      if (err) { byId("jr-send").disabled = false; return; }
-      c.auth.signInWithOtp({
-        email: email,
-        options: { shouldCreateUser: authMode === "signup", emailRedirectTo: location.origin + location.pathname }
-      }).then(function (r) {
-        byId("jr-send").disabled = false;
+      if (err) { authBusy(false); return; }
+      var req = authMode === "signup"
+        ? c.auth.signUp({ email: email, password: pass })
+        : c.auth.signInWithPassword({ email: email, password: pass });
+      req.then(function (r) {
+        authBusy(false);
         if (r.error) {
           var em = String(r.error.message || "");
-          if (authMode === "login" && /signup|not allowed|not found|does not exist|invalid/i.test(em)) {
-            msg("No Job Radar account uses that email yet. Choose Sign up above and we will send you a link.");
+          if (/already registered|already been registered|already exists/i.test(em)) {
+            msg("That email already has an account. Choose Log in above.");
+          } else if (/Invalid login credentials/i.test(em)) {
+            msg("Wrong email or password. Try again, or use Forgot your password.");
+          } else if (/Email not confirmed/i.test(em)) {
+            msg("This account is still waiting for its email to be confirmed, so the sign-in is refused. Confirmation has to be switched off in Supabase for password sign-up to go straight in.");
           } else {
             msg(em);
           }
           return;
         }
-        byId("jr-email").value = "";
-        byId("jr-email").style.display = "none";
-        byId("jr-send").style.display = "none";
-        var safeMail = String(email).replace(/[&<>"]/g, function (ch) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
-        });
-        byId("jr-auth-msg").innerHTML =
-          '<div class="jr-sent">' + (authMode === "signup" ? "Sign-up link sent to " : "Log-in link sent to ") + '<b>' + safeMail + '</b>.</div>'
-          + '<div class="jr-big">Open that mail and click the <span class="jr-linkword">link</span> to come in.</div>'
-          + '<div class="jr-sub">It can take a minute. If it is not there, check the spam folder.</div>'
-          + '<button type="button" class="close" id="jr-back">Back</button>';
-        byId("jr-back").onclick = function () {
-          byId("jr-email").style.display = "";
-          byId("jr-send").style.display = "";
-          byId("jr-email").value = "";
-          byId("jr-auth-msg").innerHTML = "";
-          byId("jr-email").focus();
-        };
+        if (r.data && r.data.session) {
+          byId("jr-pass").value = "";
+          byId("jr-auth-panel").classList.remove("on");
+          signedIn(r.data.session.user);
+          return;
+        }
+        // the account was created but no session came back: Supabase is still
+        // holding the account until the email is confirmed. Say that, do not fake success.
+        msg("Account created, but Supabase will not let you in until the email is confirmed. That confirmation step has to be switched off in Supabase for this to go straight in.");
+      }, function () {
+        authBusy(false);
+        msg("Could not reach the sign-in service. Check your connection and try again.");
       });
     });
+  }
+
+  function sendReset() {
+    var email = (byId("jr-email").value || "").trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg("Type your email address first, then press Forgot your password."); return; }
+    msg("");
+    authBusy(true);
+    client(function (err, c) {
+      if (err) { authBusy(false); return; }
+      c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }).then(function (r) {
+        authBusy(false);
+        if (r.error) { msg(String(r.error.message || "")); return; }
+        msg("Password reset link sent to " + email + ". Open it and choose a new password.");
+      }, function () { authBusy(false); msg("Could not reach the sign-in service."); });
+    });
+  }
+
+  // Arriving from a reset mail: one field, set the new password, done.
+  function setPasswordPanel() {
+    panel();
+    if (!byId("jr-auth-panel")) return;
+    byId("jr-auth-panel").classList.add("on");
+    byId("jr-auth-title").textContent = "Set a new password";
+    byId("jr-auth-lead").textContent = "You came in from the reset mail. Choose a new password.";
+    byId("jr-email").style.display = "none";
+    byId("jr-forgot").style.display = "none";
+    byId("jr-auth-msg").innerHTML = "";
+    var p = byId("jr-pass");
+    if (p) { p.value = ""; p.style.display = ""; p.setAttribute("autocomplete", "new-password"); }
+    var b = byId("jr-send");
+    b.style.display = "";
+    b.disabled = false;
+    b.textContent = "Save password";
+    b.onclick = function () {
+      var np = (byId("jr-pass") || {}).value || "";
+      if (np.length < 6) { msg("Password needs at least 6 characters."); return; }
+      authBusy(true);
+      client(function (err, c) {
+        if (err) { authBusy(false); return; }
+        c.auth.updateUser({ password: np }).then(function (r) {
+          authBusy(false);
+          if (r.error) { msg(String(r.error.message || "")); return; }
+          byId("jr-pass").value = "";
+          byId("jr-auth-panel").classList.remove("on");
+        });
+      });
+    };
   }
 
   function fail(t) {
@@ -1424,6 +1484,7 @@ render();
         signedIn(r.data && r.data.session ? r.data.session.user : null);
       });
       c.auth.onAuthStateChange(function (ev, session) {
+        if (ev === "PASSWORD_RECOVERY") { setPasswordPanel(); return; }
         signedIn(session ? session.user : null);
       });
       // a sign-in completed in another tab (the emailed link often opens in one)
