@@ -1014,9 +1014,14 @@ const match = { on: false, scores: {} };
 // Saves made while signed out live in this browser-wide list. Saves made while
 // signed in belong to that account alone and never touch this key.
 const saved = new Set(JSON.parse(localStorage.getItem("jr-saved") || "[]"));
+// A guest owns this browser: the saved list above plus which of them were marked
+// applied. Both live here, so saving and tracking work on the first click with
+// nothing to fill in, and an account is only ever an upgrade.
+const appliedGuest = (function(){ try { return JSON.parse(localStorage.getItem("jr-applied") || "{}") || {}; } catch (e) { return {}; } })();
+function guestPersist(){ try { localStorage.setItem("jr-saved", JSON.stringify([...saved])); localStorage.setItem("jr-applied", JSON.stringify(appliedGuest)); } catch (e) {} }
 let accountMode = false;
 let accountMine = {};
-function isSaved(id){ return accountMode ? !!accountMine[id] : saved.has(id); }
+function isSaved(id){ return accountMode ? !!accountMine[id] : (saved.has(id) || !!appliedGuest[id]); }
 const el = id => document.getElementById(id);
 
 el("total").textContent = JOBS.length;
@@ -1069,10 +1074,11 @@ function whyLine(w){
 }
 function toggleSave(id, btn){
   if (accountMode) return;   // signed in: the account client owns the write
-  if (saved.has(id)) { saved.delete(id); btn.classList.remove("saved"); btn.textContent = "♡"; btn.setAttribute("aria-label", "Save job"); }
+  if (saved.has(id)) { saved.delete(id); delete appliedGuest[id]; btn.classList.remove("saved"); btn.textContent = "♡"; btn.setAttribute("aria-label", "Save job"); }
   else { saved.add(id); btn.classList.add("saved"); btn.textContent = "♥"; btn.setAttribute("aria-label", "Unsave job"); }
-  localStorage.setItem("jr-saved", JSON.stringify([...saved]));
+  guestPersist();
   if (state.fit === "saved") render();
+  if (window.jrGuestChanged) window.jrGuestChanged();
 }
 // Which kind of role a posting is, read off its own title, type and snippet.
 // The resume decides what suits you; this only lets you say what you are after.
@@ -1614,6 +1620,10 @@ render();
     + "border-radius:9px;padding:7px 13px;font-size:.85rem;font-weight:600;cursor:pointer}"
     + "#jr-auth-wrap button:hover{border-color:var(--accent,#0a66c2);color:var(--accent,#0a66c2)}"
     + "#jr-auth-wrap .who{font-size:.8rem;color:var(--ink-2,#5b6470);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+    + "#jr-signin{background:var(--accent,#0a66c2);border:1px solid var(--accent,#0a66c2);color:#fff;font-weight:600;padding:9px 16px;border-radius:999px;font-size:.88rem;cursor:pointer}"
+    + "#jr-signin:hover{filter:brightness(1.06)}"
+    + "#jr-auth-card .jr-why{font-size:.8rem;color:#5b6470;background:#f1f4f8;border-radius:9px;padding:9px 11px;margin-bottom:14px}"
+    + "#jr-auth-card #jr-auth-msg{font-size:.84rem;line-height:1.45;margin:10px 0 0;min-height:0}"
     + "#jr-auth-panel{position:fixed;inset:0;background:#17202b66;display:none;align-items:center;justify-content:center;z-index:200;padding:18px}"
     + "#jr-auth-panel.on{display:flex}"
     + "#jr-auth-card{background:#fff;border-radius:14px;max-width:400px;width:100%;padding:24px;box-shadow:0 18px 50px #17202b33}"
@@ -1662,7 +1672,7 @@ render();
     wrap.innerHTML = '<button type="button" id="jr-signin">Sign in</button>';
     links.appendChild(wrap);
     var my = document.createElement("a");
-    my.href = "#my-jobs"; my.id = "jr-my-link"; my.textContent = "My Jobs"; my.style.display = "none";
+    my.href = "#my-jobs"; my.id = "jr-my-link"; my.textContent = "My Jobs";
     links.insertBefore(my, links.querySelector(".updated-pill") || null);
     byId("jr-signin").onclick = function () { openPanel(); };
   }
@@ -1674,7 +1684,8 @@ render();
     p.className = "ph-no-capture";      // the sign-in widget is never autocaptured
     p.innerHTML = ''
       + '<div id="jr-auth-card" role="dialog" aria-modal="true" aria-label="Sign in to Job Radar">'
-      + '<h3 id="jr-auth-title">Job Radar account</h3>'
+      + '<h3 id="jr-auth-title">Keep your saves on every device</h3>'
+      + '<p class="jr-why">Saving a job and marking it applied already work in this browser with no account. Sign in only if you want those marks on your other devices.</p>'
       + '<div class="tabs" role="tablist">'
       + '<button type="button" id="jr-tab-login" role="tab" aria-selected="true">Log in</button>'
       + '<button type="button" id="jr-tab-signup" role="tab" aria-selected="false">Sign up</button>'
@@ -1683,10 +1694,10 @@ render();
       + '<p>Your email and a password. No Google account, no link to click.</p>'
       + '<p>What we store: your email address, and which jobs you save or mark as applied. '
       + 'Your resume is still read in your browser and never uploaded or stored.</p>'
-      + '<div id="jr-auth-msg"></div>'
       + '<input id="jr-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address">'
       + '<input id="jr-pass" type="password" autocomplete="current-password" placeholder="Password (6 characters or more)" aria-label="Your password">'
       + '<button type="button" class="go" id="jr-send">Log in</button>'
+      + '<div id="jr-auth-msg" role="status" aria-live="polite"></div>'
       + '<button type="button" id="jr-forgot" style="background:none;border:0;color:#5b6470;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:8px 0 0">Forgot your password?</button>'
       + '<button type="button" class="close" id="jr-close">Close</button>'
       + '</div>';
@@ -1726,7 +1737,7 @@ render();
     panel();
     setAuthMode("login");
     byId("jr-auth-panel").classList.add("on");
-    byId("jr-auth-title").textContent = "Job Radar account";
+    byId("jr-auth-title").textContent = "Keep your saves on every device";
     byId("jr-email").style.display = "";
     byId("jr-pass").style.display = "";
     byId("jr-send").style.display = "";
@@ -1866,7 +1877,7 @@ render();
     catch (e) { return []; }
   }
   function pendingGuest() {
-    return guestList().filter(function (id) { return !mine[id]; });
+    return Object.keys(guestMap()).filter(function (id) { return !mine[id]; });
   }
 
   function paintHeart(id, on) {
@@ -1888,8 +1899,7 @@ render();
       // to whatever this browser had saved while nobody was signed in
       mine = {};
       accountMine = {};
-      saved.clear();
-      guestList().forEach(function (id) { saved.add(id); });
+      // the browser's own lists were never touched by the account, so they are still here
     }
     if (!wrap) return;
     if (u) {
@@ -1902,7 +1912,7 @@ render();
     } else {
       wrap.innerHTML = '<button type="button" id="jr-signin">Sign in</button>';
       byId("jr-signin").onclick = openPanel;
-      if (link) link.style.display = "none";
+      if (link) link.style.display = "";
       byId("jr-my").classList.remove("on");
       renderImport(); renderMy(); markCards();
       // hearts fall back to this browser's guest list, never the previous account's paint
@@ -1939,22 +1949,49 @@ render();
   }
 
   function importGuest() {
+    var gm = guestMap();
     var ids = pendingGuest();
     if (!ids.length || !user) return;
-    var rows = ids.map(function (id) { return { user_id: user.id, job_id: id, state: "saved" }; });
+    var rows = ids.map(function (id) {
+      var st = (gm[id] && gm[id].state) || "saved";
+      var row = { user_id: user.id, job_id: id, state: st };
+      if (st === "applied") row.applied_at = new Date().toISOString();
+      return row;
+    });
     sb.from("saved_jobs").upsert(rows, { onConflict: "user_id,job_id" }).then(function (r) {
       if (r && r.error) { fail("Could not add those to your account: " + r.error.message); return; }
       // they live in the account now, so they must leave this browser-wide list
       localStorage.removeItem("jr-saved");
+      localStorage.removeItem("jr-applied");
       saved.clear();
+      Object.keys(appliedGuest).forEach(function (id) { delete appliedGuest[id]; });
       ids.forEach(function (id) { if (!mine[id]) mine[id] = { job_id: id, state: "saved" }; });
       accountMine = mine;
       clearMsg(); renderImport(); renderMy(); markCards();
     }, function () { fail("Could not reach your account, so nothing was added."); });
   }
 
+  function guestMap() {
+    var m = {};
+    saved.forEach(function (id) { m[id] = { job_id: id, state: appliedGuest[id] ? "applied" : "saved" }; });
+    Object.keys(appliedGuest).forEach(function (id) { m[id] = { job_id: id, state: "applied" }; });
+    return m;
+  }
+  function mineNow() { return accountMode ? accountMine : guestMap(); }
+  window.jrGuestChanged = function () { if (!accountMode) { renderMy(); markCards(); } };
+
   function setState(id, state) {
-    if (!user) return;
+    if (!user) {
+      // no account: this browser is the account. First click works, nothing to fill in.
+      saved.add(id);
+      if (state === "applied") appliedGuest[id] = new Date().toISOString();
+      guestPersist();
+      paintHeart(id, true); renderMy(); markCards();
+      if (window.posthog && window.posthog.capture) {
+        window.posthog.capture(state === "applied" ? "job_applied" : "job_saved", { source: "browser" });
+      }
+      return;
+    }
     var row = { user_id: user.id, job_id: id, state: state };
     if (state === "applied") row.applied_at = new Date().toISOString();
     sb.from("saved_jobs").upsert(row, { onConflict: "user_id,job_id" }).then(function (r) {
@@ -1976,7 +2013,11 @@ render();
   }
 
   function drop(id) {
-    if (!user) return;
+    if (!user) {
+      saved.delete(id); delete appliedGuest[id]; guestPersist();
+      paintHeart(id, false); renderMy(); markCards();
+      return;
+    }
     sb.from("saved_jobs").delete().eq("user_id", user.id).eq("job_id", id).then(function (r) {
       if (r && r.error) {
         fail("That did not remove from your account: " + r.error.message);
@@ -2017,14 +2058,15 @@ render();
   function renderMy() {
     var box = byId("jr-my-list");
     if (!box) return;
-    var ids = Object.keys(mine);
+    var m = mineNow();
+    var ids = Object.keys(m);
     if (!ids.length) {
       box.innerHTML = '<p class="sub">Nothing yet. Use the heart to save a job, or "I applied" on a job you applied to.</p>';
       return;
     }
     var rows = ids.map(function (id) {
       var j = jobById(id) || {};
-      var st = mine[id].state || "saved";
+      var st = m[id].state || "saved";
       return '<div class="jr-row"><span><a href="' + (j.url || "#") + '" target="_blank" rel="noopener">'
         + (j.title || id) + '</a><span class="jr-state ' + st + '">' + st + '</span><br>'
         + '<span class="co">' + (j.company || "") + (j.location ? " · " + j.location : "") + '</span></span>'
@@ -2041,7 +2083,8 @@ render();
       var heart = card.querySelector(".save");
       if (!heart) return;
       var id = heart.dataset.id;
-      var state = mine[id] && mine[id].state;
+      var mm = mineNow();
+      var state = mm[id] && mm[id].state;
       var actions = card.querySelector(".job-actions");
       var old = card.querySelector(".jr-apply-btn");
       if (old) old.remove();
@@ -2057,8 +2100,8 @@ render();
       } else if (tag) {
         tag.remove();
       }
-      if (accountMode) paintHeart(id, !!state);
-      if (user && actions && state !== "applied") {
+      paintHeart(id, !!state);
+      if (actions && state !== "applied") {
         var b = document.createElement("button");
         b.type = "button"; b.className = "jr-apply-btn"; b.textContent = "I applied";
         b.onclick = function () { setState(id, "applied"); };
