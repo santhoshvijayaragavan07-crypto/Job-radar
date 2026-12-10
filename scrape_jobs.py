@@ -1612,6 +1612,9 @@ render();
     if (!configured) { alert("Sign-in is not switched on yet."); return; }
     panel();
     byId("jr-auth-panel").classList.add("on");
+    byId("jr-email").style.display = "";
+    byId("jr-send").style.display = "";
+    byId("jr-auth-msg").innerHTML = "";
     byId("jr-email").focus();
   }
 
@@ -1647,13 +1650,23 @@ render();
         byId("jr-send").disabled = false;
         if (r.error) { msg(r.error.message); return; }
         byId("jr-email").value = "";
+        byId("jr-email").style.display = "none";
+        byId("jr-send").style.display = "none";
         var safeMail = String(email).replace(/[&<>"]/g, function (ch) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
         });
         byId("jr-auth-msg").innerHTML =
-          '<div class="jr-sent">Mail sent to <b>' + safeMail + '</b></div>'
-          + '<div class="jr-big">Open that mail and click the <span class="jr-linkword">link</span> inside it.</div>'
-          + '<div class="jr-sub">The link is in the email, not on this page. Clicking it signs you in, so there is no code to type. It can take a minute to arrive. If you do not see it, check the spam or promotions folder.</div>';
+          '<div class="jr-sent">Verification mail sent to <b>' + safeMail + '</b>.</div>'
+          + '<div class="jr-big">Open that mail and click the <span class="jr-linkword">link</span> to come in.</div>'
+          + '<div class="jr-sub">It can take a minute. If it is not there, check the spam folder.</div>'
+          + '<button type="button" class="close" id="jr-back">Back</button>';
+        byId("jr-back").onclick = function () {
+          byId("jr-email").style.display = "";
+          byId("jr-send").style.display = "";
+          byId("jr-email").value = "";
+          byId("jr-auth-msg").innerHTML = "";
+          byId("jr-email").focus();
+        };
       });
     });
   }
