@@ -15,7 +15,7 @@ dashboard. Anyone can upload their own resume and get the jobs that match it.
  a head start. A full run makes about 128 searches and takes roughly 20-40
  minutes on GitHub Actions.
 - `.github/workflows/daily.yml` runs the script every day at 6 AM IST
- (GitHub Actions) and saves the new dashboard.
+ (GitHub Actions) and saves the new dashboard to `dashboard.html`.
 - `data/jobs.json` is the job list the pages read. The pages fetch it in the
  browser, so the site stays a set of plain static files: any static host
  (Vercel, GitHub Pages, Netlify) can serve it, with no server and no build step.
@@ -27,10 +27,11 @@ reads `data/jobs.json` in the browser.
 
 | Route | File | What it is |
 | --- | --- | --- |
-| `/` | `home.html` | Landing page: live counts, the newest roles, how the matching works, and the feedback link |
+| `/` | `index.html` | Landing page: live counts, the newest roles, how the matching works, and the feedback link |
 | `/jobs` | `jobs.html` | The board: search, filters for source, role family, location, job type, posted date and work mode, sort, and 30 more per tap |
 | `/jobs/<id>` | `job.html` | One role: the listing text that was collected, the facts, similar roles, and the apply button that goes to the original posting |
-| `/match` | `index.html` | The resume matcher, unchanged: upload a resume and every role is scored against it in the browser |
+| `/match` | `dashboard.html` | The resume matcher, unchanged: upload a resume and every role is scored against it in the browser |
+| `/dashboard` | `dashboard.html` | The dashboard on its own URL, the same page the daily run writes |
 | `/insights` | `insights.html` | Counts by area, role family, company and source, taken from the same list the board shows |
 | `/about` | `about.html` | What the site collects, what it does not, and where the numbers come from |
 | `/report` | `report.html` | Usage numbers with the time they were read |
