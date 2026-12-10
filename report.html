@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var b="/";if(/\.github\.io$/.test(location.hostname)){var s=location.pathname.split("/")[1];b=s?"/"+s+"/":"/";}var e=document.createElement("base");e.setAttribute("href",b);document.head.insertBefore(e,document.head.firstChild);})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Radar: usage report</title>
@@ -27,7 +29,7 @@
 </head>
 <body>
 <main>
-  <p class="back"><a href="/">&larr; Job Radar</a></p>
+  <p class="back"><a href="home.html">&larr; Job Radar</a></p>
   <h1>Usage report</h1>
   <p class="sub">What Job Radar has actually done, in numbers. This is a small student project, so the numbers are small, and they are shown as they are.</p>
 
@@ -104,7 +106,7 @@ window.JR_SB = { url: "https://fslwfvmlvvobewqpnodt.supabase.co", key: "sb_publi
     finish();
   }
 
-  fetch('/data/jobs.json').then(function (r) { return r.json(); }).then(function (jobs) {
+  fetch('data/jobs.json').then(function (r) { return r.json(); }).then(function (jobs) {
     var companies = {};
     jobs.forEach(function (j) { if (j && j.company) companies[j.company] = 1; });
     set('n-roles', jobs.length);
