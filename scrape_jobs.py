@@ -632,6 +632,11 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .hero-stats { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 24px; }
   .hs b { display: block; font-size: 1.45rem; color: var(--accent); }
   .hs span { color: var(--ink-2); font-size: 0.8rem; }
+  .live-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; font-size: 0.88rem; color: var(--ink-2); }
+  .live-strip b { color: var(--ink); font-size: 0.98rem; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; margin-right: 6px; box-shadow: 0 0 0 3px rgba(22,163,74,.15); }
+  .live-label { font-weight: 600; color: var(--ink); margin-right: 2px; }
+  .live-sep { color: #cbd5e1; }
   .cta { display: inline-block; margin-top: 24px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 10px; font-size: 0.95rem; }
   .cta:hover { background: var(--accent-dark); }
 
@@ -866,6 +871,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       <div class="hs"><b id="hot">0</b><span>hot matches</span></div>
       <div class="hs"><b id="companies">0</b><span>companies hiring</span></div>
     </div>
+    <p class="live-strip" id="live-strip" hidden></p>
     <div class="cta-row">
       <a class="cta" href="#matcher">Match my resume</a>
       <a class="cta ghost" href="#jobs">Browse all jobs</a>
@@ -1430,6 +1436,7 @@ render();
     if (window.JR_MATCH) window.JR_MATCH.set(res.scores);
     if (window.posthog && window.posthog.capture) {
       window.posthog.capture("resume_matched", { jobs_matched: matched, skills_found: res.resumeSkills.length, words_read: words });
+      if (window.jrCount) window.jrCount("resume");
     }
     var bar = document.getElementById("matchbar");
     if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1522,6 +1529,7 @@ render();
 (function () {
   var SB_URL = "https://fslwfvmlvvobewqpnodt.supabase.co";
   var SB_KEY = "sb_publishable_zh_hngKiyoTBg-edwGaPTw_PGTW4Smy";
+  window.JR_SB = { url: SB_URL, key: SB_KEY };
   var SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
   var configured = SB_URL.indexOf("PLACEHOLDER") < 0 && SB_KEY.indexOf("PLACEHOLDER") < 0;
 
@@ -1924,6 +1932,44 @@ render();
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+</script>
+
+<script>
+(function () {
+  var sb = window.JR_SB;
+  if (!sb) return;
+  function post(kind) {
+    try { if (sessionStorage.getItem("jr_c_" + kind)) return; sessionStorage.setItem("jr_c_" + kind, "1"); } catch (e) {}
+    try {
+      fetch(sb.url + "/rest/v1/site_events", {
+        method: "POST",
+        headers: { apikey: sb.key, Authorization: "Bearer " + sb.key, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify([{ kind: kind }]),
+        keepalive: true
+      });
+    } catch (e) {}
+  }
+  window.jrCount = post;
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest("a.apply") : null;
+    if (a) post("apply");
+  }, true);
+  fetch(sb.url + "/rest/v1/rpc/public_stats", {
+    method: "POST",
+    headers: { apikey: sb.key, Authorization: "Bearer " + sb.key, "Content-Type": "application/json" },
+    body: "{}"
+  }).then(function (r) { return r.json(); }).then(function (s) {
+    var bits = [];
+    if (s && s.users > 0) bits.push("<b>" + s.users + "</b> " + (s.users === 1 ? "person has signed in" : "people have signed in"));
+    if (s && s.resumes > 0) bits.push("<b>" + s.resumes + "</b> " + (s.resumes === 1 ? "resume matched" : "resumes matched"));
+    if (s && s.applies > 0) bits.push("<b>" + s.applies + "</b> " + (s.applies === 1 ? "visit out to apply" : "visits out to apply"));
+    var el = document.getElementById("live-strip");
+    if (!el || !bits.length) return;
+    el.innerHTML = '<span class="live-dot"></span><span class="live-label">In use</span>' + bits.join('<span class="live-sep">  ·  </span>');
+    el.hidden = false;
+  }).catch(function () {});
 })();
 </script>
 </body>
