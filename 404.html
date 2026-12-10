@@ -15,10 +15,11 @@
   var seg = rest ? rest.split("/") : [];
   var q = location.search || "";
   var files = {
-    "": "home.html",
-    "home": "home.html",
+    "": "index.html",
+    "home": "index.html",
+    "dashboard": "dashboard.html",
     "jobs": "jobs.html",
-    "match": "index.html",
+    "match": "dashboard.html",
     "insights": "insights.html",
     "about": "about.html",
     "report": "report.html",
@@ -32,7 +33,7 @@
   } else if (seg.length && Object.prototype.hasOwnProperty.call(files, seg[0])) {
     target = base + files[seg[0]] + q;
   } else {
-    target = base + "home.html" + q;
+    target = base + "index.html" + q;
   }
   var link = document.getElementById("fallback");
   if (link) link.href = target;
