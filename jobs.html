@@ -127,8 +127,10 @@ function counts(key){
     if (v === undefined || v === null || v === "") return;
     vals.add(v);
   });
+  // the data key for a source is "site" but the filter state calls it "source"
+  const sKey = key === "site" ? "source" : key;
   const out = [];
-  vals.forEach(v => { out.push([v, JOBS.filter(j => passes(j, { key: key, value: v })).length]); });
+  vals.forEach(v => { out.push([v, JOBS.filter(j => passes(j, { key: sKey, value: v })).length]); });
   return out.sort((a, b) => b[1] - a[1]);
 }
 function buildGroup(host, key, set){
