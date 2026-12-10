@@ -1669,6 +1669,8 @@ render();
       if (link) link.style.display = "none";
       byId("jr-my").classList.remove("on");
       renderImport(); renderMy(); markCards();
+      // hearts fall back to this browser's guest list, never the previous account's paint
+      document.querySelectorAll(".save").forEach(function (b) { paintHeart(b.dataset.id, isSaved(b.dataset.id)); });
     }
   }
 
