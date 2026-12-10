@@ -1,0 +1,27 @@
+name: Mail test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Send one test mail to the Job Radar mailbox
+        env:
+          SMTP_HOST: smtp-relay.brevo.com
+          SMTP_PORT: "587"
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERTS_FROM_EMAIL: jobradar.alert@gmail.com
+          ALERTS_FROM_NAME: Job Radar
+        run: |
+          python -c "import alerts; alerts.send_mail('jobradar.alert@gmail.com', ['Job Radar test mail', '', 'Test of the Job Radar alert sender. If you are reading this, the send path works.'])"
+          echo "test mail accepted by the relay"
