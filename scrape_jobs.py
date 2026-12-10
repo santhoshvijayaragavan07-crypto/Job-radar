@@ -691,6 +691,9 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 #matcher .mmfile{display:inline-flex;align-items:center;gap:9px;background:var(--accent,#0a66c2);color:#fff;font-weight:600;font-size:.9rem;padding:10px 18px;border-radius:9px;cursor:pointer}
 #matcher .mmfile:hover{background:var(--accent-dark,#084d94)}
 #matcher .mmfile span{font-weight:400;font-size:.76rem;opacity:.88}
+#matcher .mmlvl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 2px}
+#matcher .mmlvl .mmlvlab{font-size:.83rem;color:var(--ink-2);margin-right:2px}
+#matcher .mmlvl .chip{padding:6px 13px;font-size:.79rem}
 #matcher input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 #matcher .mmfname{margin:0;color:var(--ink-2,#5b6470);font-size:.85rem}
 #matcher .mmfname b{color:var(--ink,#17202b)}
@@ -793,6 +796,13 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
       <input type="file" id="mm-file" accept=".pdf,.txt,.md,.docx,application/pdf,text/plain">
       <p class="mmfname" id="mm-fname">No file chosen yet</p>
     </div>
+    <div class="mmlvl" id="mm-level" role="group" aria-label="What kind of role you are looking for">
+      <span class="mmlvlab">I'm looking for</span>
+      <button type="button" class="chip active" data-g="level" data-f="all">All</button>
+      <button type="button" class="chip" data-g="level" data-f="internship">Internship</button>
+      <button type="button" class="chip" data-g="level" data-f="fresher">Fresher full-time</button>
+      <button type="button" class="chip" data-g="level" data-f="early">1-2 years</button>
+    </div>
     <div class="mmpaste">
       <button type="button" class="mmlink" id="mm-toggle" aria-expanded="false" aria-controls="mm-resume">Or paste the resume text</button>
       <textarea id="mm-resume" hidden placeholder="Paste the resume text here"></textarea>
@@ -891,7 +901,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 
 <script>
 const JOBS = __JOBS_JSON__;
-const state = { fit: "all", area: "all", date: "any", sort: "fit", q: "", field: "all" };
+const state = { fit: "all", area: "all", date: "any", sort: "fit", q: "", field: "all", level: "all" };
 const PAGE = 40;
 let shown = PAGE;
 const MATCH_MIN = 40;
@@ -945,6 +955,19 @@ function toggleSave(id, btn){
   localStorage.setItem("jr-saved", JSON.stringify([...saved]));
   if (state.fit === "saved") render();
 }
+// Which kind of role a posting is, read off its own title, type and snippet.
+// The resume decides what suits you; this only lets you say what you are after.
+const LVL_LABEL = { all: "any level", internship: "internships",
+                    fresher: "fresher full-time roles", early: "roles asking 1-2 years" };
+function levelOf(j){
+  const title = ((j.title || "") + " " + (j.type || "")).toLowerCase();
+  const hay = (title + " " + (j.snippet || "")).toLowerCase();
+  if (/(^|\W)(intern|interns|internship|internships)(\W|$)/.test(title)) return "internship";
+  if (/(^|\W)(0-1|0 - 1|fresher|freshers)(\W|$)/.test(hay)) return "fresher";
+  if (/(^|\W)(1-2|1\+|2\+|1 - 2|1 to 2|2 years|1 year|engineer i|sde ?1)(\W|$)/.test(hay)) return "early";
+  if (/(^|\W)(graduate|graduates|entry level|entry-level|campus|trainee|apprentice|junior|associate)(\W|$)/.test(hay)) return "fresher";
+  return "";
+}
 function filtered(){
   let list = JOBS.filter(j => {
     if (match.on && (match.scores[j.id] || 0) < MATCH_MIN) return false;
@@ -952,6 +975,7 @@ function filtered(){
     if (["hot", "good"].includes(state.fit) && j.tier !== state.fit) return false;
     if (state.area !== "all" && j.area !== state.area) return false;
     if (state.field !== "all" && (j.field || "Other") !== state.field) return false;
+    if (state.level !== "all" && levelOf(j) !== state.level) return false;
     if (state.date !== "any" && daysAgo(j.date_posted) > parseInt(state.date)) return false;
     if (state.q && !(j.title + " " + j.company + " " + j.skills.join(" ")).toLowerCase().includes(state.q)) return false;
     return true;
@@ -993,16 +1017,20 @@ function render(){
   }
   const list = filtered();
   const page = list.slice(0, shown);
+  const lvl = state.level !== "all" ? LVL_LABEL[state.level] : "";
+  const few = lvl && list.length > 0 && list.length <= 10
+    ? " - only " + list.length + " fit " + lvl + " today" : "";
   if (match.on) {
-    el("count").textContent = "Showing " + page.length + " of " + list.length + " jobs that match your resume, out of " + JOBS.length + " scored";
+    el("count").textContent = "Showing " + page.length + " of " + list.length + " jobs that match your resume, out of " + JOBS.length + " scored" + (lvl ? " \u00b7 " + lvl : "") + few;
     el("matchbar").hidden = false;
     el("matchbar-text").textContent = "Sorted by how well each job matches your resume. Jobs under " + MATCH_MIN + "% are hidden.";
   } else {
-    el("count").textContent = "Showing " + page.length + " of " + list.length + " jobs";
+    el("count").textContent = "Showing " + page.length + " of " + list.length + " jobs" + (lvl ? " \u00b7 " + lvl : "") + few;
     el("matchbar").hidden = true;
   }
   listEl.innerHTML = page.length ? page.map(card).join("")
-    : '<div class="empty">No jobs match these filters. Try widening them.</div>';
+    : (lvl ? '<div class="empty"><b>Nothing in ' + esc(lvl) + ' today.</b><br>Switch back to All to see the other ' + JOBS.length + ' jobs.</div>'
+           : '<div class="empty">No jobs match these filters. Try widening them.</div>');
   const more = el("more");
   if (more) {
     const left = list.length - page.length;
