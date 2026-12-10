@@ -1552,6 +1552,9 @@ render();
     + "#jr-auth-card .go{width:100%;background:#0a66c2;color:#fff;border:0;border-radius:9px;padding:11px;font-weight:600;font-size:.92rem;cursor:pointer}"
     + "#jr-auth-card .go[disabled]{opacity:.6;cursor:default}"
     + "#jr-auth-card .close{background:none;border:0;color:#8a94a1;font-size:.82rem;cursor:pointer;margin-top:10px;padding:0}"
+    + "#jr-auth-card .tabs{display:flex;gap:8px;margin:0 0 14px}"
+    + "#jr-auth-card .tabs button{flex:1;background:#f1f4f8;color:#414b57;border:1px solid #e3e7ec;border-radius:9px;padding:10px;font-weight:600;font-size:.9rem;cursor:pointer}"
+    + "#jr-auth-card .tabs button.on{background:#0a66c2;border-color:#0a66c2;color:#fff}"
     + "#jr-auth-msg{font-size:.82rem;color:#b42318;min-height:1em;margin-bottom:8px}"
     + ".jr-sent{font-size:.82rem;color:#15803d;margin:2px 0 6px}"
     + ".jr-big{font-size:1.05rem;font-weight:700;line-height:1.35;color:#0f172a;margin:6px 0 8px}"
@@ -1600,19 +1603,42 @@ render();
     p.className = "ph-no-capture";      // the sign-in widget is never autocaptured
     p.innerHTML = ''
       + '<div id="jr-auth-card" role="dialog" aria-modal="true" aria-label="Sign in to Job Radar">'
-      + '<h3>Sign in to Job Radar</h3>'
+      + '<h3 id="jr-auth-title">Job Radar account</h3>'
+      + '<div class="tabs" role="tablist">'
+      + '<button type="button" id="jr-tab-login" role="tab" aria-selected="true">Log in</button>'
+      + '<button type="button" id="jr-tab-signup" role="tab" aria-selected="false">Sign up</button>'
+      + '</div>'
+      + '<p id="jr-auth-lead">Log in to the account you already made.</p>'
       + '<p>We email you a sign-in link. No password, no Google account.</p>'
       + '<p>What we store: your email address, and which jobs you save or mark as applied. '
       + 'Your resume is still read in your browser and never uploaded or stored.</p>'
       + '<div id="jr-auth-msg"></div>'
       + '<input id="jr-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address">'
-      + '<button type="button" class="go" id="jr-send">Email me a sign-in link</button>'
+      + '<button type="button" class="go" id="jr-send">Email me a log-in link</button>'
       + '<button type="button" class="close" id="jr-close">Close</button>'
       + '</div>';
     document.body.appendChild(p);
     byId("jr-close").onclick = function () { p.classList.remove("on"); };
     p.onclick = function (e) { if (e.target === p) p.classList.remove("on"); };
     byId("jr-send").onclick = sendCode;
+    byId("jr-tab-login").onclick = function () { setAuthMode("login"); };
+    byId("jr-tab-signup").onclick = function () { setAuthMode("signup"); };
+  }
+
+  var authMode = "login";
+  function setAuthMode(m) {
+    authMode = m === "signup" ? "signup" : "login";
+    var login = byId("jr-tab-login"), signup = byId("jr-tab-signup");
+    if (!login || !signup) return;
+    login.classList.toggle("on", authMode === "login");
+    signup.classList.toggle("on", authMode === "signup");
+    login.setAttribute("aria-selected", authMode === "login" ? "true" : "false");
+    signup.setAttribute("aria-selected", authMode === "signup" ? "true" : "false");
+    byId("jr-auth-lead").textContent = authMode === "signup"
+      ? "Create your Job Radar account. Saved jobs stay on that account."
+      : "Log in to the account you already made.";
+    byId("jr-send").textContent = authMode === "signup" ? "Email me a sign-up link" : "Email me a log-in link";
+    msg("");
   }
 
   function msg(t) { var m = byId("jr-auth-msg"); if (m) m.textContent = t || ""; }
@@ -1620,6 +1646,7 @@ render();
   function openPanel() {
     if (!configured) { alert("Sign-in is not switched on yet."); return; }
     panel();
+    setAuthMode("login");
     byId("jr-auth-panel").classList.add("on");
     byId("jr-email").style.display = "";
     byId("jr-send").style.display = "";
@@ -1640,7 +1667,9 @@ render();
     if (sb) return cb(null, sb);
     loadSdk(function (err) {
       if (err) { msg("Could not load the sign-in library. Check your connection."); return cb(err); }
-      sb = window.supabase.createClient(SB_URL, SB_KEY);
+      sb = window.supabase.createClient(SB_URL, SB_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
       cb(null, sb);
     });
   }
@@ -1654,10 +1683,18 @@ render();
       if (err) { byId("jr-send").disabled = false; return; }
       c.auth.signInWithOtp({
         email: email,
-        options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname }
+        options: { shouldCreateUser: authMode === "signup", emailRedirectTo: location.origin + location.pathname }
       }).then(function (r) {
         byId("jr-send").disabled = false;
-        if (r.error) { msg(r.error.message); return; }
+        if (r.error) {
+          var em = String(r.error.message || "");
+          if (authMode === "login" && /signup|not allowed|not found|does not exist|invalid/i.test(em)) {
+            msg("No Job Radar account uses that email yet. Choose Sign up above and we will send you a link.");
+          } else {
+            msg(em);
+          }
+          return;
+        }
         byId("jr-email").value = "";
         byId("jr-email").style.display = "none";
         byId("jr-send").style.display = "none";
@@ -1665,7 +1702,7 @@ render();
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
         });
         byId("jr-auth-msg").innerHTML =
-          '<div class="jr-sent">Verification mail sent to <b>' + safeMail + '</b>.</div>'
+          '<div class="jr-sent">' + (authMode === "signup" ? "Sign-up link sent to " : "Log-in link sent to ") + '<b>' + safeMail + '</b>.</div>'
           + '<div class="jr-big">Open that mail and click the <span class="jr-linkword">link</span> to come in.</div>'
           + '<div class="jr-sub">It can take a minute. If it is not there, check the spam folder.</div>'
           + '<button type="button" class="close" id="jr-back">Back</button>';
@@ -1913,6 +1950,14 @@ render();
       });
       c.auth.onAuthStateChange(function (ev, session) {
         signedIn(session ? session.user : null);
+      });
+      // a sign-in completed in another tab (the emailed link often opens in one)
+      // must show up here too, without a reload
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState !== "visible" || !sb) return;
+        sb.auth.getSession().then(function (r) {
+          signedIn(r.data && r.data.session ? r.data.session.user : null);
+        });
       });
     });
     // the heart is the page's own save control: when signed in, the account owns it
