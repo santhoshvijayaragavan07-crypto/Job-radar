@@ -1474,6 +1474,7 @@ render();
     if (byId("jr-my")) return byId("jr-my");
     var s = document.createElement("section");
     s.id = "jr-my";
+    s.style.scrollMarginTop = "160px";
     s.setAttribute("aria-label", "My jobs");
     s.innerHTML = '<h2>My Jobs</h2><p class="sub" id="jr-my-sub"></p><div id="jr-import"></div>'
       + '<p id="jr-my-msg" class="sub" role="status"></p><div id="jr-my-list"></div>';
