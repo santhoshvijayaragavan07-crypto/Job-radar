@@ -1,11 +1,289 @@
 [
   {
+    "id": "da4e77af4e",
+    "title": "Administration & Sales Executive (Work From Home)",
+    "company": "Tesseract",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=435714a251c05dea",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Excel",
+      "Communication",
+      "Negotiation"
+    ],
+    "snippet": "WE ARE HIRING!Administration & Sales Executive (Work From Home) **Company:** Tesseract – Industrial Electronics & Automation Solutions **Job Type:** Full-Time **Work Mode:** 100% Work From Home **Loca"
+  },
+  {
+    "id": "0e436819a5",
+    "title": "Membership Sales Executive",
+    "company": "SYNSTAR STAFFING",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=e4c9edc31cc4a417",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Communication"
+    ],
+    "snippet": "JOB DESCRIPTION – **Industry:** Matrimony **Job Location:** Chennai **Employment Type:** Full-Time **Experience:** 0–2 Years (Freshers Can Apply) About the Role We are looking for enthusiastic, energe"
+  },
+  {
+    "id": "266c4c724a",
+    "title": "Junior Graphic Designer",
+    "company": "Bright river mrc India private limited",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Design",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=92db3e38f2beec64",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "Photoshop",
+      "Communication"
+    ],
+    "snippet": "We are looking for creative and enthusiastic freshers with basic knowledge of Adobe Photoshop and an interest in image editing and retouching. **Key Skills:** * Basic knowledge of Adobe Photoshop. * U"
+  },
+  {
+    "id": "f6e6e695fa",
+    "title": "Creative Designer",
+    "company": "BriskInfosec",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Design",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=00678a7c001bc739",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Photoshop",
+      "Illustrator",
+      "Premiere Pro",
+      "Communication"
+    ],
+    "snippet": "**Job Title:** Junior Creative Designer **Company**: Briskinfosec Technology and Consulting Pvt Ltd (CERT-In empanelled, CREST & ISO 27001 certified cybersecurity services company) **Department:** Mar"
+  },
+  {
+    "id": "baf9da8587",
+    "title": "Customer Support - Freshers",
+    "company": "California Software",
+    "location": "Chennai, Tamil Nadu, India",
+    "area": "Chennai",
+    "field": "Support",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4504642592",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "remote": false,
+    "skills": [
+      "Customer Support"
+    ],
+    "snippet": ""
+  },
+  {
+    "id": "3783650130",
+    "title": "Hiring for Freshers - ISS - Inside Sales Specialist",
+    "company": "BrightCHAMPS",
+    "location": "Bengaluru, Karnataka, India",
+    "area": "Bengaluru",
+    "field": "Sales",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4503564822",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "remote": false,
+    "skills": [],
+    "snippet": ""
+  },
+  {
+    "id": "76bec20229",
+    "title": "Customer Support Executive –( Bengali & English)",
+    "company": "Fundvice",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Support",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=8782bbbce0795d9f",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Excel",
+      "Customer Support",
+      "Communication",
+      "Documentation"
+    ],
+    "snippet": "**Role :Customer Support Executive – Bengali Voice Process** **Location:** Whitefield, Bangalore **Process:** Bengali Voice Process **Hiring:** Freshers & Experienced **Job Summary** We are looking fo"
+  },
+  {
+    "id": "39ccbd57e6",
+    "title": "Chemical Engineer Fresher",
+    "company": "BIOCONSERVE RENEWABLES ENVIROTECH PRIVATE LIMITED",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Mechanical",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=7f9534ee4bbc01ea",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "AutoCAD",
+      "Communication",
+      "Documentation"
+    ],
+    "snippet": "**Position:** Chemical Engineer / Mechanical Engineer **Qualification:** * B.E. / B.Tech – Chemical Engineering * B.E. / B.Tech – Mechanical Engineering **Experience:** Freshers and Experienced Candid"
+  },
+  {
+    "id": "6b9a9e23ca",
+    "title": "Executive – Accounts",
+    "company": "ECI SYSTEMS Private Limited",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Finance",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=8af2effe308cab15",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/9baa8940d0cf8534da19739e38335744",
+    "skills": [
+      "CAN",
+      "Excel",
+      "Inventory",
+      "VLOOKUP",
+      "Pivot Tables"
+    ],
+    "snippet": "**Location:** Coimbatore (Plant & Office, 6 days a week) **Job Type:** Full-time **Experience:** 0–3 years (Freshers with good Tally & Excel skills are welcome) **Joining:** Immediate to 15 days prefe"
+  },
+  {
+    "id": "4c333505cc",
+    "title": "Collection Executive",
+    "company": "GRG TEXTILES",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Finance",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=ae83f0bf97fd6201",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Excel",
+      "Accounting",
+      "ERP",
+      "Communication"
+    ],
+    "snippet": "Collection Assistant – GRG Textiles **Company Name:** GRG Textiles **Job Location:** Tiruppur, Tamil Nadu **Department:** Collection **Job Type:** Full-Time **Experience:** 0–2 Years (Freshers with go"
+  },
+  {
+    "id": "3391eb92ed",
+    "title": "Business Development Associate (BDA)/ Sales Executive",
+    "company": "kevell Corp",
+    "location": "KL, India",
+    "area": "Coimbatore",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=d5d5948155af2601",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "CRM",
+      "Communication"
+    ],
+    "snippet": "Business Development Associate (BDA) / Sales Executive Company: Kevell Corp Job Title: Business Development Associate (BDA) / Sales Executive Employment Type: Full-Time Work Mode: Work from Office Exp"
+  },
+  {
+    "id": "d07a21d75f",
+    "title": "UI/UX Designer Faculty",
+    "company": "Avodha Edutech private limited",
+    "location": "KL, India",
+    "area": "Coimbatore",
+    "field": "Design",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=023648df0a091350",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Part-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Figma",
+      "Wireframing",
+      "Communication",
+      "Presentation"
+    ],
+    "snippet": "Job Vacancy: UI/UX Designer Faculty Company: Avodha Edutech Private Limited Location: Palakkad, Kerala Job Type: Part-Time Experience: Freshers and Experienced Candidates Job Description We are lookin"
+  },
+  {
+    "id": "f4246c7982",
+    "title": "HR Executive",
+    "company": "AROMA BAKERY",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Operations",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=a8df0a3442d2ca88",
+    "date_posted": "2026-12-23",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Recruitment",
+      "Onboarding",
+      "Communication",
+      "Documentation"
+    ],
+    "snippet": "**WE'RE HIRING! | HR EXECUTIVE | 0–3 YEARS | COIMBATORE** *Freshers and experienced candidates are welcome to apply!* **Job Responsibilities:** * Handle overall HR operations and administration. * Man"
+  },
+  {
     "id": "0c62289675",
     "title": "Graduate Engineer Trainee – Electrical & Electronics Engineering",
     "company": "SRES",
     "location": "TN, India",
     "area": "Chennai",
-    "field": "Electronics",
+    "field": "Electrical",
     "site": "indeed",
     "url": "https://in.indeed.com/viewjob?jk=28c51517792ede12",
     "date_posted": "2026-12-22",
@@ -65,23 +343,6 @@
       "Talent Acquisition"
     ],
     "snippet": "**HR Executive / HR Recruiter** **Company:** Manvian Group **Location:** Avadi, Chennai **Job Type:** Full-Time **Work Mode:** Onsite **Experience:** Freshers and Candidates with up to 1 year of exper"
-  },
-  {
-    "id": "4d76a65daf",
-    "title": "Inside Sales Executive (Freshers and 1+ year experience)",
-    "company": "Inspace Technologies Private Limited, AA Business Centre, Fourth Floor, Old No.94/1 & 2, New No.27 & 28, East Park Road, Shenoy Nagar, Chennai 600030",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=48b73fd2c3c51626",
-    "date_posted": "2026-12-22",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [],
-    "snippet": "**Work with customers and partners to devise new and innovative solutions to business opportunities**. Proficient in Hindi Job Type: Full-time Pay: ₹10,944.07 - ₹25,000.00 per month Benefits: * Health"
   },
   {
     "id": "b2144dbc4d",
@@ -240,14 +501,14 @@
     "snippet": "Job Description – Customer Support Executive (Hindi & English) **Position:** Customer Support Executive **Process:** Voice / Customer Support **Languages Required:** Hindi & English **Salary:** Up to "
   },
   {
-    "id": "f7a4b339d6",
-    "title": "Customer Support Representative",
+    "id": "c3dc0caa48",
+    "title": "Customer Support Agent",
     "company": "Fundvice",
     "location": "KA, India",
     "area": "Bengaluru",
     "field": "Support",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=602cce2ab264d138",
+    "url": "https://in.indeed.com/viewjob?jk=88fb694b8fe14736",
     "date_posted": "2026-12-22",
     "score": 99,
     "tier": "hot",
@@ -256,11 +517,10 @@
     "skills": [
       "CAN",
       "Excel",
-      "Customer Service",
       "Customer Support",
       "Communication"
     ],
-    "snippet": "Job Description – Customer Support Executive (Voice Process) **Industry:** BPO / Customer Service **Job Role:** Customer Support Executive **Process:** Voice Process **Location:** Mahadevapura, Bangal"
+    "snippet": "Job Description – Customer Support Executive (Voice Process) **Job Role:** Customer Support Executive **Process:** Voice Process **Location:** Manyata Tech Park, Bangalore **Experience:** Freshers & E"
   },
   {
     "id": "ae8c837ec0",
@@ -282,52 +542,6 @@
       "Communication"
     ],
     "snippet": "Job Description – Customer Support Executive (Voice Process) **Job Role:** Customer Support Executive **Process:** Voice Process **Location:** Bellandur, Bangalore **Experience:** Freshers & Experienc"
-  },
-  {
-    "id": "072a6e4d76",
-    "title": "Software Tester",
-    "company": "App Innovation Technologies",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Software",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=ea614a33f2d832f7",
-    "date_posted": "2026-12-22",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Python",
-      "CAN",
-      "Java",
-      "SQL",
-      "Excel"
-    ],
-    "snippet": "Job Description – Software Tester (Fresher) **Company Name:** App Innovation Technologies **Position:** Software Tester / QA Tester **Experience:** Fresher (0–1 Year) **Salary:** ₹15,000 – ₹20,000 per"
-  },
-  {
-    "id": "16ad2c6193",
-    "title": "Mobile Video Editor & Content Creator (CapCut Expert)",
-    "company": "DAR Jewellery PVT LIMTED",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=362d39eea2750404",
-    "date_posted": "2026-12-22",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Excel",
-      "Canva",
-      "Photoshop",
-      "Digital Marketing",
-      "Communication"
-    ],
-    "snippet": "Mobile Video Editor & Content Creator (CapCut Expert) **Location:** Coimbatore **Experience:** Freshers / 1–3 Years **Employment Type:** Full-Time About the Role We are looking for a highly creative *"
   },
   {
     "id": "6ee443198f",
@@ -412,29 +626,6 @@
       "Communication"
     ],
     "snippet": "Business Development Associate (BDA) / Sales Executive **Company:** Kevell Corp **Job Title:** Business Development Associate (BDA) / Sales Executive **Employment Type:** Full-Time **Work Mode:** Work"
-  },
-  {
-    "id": "74d455b78f",
-    "title": "Data Entry Operator/Computer Operator",
-    "company": "Emerald Jewel Industry India Limited",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Operations",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=7b131242099c6709",
-    "date_posted": "2026-12-22",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/d585af870c7f1d5d67611e81686e4abd",
-    "skills": [
-      "Excel",
-      "ERP",
-      "Communication",
-      "Documentation"
-    ],
-    "snippet": "Position: Data Entry Executive (Fresher) Department: Production / Operations Location: Emerald Jewel Industry India Ltd., Unit 1, Coimbatore Employment Type: Full-Time Work Mode: Work from Office (In-"
   },
   {
     "id": "0e6b9805d9",
@@ -569,24 +760,27 @@
     "snippet": "freshers technical knowledge for engineering candidates * Educational qualification * B.E in ECE * pass out 2022 TO 2026 * Ability to solve complex problems. * Good organizational skills. Skills Requi"
   },
   {
-    "id": "e1fc59c8b4",
-    "title": "Trainee Engineer",
-    "company": "Zenjade Automation Technology Private",
+    "id": "bd35edb51a",
+    "title": "Business Analyst",
+    "company": "Logistics Sector Skill Council",
     "location": "TN, India",
     "area": "Chennai",
-    "field": "Mechanical",
+    "field": "Software",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=e80010839ccdab2e",
+    "url": "https://in.indeed.com/viewjob?jk=d7efe20877f1d49d",
     "date_posted": "2026-12-21",
     "score": 99,
     "tier": "hot",
     "type": "Full-time",
     "remote": false,
     "skills": [
-      "Teamwork",
-      "Documentation"
+      "Python",
+      "CAN",
+      "Java",
+      "JavaScript",
+      "SQL"
     ],
-    "snippet": "Company Overview We are a growing engineering company focused on delivering quality solutions in design, project execution, and technical services. We provide strong training and career development fo"
+    "snippet": "**Job Description – Business Analyst** **Organisation:** Logistics Sector Skill Council (LSC) **Department:** IT - Information Technology **Designation:** Business Analyst **Experience:** 0–1 Year (Fr"
   },
   {
     "id": "a1a0242742",
@@ -608,6 +802,26 @@
       "SolidWorks"
     ],
     "snippet": "**JOB DESCRIPTION – DESIGN ENGINEER TRAINEE** **Company:** SAMMS TECH SPM & Automation **Position:** Design Engineer Trainee **Experience:** Fresher / 0–1 Year **Location:** Thirumullivoyal, Chennai *"
+  },
+  {
+    "id": "e1fc59c8b4",
+    "title": "Trainee Engineer",
+    "company": "Zenjade Automation Technology Private",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Mechanical",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=e80010839ccdab2e",
+    "date_posted": "2026-12-21",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "Teamwork",
+      "Documentation"
+    ],
+    "snippet": "Company Overview We are a growing engineering company focused on delivering quality solutions in design, project execution, and technical services. We provide strong training and career development fo"
   },
   {
     "id": "e80ca155e8",
@@ -676,6 +890,25 @@
       "GST"
     ],
     "snippet": "Accounts & Taxation Executive – Freshers Welcome | CA Firm **Build Your Professional Career in Accounting, Audit & Taxation** **Location:** Anna Nagar West Extension, Chennai **Starting Salary:** ₹8,0"
+  },
+  {
+    "id": "42e88b07b0",
+    "title": "Telesales Executive",
+    "company": "Vision Land Promoters",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=1a619cb1ae25a4ba",
+    "date_posted": "2026-12-21",
+    "score": 99,
+    "tier": "hot",
+    "remote": false,
+    "skills": [
+      "Communication",
+      "Leadership"
+    ],
+    "snippet": "JOB DESCRIPTION Telesales Executive Company: Vision Properties Location: Poonamallee, Chennai Experience: Freshers & Experienced Candidates About Vision Properties Vision Properties is a growing real "
   },
   {
     "id": "71dff5c5d9",
@@ -946,26 +1179,6 @@
     "snippet": "Wanted Accounts Executive - Freshers/ Experience Pay: ₹15,000.00 - ₹25,000.00 per month Work Location: In person"
   },
   {
-    "id": "0e559786b0",
-    "title": "Sales & Marketing Executive",
-    "company": "Studio Decor",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=eef5ead424e0abfb",
-    "date_posted": "2026-12-21",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Communication",
-      "Negotiation"
-    ],
-    "snippet": "We’re Looking For Strong communication, negotiation, and interpersonal skills. Passion for sales, marketing, and the interior design/architecture industry. Self-motivated, confident, and willing to tr"
-  },
-  {
     "id": "2fd1196025",
     "title": "Graphic Designer",
     "company": "Business Trade",
@@ -1031,6 +1244,28 @@
     "snippet": "Full Stack Web Development Internship About the Internship Join our Full Stack Web Development Internship at Cornixe EduTech Private Limited and gain practical experience in building modern, responsiv"
   },
   {
+    "id": "0d053a6f1c",
+    "title": "Digital Marketing Intern",
+    "company": "Aditya e-Marketing Solutions",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=95d122b2c001a961",
+    "date_posted": "2026-12-21",
+    "score": 99,
+    "tier": "hot",
+    "remote": true,
+    "skills": [
+      "SEO",
+      "Google Ads",
+      "Social Media Marketing",
+      "Canva",
+      "Market Research"
+    ],
+    "snippet": "Digital Marketing Intern **Company:** Aditya E-Marketing Solutions **Job Type:** Internship **Duration:** 3 Months **Internship Type:** Performance Based Stipend **Work Mode:** Remote **Location:** Ko"
+  },
+  {
     "id": "efa9462a45",
     "title": "Content Writer- Freshers",
     "company": "Flymedia Technology",
@@ -1092,40 +1327,27 @@
     "snippet": "**Job Title:** Graphic Designer & Motion Graphics Artist **Experience:** Freshers to 3 Years **Job Type:** Freelance / Contract **Location:** Remote About the Role We are looking for a creative and de"
   },
   {
-    "id": "c534accb38",
-    "title": "URGENT OPENING- Operations Executive | Freshers - (BA | B.Sc. | BBA | BCA | MBA | MCA) | Noida 62",
-    "company": "GreenPista",
-    "location": "Noida, Uttar Pradesh, India",
-    "area": "Remote",
-    "field": "Operations",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503361726",
-    "date_posted": "2026-12-21",
-    "score": 99,
-    "tier": "hot",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "2ef9a0f9a7",
-    "title": "Customer Support Executive - Gujarathi & Hindi",
-    "company": "Digital Orbis Creators LLP",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Support",
+    "id": "f11f46efdc",
+    "title": "Walk in For Software Developer",
+    "company": "TEACHER TECHNOLOGIES",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Software",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=3b5e8dc4ead3d615",
-    "date_posted": "2026-12-21",
+    "url": "https://in.indeed.com/viewjob?jk=2416967c079cb65b",
+    "date_posted": "2026-12-20",
     "score": 99,
     "tier": "hot",
     "type": "Full-time",
-    "remote": true,
+    "remote": false,
     "skills": [
+      "Python",
       "CAN",
-      "Customer Support"
+      "Java",
+      "SQL",
+      "Excel"
     ],
-    "snippet": "We are looking for Native Gujarati speaking person who can also read & write to join our team. Speaking fluent Hindi would be added advantage. Work From Home. Freshers are welcome. WFH Requirements Ow"
+    "snippet": "**Dear Candidates** Requirement for **Software Developer** Job Position: Software Developer Experience: **0-7Year** Job Location: Chennai **Job Overview** We are looking for enthusiastic and passionat"
   },
   {
     "id": "af045f1d13",
@@ -1161,6 +1383,52 @@
     "remote": false,
     "skills": [],
     "snippet": "**WALK-IN INTERVIEW – IPOG SOLUTIONS PRIVATE LIMITED** **Position:** HR Recruiter & HR Coordinator * Location: Ambattur, Chennai * Experience: 0–2 Years * Salary: ₹10,000–₹20,000 per month * Freshers "
+  },
+  {
+    "id": "6f3eef6e71",
+    "title": "Software Developer Intern",
+    "company": "Hindustan Job Career",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Software",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=092be2fceafdc75b",
+    "date_posted": "2026-12-20",
+    "score": 99,
+    "tier": "hot",
+    "remote": false,
+    "salary": "₹2.0-4.0 LPA",
+    "skills": [
+      "C++",
+      "Python",
+      "Java",
+      "JavaScript",
+      "SQL"
+    ],
+    "snippet": "Job Title: Software Developer (Freshers Only) Company: Hindustan Job Career Job Type: (Freshers Only) Work Mode: Bengaluru, Karnataka (or Hybrid / Remote) **Location: Bengaluru, Karnataka Job Summary*"
+  },
+  {
+    "id": "3b3d04e201",
+    "title": "Business Intelligence Analyst (Fresher)",
+    "company": "Stage-X",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Data",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=cca777ae4a554992",
+    "date_posted": "2026-12-20",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹3.0-5.0 LPA",
+    "skills": [
+      "SQL",
+      "Power BI",
+      "Tableau",
+      "Excel"
+    ],
+    "snippet": "Starting your tech career? STAGE X SPACE is hiring a Business Intelligence Analyst. Build analytics and dashboards that leaders actually use. What you'll do - Build Dashboards (Power BI, Tableau) - Mo"
   },
   {
     "id": "1b604b4ab7",
@@ -1207,29 +1475,6 @@
       "Documentation"
     ],
     "snippet": "Position: Graduate Engineer Trainee (GET) / Site Engineer (Fresher) **Job Location:** Chennai, Tamil Nadu **Industry:** Construction & Infrastructure **Employment Type:** Full-Time **Experience:** Fre"
-  },
-  {
-    "id": "65e967979c",
-    "title": "Digital Marketing Executive",
-    "company": "REZOV TECHNOLOGIES PVT LTD",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=01de300035c8a3e0",
-    "date_posted": "2026-12-19",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "SEO",
-      "Google Analytics",
-      "Google Ads",
-      "Social Media Marketing"
-    ],
-    "snippet": "**We're Hiring: Digital Marketing Executive** **Rezov Technologies Pvt Ltd** **Experience:** 1–2 years (Freshers can also apply) **Work Mode:** Work from Office only **Location:** Perungudi, Chennai *"
   },
   {
     "id": "d4f3f4338f",
@@ -1366,29 +1611,6 @@
     "snippet": "**Web Developer** **Company**: Everium Technologies **Location**: Coimbatore, Tamil Nadu **Job Type**: Full-time **Experience**: 6m– 1years (Freshers can also apply) **Work Mode:** Work from office **"
   },
   {
-    "id": "5727557360",
-    "title": "Digital Marketing Executive",
-    "company": "Cleantek",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=6dd8a5d1fcf94f67",
-    "date_posted": "2026-12-19",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "SEO",
-      "Google Ads",
-      "Social Media Marketing",
-      "Canva"
-    ],
-    "snippet": "Job Title: Digital Marketing Executive **Experience:** Freshers & Experienced Candidates Can Apply **Qualification:** Any Degree **Location:** [Saravanampatti, Coimbatore] **Job Type:** Full-Time Job "
-  },
-  {
     "id": "1da6756f9e",
     "title": "WANTED CASHIER",
     "company": "Sree Abirami Group of Institutions",
@@ -1433,22 +1655,6 @@
       "Communication"
     ],
     "snippet": "**Job Description – Client Support Executive (Technical Support)** **Experience: 0–2 years (Freshers can apply)** **Job Summary** We are looking for a proactive and customer-focused Client Support Exe"
-  },
-  {
-    "id": "f1c67b878b",
-    "title": "Technical Recruiter (Freshers)",
-    "company": "CivicMinds, Inc",
-    "location": "Mohali district, India",
-    "area": "Remote",
-    "field": "HR",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4490764376",
-    "date_posted": "2026-12-19",
-    "score": 99,
-    "tier": "hot",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
   },
   {
     "id": "c840364a5c",
@@ -1578,27 +1784,6 @@
     "snippet": "CIVIL SITE ENGINEERS : TAKE CARE OF THE SITE AND FRESHERS ALSO OK Pay: ₹16,000.00 - ₹22,000.00 per month Work Location: In person"
   },
   {
-    "id": "7039ccc0ad",
-    "title": "Finance executive Fresher",
-    "company": "Acctpro Advisory",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Finance",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=21826a225cd518c1",
-    "date_posted": "2026-12-18",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Accounting",
-      "Documentation"
-    ],
-    "snippet": "ob Description – Finance Executive **Location:** Somanahalli, Kanakapura Road, Bangalore **Qualification:** M.Com **Experience:** Freshers can apply **Joining:** Immediate joiners preferred **Key Resp"
-  },
-  {
     "id": "68555e40b8",
     "title": "Business Development Executive (B2B Interior Solutions)",
     "company": "KONVERTO FURNITURE SOLUTIONS PRIVATE LIMITED",
@@ -1645,6 +1830,25 @@
     "snippet": "Junior Design Engineer **Company:** Pramura Software Private Limited **Location:** Sreevatsa Square, Mettupalayam Main Road, Thudiyalur, Coimbatore, Tamil Nadu – 641034 **Experience:** Freshers **Qual"
   },
   {
+    "id": "fbf7baa909",
+    "title": "Mechanical Engineer - Design and Assembly Technician",
+    "company": "Dcon Technologies",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Mechanical",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=86c61ddecd3e2dbe",
+    "date_posted": "2026-12-18",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN"
+    ],
+    "snippet": "Looking for a **Mechanical** **Engineer - Design and Machine Assembly Technician**. Salary Range : **15k to 25K**, Education: ITI, Diploma, Engineering candidates. Software Skill Required : **Fresher "
+  },
+  {
     "id": "feae0a6d79",
     "title": "Mechanical Design Enginee Fresher",
     "company": "S2HR SOLUTIONS",
@@ -1663,25 +1867,6 @@
       "SolidWorks"
     ],
     "snippet": "Hiring Mechanical BE/Diploma Freshers Role:Design Engineer Industry: Hydraulic Machine Manufacturing Skills: Basic AutoCad Solidworks knowledge Training will be provided Job timing: 9AM to 6PM Locatio"
-  },
-  {
-    "id": "fbf7baa909",
-    "title": "Mechanical Engineer - Design and Assembly Technician",
-    "company": "Dcon Technologies",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Mechanical",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=86c61ddecd3e2dbe",
-    "date_posted": "2026-12-18",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN"
-    ],
-    "snippet": "Looking for a **Mechanical** **Engineer - Design and Machine Assembly Technician**. Salary Range : **15k to 25K**, Education: ITI, Diploma, Engineering candidates. Software Skill Required : **Fresher "
   },
   {
     "id": "a9ac6f7c37",
@@ -1918,28 +2103,6 @@
     "snippet": "**Company:** Sree Raghavendra Electric Services Pvt. Ltd. (SRES) **Location:** Amarambedu, Sriperumbudur, Chennai **Experience:** 0–2 Year (Freshers Welcome) **Qualification:** Diploma / B.E. / B.Tech"
   },
   {
-    "id": "e3dae9baaf",
-    "title": "Graduate Engineer Trainee",
-    "company": "SRES",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Electrical",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=1da999a337f4877c",
-    "date_posted": "2026-12-17",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Production Planning",
-      "Quality Control",
-      "Documentation"
-    ],
-    "snippet": "**Job Title: Graduate Engineer Trainee (GET)** **Job Location:** Amarambedu, Sriperumbudur, Tamil Nadu **Qualification:** B.E. / B.Tech **Experience:** Freshers to 2 Years **Employment Type:** Full-Ti"
-  },
-  {
     "id": "c90f2fb855",
     "title": "Digital Marketing Executive",
     "company": "ARDENS BUSINESS SOLUTIONS PRIVATE LIMITED",
@@ -2053,26 +2216,27 @@
     "snippet": "**S R SEATIING PRIVATE LIMITED** **Company Name:** S R Seating Private Limited **Designation:** Design Engineer **Location:** Kannamangala, Nelamangala – Doddaballapur Road **Experience:** 0-1 year or"
   },
   {
-    "id": "bf9ba4a1c5",
-    "title": "AutoCAD Engineer/Draftsman(civil /Mechanical/Electrical-Work From Home)",
-    "company": "Frelancer",
+    "id": "3a53795830",
+    "title": "Digital Marketing Intern",
+    "company": "champions infometrics pvt ltd",
     "location": "KA, India",
     "area": "Bengaluru",
-    "field": "Civil",
+    "field": "Marketing",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=6c955c2bef469b75",
+    "url": "https://in.indeed.com/viewjob?jk=bac8daa7dd6add49",
     "date_posted": "2026-12-17",
     "score": 99,
     "tier": "hot",
     "remote": false,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/819f89a3ca2bb1d1bd39d30aa0f1f18c",
     "skills": [
       "CAN",
-      "AutoCAD",
-      "HVAC",
-      "Communication",
-      "Documentation"
+      "SEO",
+      "Google Ads",
+      "Social Media Marketing",
+      "Canva"
     ],
-    "snippet": "\\*\\*Job Title: Civil & MEP AutoCAD Engineer / Draftsman\\*\\* \\*\\*Work Mode:\\*\\* Work From Home (WFH) – One office visit per week for reporting. Client meetings and site visits whenever required. \\*\\*Ex"
+    "snippet": "**Company:** Champions Group **Location:** Bengaluru, Karnataka **Work Mode:** Work From Office **Experience:** Freshers / 0–6 Months **Employment Type:** Internship About the Role We are looking for "
   },
   {
     "id": "44228b8a8a",
@@ -2204,6 +2368,47 @@
     "snippet": "WE ARE HIRING! – DIPLOMA in ELECTRICAL/MECHANICAL/CIVIL FRESHERS Join Our Growing Startup Team! We are looking for young, enthusiastic, energetic, and passionate individuals who are eager to learn, ex"
   },
   {
+    "id": "349f41d7d1",
+    "title": "Calling Executive",
+    "company": "Bright Star Enterprises",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Operations",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=65271056c98e0e19",
+    "date_posted": "2026-12-17",
+    "score": 99,
+    "tier": "hot",
+    "remote": true,
+    "skills": [
+      "CAN",
+      "Communication"
+    ],
+    "snippet": "Calling Executive (Fresher) – Work From Home Job Type: Full-Time / Part-Time Work Mode: Remote (Work From Home) Experience: Fresher We are looking for enthusiastic and responsible Calling Executives t"
+  },
+  {
+    "id": "965ffb33a8",
+    "title": "CSE (Customer Support Executive)",
+    "company": "Startek",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Support",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=5744d6dde0148173",
+    "date_posted": "2026-12-17",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": true,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/fdd5eacc8574988581ecfc20891b3c03",
+    "skills": [
+      "CAN",
+      "Customer Support",
+      "Communication"
+    ],
+    "snippet": "ZOMATO HIRING IN BENGLORE Process: Zomato Movie Chat + Event Chat Job Role: Customer Support Executive Process Type: Blended (Chat + Calling) Work Mode: 100% Work From Home ELIGIBILITY * 12th Pass / U"
+  },
+  {
     "id": "d17fb969a1",
     "title": "Site Engineer (Interior Fit-Out): Civil Freshers",
     "company": "Hewlett Packard Enterprise | HPE",
@@ -2268,26 +2473,6 @@
     "snippet": "**WE ARE HIRING | DIRECT WALKIN** Position: **HR Recruiter / Blue Collar Recruiter** Experience: **0 - 2 Year experience in Blue Collar Recruitment / White collar Recruitment** For **Fresher** will pr"
   },
   {
-    "id": "5d615a5f95",
-    "title": "ACCOUNTS EXECUTIVE",
-    "company": "ALPHA TECHNOCON PVT Ltd",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Finance",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=63385914a71b4194",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Tally"
-    ],
-    "snippet": "**WE ARE HIRING!** ACCOUNT EXECUTIVE A reputed Private Limited Company located near **Chennai Beach Railway Station** requires an Account Executive for its Accounts Department. **Eligibility & Require"
-  },
-  {
     "id": "5a8ecda3db",
     "title": "CA Article Assistant",
     "company": "SHEETAL AND ASSOCIATES",
@@ -2306,29 +2491,6 @@
       "Audit"
     ],
     "snippet": "* **Scrutiny and review of books for audit client** * Preparation of financial statements * Internal audit * Statutory audit * Bank branch audit * Project expenditure audit * Filing work such as GST r"
-  },
-  {
-    "id": "a47c6587c3",
-    "title": "voice process",
-    "company": "LeadSense Media India PVT LTD",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=62a4ce74f96725fa",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/5ec13a51fd8265a660e40e04f59b0260",
-    "skills": [
-      "Excel",
-      "CRM",
-      "Customer Support",
-      "Communication"
-    ],
-    "snippet": "Voice Process Executive (English)Fact-Finding & Lead Qualification – Non-Sales Process **Company:** LeadSense Media India Pvt. Ltd. **Location:** Chennai **Job Type:** Full-time, Work from Office **Ex"
   },
   {
     "id": "c8ed3e3754",
@@ -2375,28 +2537,6 @@
       "Communication"
     ],
     "snippet": "**Company:** Trax Diagnostics & Research Laboratory **Position:** Trainee – Sales & Marketing **Department:** Sales & Marketing **Location:** Chennai, Tamil Nadu **Employment Type:** Full-time **Exper"
-  },
-  {
-    "id": "ba06dc7fde",
-    "title": "Customer Service Coordinator",
-    "company": "UDAY TECH ENGINEERING",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Support",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=f7b94239aaa4c3e6",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Excel",
-      "CRM",
-      "Customer Service",
-      "Communication"
-    ],
-    "snippet": "**Job Title:** Customer Service Executive **Location:** Ambattur Industrial Estate, Chennai, Tamil Nadu. **Employment Type:** Full-Time **Shift Timing:** Day Shift — Monday to Saturday, 9:30 AM to 6:3"
   },
   {
     "id": "a80a3324a0",
@@ -2465,49 +2605,6 @@
     "snippet": "Site Engineer (Interior Fit-Out) **Location:** Bengaluru, Karnataka **Job type:** Full-time, on-site **Experience:** Candidates with civil works / site experience (freshers are eligible) **Salary:** A"
   },
   {
-    "id": "4518ccb43e",
-    "title": "Civil Engineer",
-    "company": "Test Unity",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Civil",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=dd49919954bc6045",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "salary": "₹2.0-2.5 LPA",
-    "skills": [
-      "CAN",
-      "AutoCAD",
-      "Excel",
-      "Site Supervision",
-      "Communication"
-    ],
-    "snippet": "Job Description – Civil Engineer **Experience:** 0–2 Years (Freshers can apply) **Location:** Tumkur & Bengaluru **Employment Type:** Full-Time Job Summary We are looking for enthusiastic Civil Engine"
-  },
-  {
-    "id": "b771769d7a",
-    "title": "Junior Project Engineer",
-    "company": "SUNBEST Solar",
-    "location": "TN, India",
-    "area": "Bengaluru",
-    "field": "Electrical",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=4fbc933f2da9a2d5",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Project Management"
-    ],
-    "snippet": "\\*Company:\\* SunBest Solar \\*Project:\\* Solar Thermal Process Heat Projects at TVS and Gabriel India. ### Position Details - \\*Qualification:\\* B.E. Mechanical / Electrical & Electronics Engineering ("
-  },
-  {
     "id": "71c5a08fd1",
     "title": "CA Audit for Bangalore",
     "company": "Displays & Beyond",
@@ -2531,50 +2628,6 @@
     "snippet": "**Need CA Qualified Fresher or experience in Audit for bangloare location** Job Description – Audit Associate (Bangalore) Position: Audit Associate / Audit Executive Location: Bangalore Experience: Fr"
   },
   {
-    "id": "4e4b3dbfae",
-    "title": "Junior Logistics Executive",
-    "company": "Vishwaa Apparels",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Finance",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=0466a84cb2835493",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Communication",
-      "Documentation",
-      "Negotiation"
-    ],
-    "snippet": "**Junior Executive (Logistics)** **Company:** Vishwaa Apparels **Department:** Logistics **Experience:** 0 to 3 years **Job Overview** Vishwaa Apparels is looking for enthusiastic freshers to join our"
-  },
-  {
-    "id": "2afa95207d",
-    "title": "Inside Sales and Marketing (Presales) Executive",
-    "company": "Orena Solutions",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=d9a4718089504b41",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Excel",
-      "PowerPoint",
-      "Screening",
-      "Communication"
-    ],
-    "snippet": "Orena Solutions is hiring freshers on behalf of one of our clients, an established technology solutions company based in Bangalore, for an **Inside Sales & Marketing (Presales)** role. **Role overview"
-  },
-  {
     "id": "8a5ac3aff3",
     "title": "Business Development Executive (Freshers)",
     "company": "Soffit Infrastructure Services (P) Ltd",
@@ -2589,90 +2642,6 @@
     "remote": false,
     "skills": [],
     "snippet": ""
-  },
-  {
-    "id": "e3aae13863",
-    "title": "Customer Support Associate",
-    "company": "Conviction HR",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=b221674e9cba9a38",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "CRM",
-      "Customer Support"
-    ],
-    "snippet": "job description. * **Role:** Customer Support Executive in a semi voice process, with 30 openings. * **Eligibility:** Hindi and English are mandatory. Any degree is fine, and freshers and experienced "
-  },
-  {
-    "id": "edd7759baf",
-    "title": "Fresher - Design Engineer (Mechanical) - Coimbatore",
-    "company": "SK Aarral EXIM Company",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Mechanical",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=96a18323d7fd859b",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "AutoCAD",
-      "Problem Solving"
-    ],
-    "snippet": "**QUALIFICATION : B.E., Mechanical Engineering (Freshers)** **LOCATION : Coimbatore** **RESPONSIBILITIES :** * Create and modify CAD designs (2D/3D) * Support product development and prototyping * Co-"
-  },
-  {
-    "id": "c3b7d1ef02",
-    "title": "Mechanical Production Engineer",
-    "company": "FABTEX ENGINEERING WORKS",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Mechanical",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=4a1d1c992dda9fdf",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "AutoCAD",
-      "SolidWorks",
-      "GD&T",
-      "Production Planning",
-      "Communication"
-    ],
-    "snippet": "Mechanical Design & Production Engineer – Fresher Company: Fabtex Engineering Works Location: Coimbatore, Tamil Nadu Experience: Fresher (0–1 Year) Employment Type: Full-Time About the Role We are loo"
-  },
-  {
-    "id": "2ab9c5c4ee",
-    "title": "Wind Turbine O&M Trainee",
-    "company": "Srivaru Green Energy Service Private Limited",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Electrical",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=107a9a9414adcb11",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Communication",
-      "Teamwork"
-    ],
-    "snippet": "Wind Turbine O&M Trainee **Company Name:** Srivaru Green Energy Service Private Limited **Job Type:** Full-Time **Experience:** Freshers (0–1 Year) **Qualification:** Any Degree / Diploma / Engineerin"
   },
   {
     "id": "94c1832de0",
@@ -2775,49 +2744,46 @@
     "snippet": "**Job Description—Inbound Customer Support Executive** Job Title: Inbound Customer Support Executive Location: Coimbatore, Tamil Nadu Experience: Freshers to 3 Years Employment Type: Full-Time Work Mo"
   },
   {
-    "id": "2d17e49dc0",
-    "title": "Whatsapp Marketing Intern",
-    "company": "Cornixe pvt ltd",
+    "id": "28b7e7041a",
+    "title": "Digital Marketing Assistant",
+    "company": "Chitra Enterprise",
     "location": "Remote, India",
     "area": "Remote",
     "field": "Marketing",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=63cbf80eb392c057",
-    "date_posted": "2026-12-16",
-    "score": 99,
-    "tier": "hot",
-    "type": "Internship",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Networking",
-      "Social Media Marketing",
-      "Email Marketing",
-      "Lead Generation"
-    ],
-    "snippet": "Whatsapp Marketing INTERN Duration: 1 Month Stipend: ₹5,000 – ₹15,000 per month (Performance-Based) Work Mode: Remote Experience: Freshers / Students / Recent Graduates About the Role We are looking f"
-  },
-  {
-    "id": "69cc25f6dc",
-    "title": "Business Development Executive (BDE) Intern",
-    "company": "Nexametrics Technologies",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=37dfdddcbb8a7694",
+    "url": "https://in.indeed.com/viewjob?jk=d0d53113b958507d",
     "date_posted": "2026-12-16",
     "score": 99,
     "tier": "hot",
     "remote": true,
     "skills": [
-      "Excel",
-      "CRM",
-      "Lead Generation",
-      "Google Sheets",
+      "Digital Marketing",
       "Communication"
     ],
-    "snippet": "Job Title: Business Development Executive (BDE) Intern **Company:** Nexametrics Technologies **Job Type:** Internship **Department:** Sales & Business Development **Experience:** Fresher / 0–6 Months "
+    "snippet": "We are expanding our team in different domains: HR | DIGITAL MARKETING | BPO | TELECALLER 1. Freshers are welcome – No experience needed 2. Age group: 18–30 years 3. Good communication skills 4. Manag"
+  },
+  {
+    "id": "1fe11e20e9",
+    "title": "SEO Executive (Fresher – Off-Page SEO) | Remote (Work From Home)",
+    "company": "CENITPRO PVT LTD",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=fef631f205a6a589",
+    "date_posted": "2026-12-16",
+    "score": 99,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": true,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/c35b2996694c23ad9d583007f55f2ebc",
+    "skills": [
+      "CAN",
+      "Excel",
+      "SEO",
+      "Communication"
+    ],
+    "snippet": "SEO Executive (Fresher – Off-Page SEO) | Remote (Work From Home) **Salary:** ₹10,000 – ₹12,000 (In-Hand) per month **Job Type:** Full-time **Location:** Remote (Work From Home) – Candidates from anywh"
   },
   {
     "id": "9212b32cba",
@@ -2846,7 +2812,7 @@
     "company": "EduRun Group",
     "location": "Chennai, Tamil Nadu, India",
     "area": "Chennai",
-    "field": "Content",
+    "field": "Marketing",
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4504425711",
     "date_posted": "2026-12-22",
@@ -2857,6 +2823,29 @@
       "Communication"
     ],
     "snippet": ""
+  },
+  {
+    "id": "321eef2632",
+    "title": "Social Media Intern",
+    "company": "A2A Trading",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=39b26926ca67f9a7",
+    "date_posted": "2026-12-18",
+    "score": 96,
+    "tier": "hot",
+    "type": "Internship",
+    "remote": false,
+    "skills": [
+      "Canva",
+      "Photoshop",
+      "Digital Marketing",
+      "Communication",
+      "Research"
+    ],
+    "snippet": "**CROSSBEATS** **Job Description – Social Media Intern** **Location:** Bengaluru, India **Department:** Marketing & Brand Communications **Employment Type:** Internship / Entry-level **About Crossbeat"
   },
   {
     "id": "26573f2697",
@@ -2877,6 +2866,51 @@
       "Onboarding"
     ],
     "snippet": "**Job Title -** Junior Associate **Location -** Chennai **Experience -** Fresher **Qualification -** Any Degree **Salary -** 13000 **Key Responsibilities** * Schedule and conduct online or in-person s"
+  },
+  {
+    "id": "39a8f9b176",
+    "title": "Accounts Intern",
+    "company": "SkillDZire Technologies Pvt Ltd",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Finance",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=8745dfb9eab471d7",
+    "date_posted": "2026-12-23",
+    "score": 93,
+    "tier": "hot",
+    "type": "Internship",
+    "remote": true,
+    "skills": [
+      "Excel",
+      "MS Office",
+      "Onboarding",
+      "Accounting",
+      "Communication"
+    ],
+    "snippet": "\\*Job Description – Accounts Executive Intern\\* Company: SkillDzire Technologies Pvt. Ltd. Position: Accounts Executive Intern Work Mode: Remote Experience: Fresher Qualification: Any Degree (B.Com Pr"
+  },
+  {
+    "id": "0ae20e0635",
+    "title": "Digital Marketing Intern",
+    "company": "Tivargrex",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=528bbebe17b7015e",
+    "date_posted": "2026-12-18",
+    "score": 90,
+    "tier": "hot",
+    "remote": true,
+    "skills": [
+      "CAN",
+      "Excel",
+      "SEO",
+      "Social Media Marketing",
+      "Digital Marketing"
+    ],
+    "snippet": "**TIVARGREX** **Launch Your Career. Restart Your Journey. Build Your Future.** **Internship & Work-from-Home Opportunities** Are you a **fresh graduate, post-graduate, IT professional, or a career res"
   },
   {
     "id": "e5bdc41cc7",
@@ -2918,15 +2952,31 @@
     "snippet": "Location: IN\\_Bangalore\\_Sattva Knowledge Court Bdg\\_HII Job Family: General & Administration Worker Type Reference: Intern (Fixed Term) (Trainee) - Intern Pay Rate Type: Salary Career Level: T0 Job I"
   },
   {
-    "id": "dd26f42281",
-    "title": "Graduate Engineer Trainee – Warehouse",
-    "company": "nVent",
+    "id": "a1bb76e46d",
+    "title": "Graduate Engineer Trainee",
+    "company": "GE HealthCare",
     "location": "Bengaluru, Karnataka, India",
     "area": "Bengaluru",
     "field": "Operations",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4488862107",
-    "date_posted": "2026-12-22",
+    "url": "https://www.linkedin.com/jobs/view/4504123115",
+    "date_posted": "2026-12-18",
+    "score": 87,
+    "tier": "hot",
+    "remote": false,
+    "skills": [],
+    "snippet": ""
+  },
+  {
+    "id": "18033eb54a",
+    "title": "Mechancial Engineer_Graduate Engineering Trainee",
+    "company": "Xylem",
+    "location": "Greater Chennai Area",
+    "area": "Chennai",
+    "field": "Mechanical",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4487273186",
+    "date_posted": "2026-12-17",
     "score": 87,
     "tier": "hot",
     "remote": false,
@@ -2957,20 +3007,50 @@
     "snippet": "Location: IN\\_Bangalore\\_Sattva Knowledge Court Bdg\\_HII Job Family: General & Administration Worker Type Reference: Intern (Fixed Term) (Trainee) - Intern Pay Rate Type: Salary Career Level: T0 Job I"
   },
   {
-    "id": "a1bb76e46d",
-    "title": "Graduate Engineer Trainee",
-    "company": "GE HealthCare",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "QA",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503226062",
-    "date_posted": "2026-12-16",
-    "score": 87,
+    "id": "c1064a6c47",
+    "title": "Operations Executive",
+    "company": "saifive",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Operations",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=120d0c4ce6dcfdb1",
+    "date_posted": "2026-12-23",
+    "score": 83,
     "tier": "hot",
+    "type": "Full-time",
     "remote": false,
-    "skills": [],
-    "snippet": ""
+    "salary": "₹1.4-1.8 LPA",
+    "skills": [
+      "CAN",
+      "MS Office",
+      "Communication",
+      "Presentation"
+    ],
+    "snippet": "We are looking for a proactive and energetic **Fresher** for **Operations Executive** to join our team in Chennai. **Job Overview** * **Role:** Operations Executive * **Location:** Perambur, Chennai *"
+  },
+  {
+    "id": "4108573087",
+    "title": "Digital Marketing & Admin Executive (Fresher, Remote, Part-Time)",
+    "company": "QMS Pty Ltd",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=ee826b5518caf1bd",
+    "date_posted": "2026-12-23",
+    "score": 83,
+    "tier": "hot",
+    "type": "Part-time",
+    "remote": true,
+    "skills": [
+      "SEO",
+      "Google Analytics",
+      "Google Ads",
+      "Canva",
+      "Lead Generation"
+    ],
+    "snippet": "Queensland Medical Specialists Pty Ltd, an Australian-based company, is looking for an enthusiastic, organised fresher to join us in a part-time Digital Marketing and Office Admin role. You will get h"
   },
   {
     "id": "fee2edcb80",
@@ -2994,6 +3074,52 @@
       "Social Media Marketing"
     ],
     "snippet": "Job Description – Digital Marketing Executive **Company:** Fyno Digital **Job Role:** Digital Marketing Executive **Salary:** ₹15,000 – ₹30,000 per month **Experience:** Fresher / Experienced **Locati"
+  },
+  {
+    "id": "7065adebef",
+    "title": "HR Executive",
+    "company": "Fyno Digital",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Operations",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=c6054815d0dc17ab",
+    "date_posted": "2026-12-22",
+    "score": 83,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Excel",
+      "Digital Marketing",
+      "Google Sheets",
+      "Recruitment"
+    ],
+    "snippet": "Job Description – HR Executive **Location:** Ashok Nagar, Chennai **Work Mode:** On-site (Work from Office Only) **Employment Type:** Full-Time Roles & Responsibilities: * Handle end-to-end recruitmen"
+  },
+  {
+    "id": "6fac9e1b33",
+    "title": "Copywriter (Fresher)",
+    "company": "The Click oven",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=c6da01624e71327d",
+    "date_posted": "2026-12-22",
+    "score": 83,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "Excel",
+      "Content Writing",
+      "Copywriting",
+      "Digital Marketing",
+      "Communication"
+    ],
+    "snippet": "**Job Description – Copywriter (Fresher)** **Experience:** 1.5 - 2 Years **Industry:** Advertising / Creative Agency **Location:** Bangalore **Salary:** 20k to 25k **Work Mode:** On-site (Immediate jo"
   },
   {
     "id": "2be375a965",
@@ -3062,6 +3188,29 @@
       "Communication"
     ],
     "snippet": "**Job Description:** * Supervise day-to-day construction activities at the site. * Monitor work progress and ensure quality as per drawings and specifications. * Coordinate with contractors, superviso"
+  },
+  {
+    "id": "891994d636",
+    "title": "Web Developer",
+    "company": "Inklidox Technologies Private Limited",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Design",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=8eab1e90a3a72c35",
+    "date_posted": "2026-12-21",
+    "score": 83,
+    "tier": "hot",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "Python",
+      "CAN",
+      "JavaScript",
+      "React",
+      "Node.js"
+    ],
+    "snippet": "Job description: **Job Title:** Web Developer **Location:** Coimbatore **Experience:** Fresher **Job Description:** We are looking for a passionate and motivated **Web Developer** to join our developm"
   },
   {
     "id": "47d86ce7a1",
@@ -3270,14 +3419,14 @@
     "snippet": "**JOB DESCRIPTION** Structural Design Engineer **Company:** A.A.A. Engineering Consultants **Location:** Ashok Nagar, Chennai – 600083 **Employment Type:** Permanent | Full-Time | Onsite **Experience:"
   },
   {
-    "id": "757fa3a55f",
-    "title": "Electrical Commissioning & Panel Technician(Fresher)",
+    "id": "809640a17f",
+    "title": "Electrical Panel & Testing Technician(Fresher)",
     "company": "BK Nexus Enterprises",
     "location": "TN, India",
     "area": "Chennai",
     "field": "Electrical",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=30ec3c699990603c",
+    "url": "https://in.indeed.com/viewjob?jk=0037dd7e476942c9",
     "date_posted": "2026-12-21",
     "score": 79,
     "tier": "good",
@@ -3291,14 +3440,14 @@
     "snippet": "Qualification: ITI / Diploma Experience: 0 – 2 Years Location: Amarambedu, Kundrathur, Chennai Role Overview Support electrical panel building, control wiring, testing, and troubleshooting for automat"
   },
   {
-    "id": "809640a17f",
-    "title": "Electrical Panel & Testing Technician(Fresher)",
+    "id": "757fa3a55f",
+    "title": "Electrical Commissioning & Panel Technician(Fresher)",
     "company": "BK Nexus Enterprises",
     "location": "TN, India",
     "area": "Chennai",
     "field": "Electrical",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=0037dd7e476942c9",
+    "url": "https://in.indeed.com/viewjob?jk=30ec3c699990603c",
     "date_posted": "2026-12-21",
     "score": 79,
     "tier": "good",
@@ -3439,27 +3588,6 @@
     "snippet": "* Write business news articles, industry updates, and feature stories across various sectors. * Research and create company profiles, CEO profiles, leadership articles, and executive interviews. * Ide"
   },
   {
-    "id": "92c6138a21",
-    "title": "Front End Developer",
-    "company": "VIGNA VIGNESWARAR ASSOCIAATESS ( engineers & architects)",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Civil",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=0ca4c8a6b15d1397",
-    "date_posted": "2026-12-16",
-    "score": 79,
-    "tier": "good",
-    "remote": false,
-    "salary": "₹0.2-25.0 LPA",
-    "skills": [
-      "CAN",
-      "Excel",
-      "Photoshop"
-    ],
-    "snippet": "Office Administration cum Dynamic Work with system operator of the Leading Engineering Office in Pollachi, Available Vacancies in our Head office Office In Coimbatore, System Knowledge of MS Word, Exc"
-  },
-  {
     "id": "f7cc96970e",
     "title": "Business Development Manager (BDM)",
     "company": "URBAN GRAMIN SOCIETY - GOLD LOAN",
@@ -3480,28 +3608,6 @@
       "Documentation"
     ],
     "snippet": "**Branch: Kongad** We are looking for motivated and dedicated candidates to join our team at the Kongad Branch. **1. Junior Officer (Freshers)** **Qualification:** Any Degree **Job Responsibilities:**"
-  },
-  {
-    "id": "0355411c8a",
-    "title": "Talent Acquisition Trainee",
-    "company": "Redient security",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Operations",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=dffa0213c4a13862",
-    "date_posted": "2026-12-21",
-    "score": 77,
-    "tier": "good",
-    "type": "Part-time",
-    "remote": true,
-    "skills": [
-      "Recruitment",
-      "Talent Acquisition",
-      "Audit",
-      "Communication"
-    ],
-    "snippet": "Title: HR & Talent Acquisition Trainee — Practical ATS Program (Remote) Company: Redient Security Location: Remote (Online) Duration: 15 Days | Live Evening Sessions (Google Meet/ Microsoft Teams) Abo"
   },
   {
     "id": "35d28818b1",
@@ -3646,25 +3752,6 @@
     "snippet": "**Position:** Site Engineer **Department:** Civil / Structural Engineering **Experience:** **Fresher** **Qualification:** Diploma / B.E. / B.Tech in Civil Engineering **Location:** Project Site **Empl"
   },
   {
-    "id": "62619b2a89",
-    "title": "Business Development",
-    "company": "Dot school of design",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=b9d70eac06acf613",
-    "date_posted": "2026-12-16",
-    "score": 75,
-    "tier": "good",
-    "remote": false,
-    "skills": [
-      "Excel",
-      "Communication"
-    ],
-    "snippet": "**Walk-In Drive: Business Development Executive / Manager** **Experience:** Fresher – 5 Years **Location:** Ambattur Estate, Chennai **CTC:** Best in Industry + Attractive Incentives & Allowances **Pr"
-  },
-  {
     "id": "a0fe158776",
     "title": "Junior Audit Executive",
     "company": "Kandasami & Associates",
@@ -3711,6 +3798,27 @@
     "snippet": "**Location:** Chandigarh / Bengaluru **Work Mode:** On-site **Experience:** 0-1 Year **Employment Type:** Full-time **Company Description** **Merchmix**, is an AI-powered retail operating system conne"
   },
   {
+    "id": "67b92ba047",
+    "title": "Amazon Process Executive - 12th Pass",
+    "company": "Logica Infotech Services Private Limited",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Finance",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=594eee115571b293",
+    "date_posted": "2026-12-23",
+    "score": 73,
+    "tier": "good",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Customer Service",
+      "Audit"
+    ],
+    "snippet": "**Amazon Process Executive (12th Pass)** is an entry-level customer operations and back-office support role. In India, these roles are either hired directly by Amazon India (often under the title Cust"
+  },
+  {
     "id": "26e3287192",
     "title": "Trainee Application Engineer",
     "company": "ELECTROMECH",
@@ -3729,6 +3837,24 @@
       "Communication"
     ],
     "snippet": "Looking to launch your engineering career in a specialized, high-tech manufacturing field? Join Electromech, a growing company driven by a small, skilled team of engineers and technicians. We speciali"
+  },
+  {
+    "id": "d8b24df49e",
+    "title": "Showroom Sales Executive (Fresher)",
+    "company": "Music Zone",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=9fda0a8772a8aec3",
+    "date_posted": "2026-12-22",
+    "score": 71,
+    "tier": "good",
+    "remote": false,
+    "skills": [
+      "CAN"
+    ],
+    "snippet": "Music Zone is a Musical instrument showroom located at Trichy Rd, Coimbatore. We are authorized dealers for all major brands, in Traditional Musical Instruments, Audio Recording equipment, and Electro"
   },
   {
     "id": "5dbde79194",
@@ -3826,22 +3952,6 @@
     "snippet": "Wanted an Fresher or Experienced Digital Marketing Executive Candidate for Construction Company at Coimbatore Location: Goundampalayam, Coimbatore Experience: 0 to 3 years in Same field Salary: 20k - "
   },
   {
-    "id": "4c4678de94",
-    "title": "Social Media Executive (Fresher)",
-    "company": "URAVU",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Content",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504430349",
-    "date_posted": "2026-12-22",
-    "score": 67,
-    "tier": "good",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
     "id": "60fc17fa81",
     "title": "Software Engineer- Fresher Profiles 1-2 years",
     "company": "PrivacySEK",
@@ -3890,22 +4000,6 @@
     "snippet": ""
   },
   {
-    "id": "f2525c215b",
-    "title": "Freight Broker - Fresher",
-    "company": "Load Konnect",
-    "location": "New Delhi, Delhi, India",
-    "area": "Remote",
-    "field": "Operations",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504493505",
-    "date_posted": "2026-12-22",
-    "score": 67,
-    "tier": "good",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
     "id": "344bab8d91",
     "title": "Site Engineer (Civil)",
     "company": "decon architects",
@@ -3931,22 +4025,6 @@
     "field": "Sales",
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4503669079",
-    "date_posted": "2026-12-21",
-    "score": 67,
-    "tier": "good",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "4cd4bbc479",
-    "title": "Sales Executive - Fresher",
-    "company": "Chargcom",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Sales",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503665220",
     "date_posted": "2026-12-21",
     "score": 67,
     "tier": "good",
@@ -3985,23 +4063,6 @@
     "remote": false,
     "skills": [],
     "snippet": ""
-  },
-  {
-    "id": "fb9cf93d19",
-    "title": "Civil Engineer",
-    "company": "karnataka solution",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Civil",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=d768b5caad1befc0",
-    "date_posted": "2026-12-18",
-    "score": 67,
-    "tier": "good",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [],
-    "snippet": "**Description** **Qualification : BE / BTech Civil** **Post : Site Engineer / Design Engineer** **Job Types: Fresher, Experienced** **Salary: 30,000.00 - 75,000 per month** **Manage, design, develop, "
   },
   {
     "id": "cd68e0579c",
@@ -4080,50 +4141,6 @@
     "snippet": "Job Description – Graphic Designer Intern **Company:** Fyno Digital **Job Role:** Graphic Designer Intern **Stipend:** Based on Overall Performance **Location:** Ashok Nagar, Chennai **Work Mode:** On"
   },
   {
-    "id": "40ad3fe679",
-    "title": "Social Media and Marketing Intern",
-    "company": "Propraga",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=01c23fb7e3cd84ac",
-    "date_posted": "2026-12-22",
-    "score": 64,
-    "tier": "good",
-    "type": "Internship",
-    "remote": false,
-    "skills": [
-      "Canva",
-      "Digital Marketing",
-      "Communication",
-      "Research"
-    ],
-    "snippet": "Internship Duration: 3 Months Location: Vijaynagar, Bengaluru **Job Description:** Fixezy is looking for a creative and enthusiastic Social Media Intern to manage and grow our social media presence. *"
-  },
-  {
-    "id": "9e1abddeef",
-    "title": "Graphic Designer & Video Editor",
-    "company": "NAVP Consultancy",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Design",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=170f7471f4ce29d3",
-    "date_posted": "2026-12-22",
-    "score": 64,
-    "tier": "good",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Canva",
-      "Photoshop",
-      "Illustrator",
-      "Premiere Pro"
-    ],
-    "snippet": "Job Title: **Graphic Designer cum Video Editor** **Company:** NAVP CONSULTANCY **Job Type:** Full-Time/Internship (WFH) **Salary: 10,000-30,000** **Department:** Creative & Digital Marketing Job Overv"
-  },
-  {
     "id": "a39e423467",
     "title": "Trainee Electrical and Electronics Engineer",
     "company": "VJSP INNOVATIVE VENTURES PRIVATE LIMITED",
@@ -4184,27 +4201,67 @@
     "snippet": "Social Media Marketing Intern — Nvara Media * **Location:** Bengaluru, India (Hybrid) * **Employment Type:** Full-Time Internship (3-month probation period, with conversion to a permanent role based o"
   },
   {
-    "id": "f7f0f9326b",
-    "title": "SEO Intern",
-    "company": "SocioSquares",
+    "id": "955d95652e",
+    "title": "Trainee, Inventory Management",
+    "company": "Exemplar Luxury Group",
+    "location": "Bengaluru, Karnataka, India",
+    "area": "Bengaluru",
+    "field": "Operations",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4504166543",
+    "date_posted": "2026-12-21",
+    "score": 64,
+    "tier": "good",
+    "remote": false,
+    "skills": [
+      "Inventory"
+    ],
+    "snippet": ""
+  },
+  {
+    "id": "7fd3b53fc7",
+    "title": "SEO Internship",
+    "company": "Career 2 Overseas",
     "location": "Remote, India",
     "area": "Remote",
     "field": "Marketing",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=59900e1421ed169a",
+    "url": "https://in.indeed.com/viewjob?jk=c74023f128a54018",
     "date_posted": "2026-12-21",
     "score": 64,
     "tier": "good",
-    "type": "Internship",
+    "type": "Full-time",
+    "remote": true,
+    "skills": [
+      "Excel",
+      "SEO",
+      "Google Analytics",
+      "Social Media Marketing",
+      "Digital Marketing"
+    ],
+    "snippet": "We are looking for a motivated and enthusiastic SEO Intern to join our digital marketing team. The candidate should have basic knowledge of SEO and digital marketing and be willing to learn and grow i"
+  },
+  {
+    "id": "9cdf3a4f60",
+    "title": "HR Recruiter Intern",
+    "company": "Easiea",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "HR",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=536292b9a41bd80a",
+    "date_posted": "2026-12-21",
+    "score": 64,
+    "tier": "good",
     "remote": true,
     "skills": [
       "CAN",
-      "HTML",
-      "CSS",
-      "SEO",
-      "Google Analytics"
+      "Networking",
+      "Recruitment",
+      "Screening",
+      "Communication"
     ],
-    "snippet": "**Job Title** SEO Internship **About SocioSquares** SocioSquares is a partnership between creation and code. A union of left brain and right brain. A mix of software and hardware. At **SocioSquares,**"
+    "snippet": "**WE'RE HIRING! | HR RECRUITER INTERN** **Not your typical HR internship.** Do you love meeting new people? Are you the person who can strike up a conversation with literally anyone? Do you enjoy netw"
   },
   {
     "id": "9f0a41facf",
@@ -4227,51 +4284,6 @@
       "Communication"
     ],
     "snippet": "HR & Recruitment Intern – Work From Home **Company:** FutureCarve Career Solutions **Internship Duration:** 6 Months **Stipend:** ₹5,000 per month **Work Mode:** 100% Work From Home **Working Days:** "
-  },
-  {
-    "id": "9f1de1b825",
-    "title": "Zoho Developer - Intern",
-    "company": "ECOG CORE TECHNOLOGIES",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Software",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=b6bb2197870236c4",
-    "date_posted": "2026-12-20",
-    "score": 64,
-    "tier": "good",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Data Analysis",
-      "Excel",
-      "CRM",
-      "Requirement Gathering"
-    ],
-    "snippet": "**Job Title: Zoho Developer Intern** **Company:** ECOG Core Technologies **Work Mode:** Work from Office **Employment Type:** Internship **Location:** Coimbatore, Tamil Nadu **About the Role** We are "
-  },
-  {
-    "id": "94f394e6b8",
-    "title": "Digital Marketing & Branding Intern",
-    "company": "S4S Consultancy",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=2406a0c47d33df31",
-    "date_posted": "2026-12-20",
-    "score": 64,
-    "tier": "good",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Canva",
-      "Branding",
-      "Lead Generation",
-      "Digital Marketing"
-    ],
-    "snippet": "**Digital Marketing & Branding Intern** **Company:** S4S Consultancy **Work Mode:** Work From Home **Duration:** 3 Months **Working Hours:** 2 PM to 7 PM (IST) **Internship Type:** Internship **Key Re"
   },
   {
     "id": "3ee3eb483d",
@@ -4314,24 +4326,6 @@
     "snippet": "**Job Opening: HR Executive & Sales Team Leader (Dual Role)** **Location:** Noida | Full-Time | Experience: 1-3 Years **About Us:** At **Sense Sharemarket**, we are revolutionizing financial education"
   },
   {
-    "id": "7e6b4c9a6e",
-    "title": "Talent Acquisition Trainee",
-    "company": "NES Fircroft",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "HR",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503034578",
-    "date_posted": "2026-12-16",
-    "score": 64,
-    "tier": "good",
-    "remote": false,
-    "skills": [
-      "Talent Acquisition"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "578646faaa",
     "title": "Industrial Trainee - Finance & Accounting",
     "company": "Sigmoid",
@@ -4372,26 +4366,50 @@
     "snippet": "Quick Highlights • Role: Build and ship real product features alongside Richpanel’s engineering team. • Duration: 3-month internship, with an opportunity to convert to a full-time role based on perfor"
   },
   {
-    "id": "8a9dabd273",
-    "title": "Operation & Support Executive",
-    "company": "Kanishka Software Pvt Ltd",
+    "id": "e208ab1669",
+    "title": "Purchase Executive",
+    "company": "Anto global india pvt ltd",
     "location": "TN, India",
     "area": "Chennai",
     "field": "Operations",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=ad274ff3b38123f7",
-    "date_posted": "2026-12-22",
+    "url": "https://in.indeed.com/viewjob?jk=09815202fed1bcf0",
+    "date_posted": "2026-12-23",
     "score": 63,
     "tier": "good",
+    "type": "Full-time",
     "remote": false,
     "skills": [
       "CAN",
       "Excel",
+      "Procurement",
+      "Inventory",
+      "CRM"
+    ],
+    "snippet": "Junior Purchase Executive **Company:** Anto Global India Pvt. Ltd. **Department:** Purchase / Procurement **Location:** Chennai, Tamil Nadu **Experience:** 0–2 Years **Qualification:** Any Bachelor's "
+  },
+  {
+    "id": "17b5a30eb1",
+    "title": "Junior Design- Engineer (Electrical Project)",
+    "company": "APEE Infratech India Pvt Ltd ( Formerly AP Electricals and Engineers )",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Mechanical",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=fae571f2ca774a0f",
+    "date_posted": "2026-12-23",
+    "score": 63,
+    "tier": "good",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "AutoCAD",
+      "Revit",
+      "Electrical Design",
       "Communication",
-      "Presentation",
       "Documentation"
     ],
-    "snippet": "***We're Hiring: Operations & Support Executive*** **Note: This is an On-Site job** Location: Chennai Experience: 0 - 1 years **Company:** *Kanishka Software Private Limited* **About us:** Kanishka So"
+    "snippet": "**Job Description – Junior Engineer-Design** * Assist in preparing electrical designs, SLDs, layouts, load schedules, and cable schedules. * Support electrical load calculations, cable sizing, voltage"
   },
   {
     "id": "1a40ffccba",
@@ -4715,22 +4733,6 @@
     "snippet": ""
   },
   {
-    "id": "e5bad93599",
-    "title": "Management Trainee Program",
-    "company": "Dvas consultancy services private limited",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Business",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503538429",
-    "date_posted": "2026-12-22",
-    "score": 60,
-    "tier": "good",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
     "id": "b9c67ca4c4",
     "title": "Trainee Test Engineer",
     "company": "CoreFlex Solutions Inc.",
@@ -4779,14 +4781,14 @@
     "snippet": ""
   },
   {
-    "id": "f45d3ed86f",
-    "title": "Trainee Civil Designer",
+    "id": "d4d5034d75",
+    "title": "Trainee Mechanical Designer",
     "company": "Worley",
     "location": "Chennai, Tamil Nadu, India",
     "area": "Chennai",
-    "field": "Civil",
+    "field": "Mechanical",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504339736",
+    "url": "https://www.linkedin.com/jobs/view/4504336855",
     "date_posted": "2026-12-19",
     "score": 60,
     "tier": "good",
@@ -4835,22 +4837,6 @@
     "field": "Data",
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4503391103",
-    "date_posted": "2026-12-19",
-    "score": 60,
-    "tier": "good",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "d4d5034d75",
-    "title": "Trainee Mechanical Designer",
-    "company": "Worley",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Mechanical",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504356050",
     "date_posted": "2026-12-19",
     "score": 60,
     "tier": "good",
@@ -5023,78 +5009,6 @@
     "snippet": "Job Description – Graphic Designer & Video Editor Intern **Company:** Fyno Digital **Job Role:** Graphic Designer & Video Editor Intern **Stipend:** Based on Overall Performance **Location:** Ashok Na"
   },
   {
-    "id": "2d1812ae9b",
-    "title": "Digital Marketing Intern",
-    "company": "Fyno Digital",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Design",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=43ef3d0d3ef12b16",
-    "date_posted": "2026-12-22",
-    "score": 53,
-    "tier": "good",
-    "type": "Internship",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "SEO",
-      "Google Analytics",
-      "Google Ads",
-      "Social Media Marketing"
-    ],
-    "snippet": "Job Description – Digital Marketing Intern **Company:** Fyno Digital **Job Role:** Digital Marketing Intern **Stipend:** Based on Overall Performance **Location:** Ashok Nagar, Chennai **Work Mode:** "
-  },
-  {
-    "id": "873d5ab15f",
-    "title": "Content Creator Intern",
-    "company": "Fyno Digital",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Design",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=dca90c9b4e895614",
-    "date_posted": "2026-12-22",
-    "score": 53,
-    "tier": "good",
-    "type": "Internship",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Content Writing",
-      "Digital Marketing",
-      "Communication",
-      "Research"
-    ],
-    "snippet": "Job Description – Content Creator Intern **Company:** Fyno Digital **Job Role:** Content Creator Intern **Stipend:** Based on Overall Performance **Location:** Ashok Nagar, Chennai **Work Mode:** On-s"
-  },
-  {
-    "id": "8b256f16dd",
-    "title": "ETL/SQL and Automation Test Engineer (SDET)",
-    "company": "Keyrus",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=3da19f8a52a43693",
-    "date_posted": "2026-12-22",
-    "score": 53,
-    "tier": "good",
-    "type": "Full-time",
-    "remote": false,
-    "salary": "₹15.0-30.0 LPA",
-    "industry": "Internet And Software",
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/2f6f851b6e7814fe78eaec67ce65b550",
-    "skills": [
-      "Python",
-      "CAN",
-      "Java",
-      "SQL",
-      "Git"
-    ],
-    "snippet": "### **Why Keyrus, Why Now!** Keyrus is an international group of 2,800 consultants and experts across 28 countries, built on a single conviction: **AI does not transform businesses. Architected intell"
-  },
-  {
     "id": "9ecbdb9910",
     "title": "Graduate Engineer - AMS Verification",
     "company": "Cyient Semiconductors",
@@ -5260,45 +5174,6 @@
     "snippet": "About Mercury Connections Mercury Connections is a growing digital services and business solutions company focused on digital marketing, online business promotion, lead generation, AI-powered solution"
   },
   {
-    "id": "fb101c30f8",
-    "title": "Civil Engineering Graduate – Office Operations",
-    "company": "DREAMSCAPE DECORS",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Civil",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503367748",
-    "date_posted": "2026-12-19",
-    "score": 53,
-    "tier": "good",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "88a578e4d1",
-    "title": "Social Media Marketing Intern",
-    "company": "Konversa Global Pvt. Ltd. (formerly Conversa)",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=d3fc499aaae3063a",
-    "date_posted": "2026-12-19",
-    "score": 53,
-    "tier": "good",
-    "type": "Full-time",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Networking",
-      "Social Media Marketing",
-      "Canva",
-      "Digital Marketing"
-    ],
-    "snippet": "About the Role Konversa Global is looking for a creative, proactive and people-oriented Social Media Marketing Intern to strengthen our online presence, increase brand visibility and build engaged com"
-  },
-  {
     "id": "a892175e11",
     "title": "Back Office Executive - Urgent Vacancy",
     "company": "Excellent Engineering Enterprises",
@@ -5319,28 +5194,6 @@
       "Documentation"
     ],
     "snippet": "We are looking for a detail-oriented and organized Back Office Executive to support daily administrative and operational tasks. **Key Responsiblities** * Coordinate with sales, accounts, and operation"
-  },
-  {
-    "id": "e2caabe26d",
-    "title": "Admin Support Executive",
-    "company": "NaviGlobal Consulting Services Pvt Ltd",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Operations",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=2fd99935735c858a",
-    "date_posted": "2026-12-18",
-    "score": 53,
-    "tier": "good",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Excel",
-      "MS Office",
-      "Communication"
-    ],
-    "snippet": "About the Role We are looking for organised, responsible and enthusiastic candidates to support our day-to-day office administration and business operations. The role involves handling administrative "
   },
   {
     "id": "4f675b1cb9",
@@ -5458,28 +5311,6 @@
     "snippet": "Job Overview We are looking for enthusiastic, customer-focused, and target-driven professionals for our International Voice Process – Sales & Customer Support team in Bangalore. The ideal candidates s"
   },
   {
-    "id": "f0cc2c44cc",
-    "title": "Social Media Marketing Intern",
-    "company": "Material Depot Retail Technologies Pvt Ltd",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=d000634fd716758f",
-    "date_posted": "2026-12-16",
-    "score": 53,
-    "tier": "good",
-    "type": "Internship",
-    "remote": false,
-    "skills": [
-      "Excel",
-      "Social Media Marketing",
-      "Communication",
-      "Research"
-    ],
-    "snippet": "**About the Role**We're looking for a creative and enthusiastic Social Media Intern to help grow our social media presence through content creation and influencer collaborations.**What You'll Do** * *"
-  },
-  {
     "id": "4aa0fd1d23",
     "title": "Digital Marketing and Social Media Intern",
     "company": "Perks Sports Academy",
@@ -5582,24 +5413,6 @@
     "snippet": "WALK IN DRIVE - BUSINESS INTELLIGENCE ANALYST - 13th August 2026 Location - Goregaon West Location for Interview: 3rd Floor, Narayani Building, Ambabai Compound, Off Aarey Road, Goregaon (W), Time - 1"
   },
   {
-    "id": "70e08347e9",
-    "title": "Digital Marketing Internship in Chennai",
-    "company": "Regami Solutions",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Content",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503795844",
-    "date_posted": "2026-12-18",
-    "score": 51,
-    "tier": "good",
-    "remote": false,
-    "skills": [
-      "Digital Marketing"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "5d9cb7e801",
     "title": "People Support Associate (Recruitment Coordination)",
     "company": "Stripe",
@@ -5636,42 +5449,6 @@
     "snippet": ""
   },
   {
-    "id": "aa59fbe614",
-    "title": "Junior Financial Analyst - Cost Accounting Solutions",
-    "company": "Flex",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Finance",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504464183",
-    "date_posted": "2026-12-22",
-    "score": 50,
-    "tier": "good",
-    "remote": false,
-    "skills": [
-      "Accounting"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "4b6dff025b",
-    "title": "Junior SAP Hybris Developer",
-    "company": "ESAB Corporation",
-    "location": "Greater Chennai Area",
-    "area": "Chennai",
-    "field": "Software",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504830001",
-    "date_posted": "2026-12-21",
-    "score": 50,
-    "tier": "good",
-    "remote": false,
-    "skills": [
-      "SAP"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "5648176925",
     "title": "Full Stack Java Developer Junior",
     "company": "Citi",
@@ -5686,6 +5463,24 @@
     "remote": false,
     "skills": [
       "Java"
+    ],
+    "snippet": ""
+  },
+  {
+    "id": "c4a4295d75",
+    "title": "Junior Search Engine Optimization (SEO) Executive in Chennai",
+    "company": "Orange Digital Marketing",
+    "location": "Chennai, Tamil Nadu, India",
+    "area": "Chennai",
+    "field": "Marketing",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4503406095",
+    "date_posted": "2026-12-17",
+    "score": 50,
+    "tier": "good",
+    "remote": false,
+    "skills": [
+      "SEO"
     ],
     "snippet": ""
   },
@@ -5727,6 +5522,27 @@
       "Digital Marketing"
     ],
     "snippet": "Job Description – Video Editor Intern **Company:** Fyno Digital **Job Role:** Video Editor Intern **Stipend:** Based on Overall Performance **Location:** Ashok Nagar, Chennai **Work Mode:** On-site (W"
+  },
+  {
+    "id": "ad1ec1a49e",
+    "title": "international voice process",
+    "company": "Digital Clicktag Pvt ltd.,",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=902de7e5ea83ab6b",
+    "date_posted": "2026-12-16",
+    "score": 48,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Excel",
+      "Communication"
+    ],
+    "snippet": "# Job Description – International Voice Process Executive \\*\\*Company Name:\\*\\* Digital Click Tag Pvt. Ltd. \\*\\*Job Title:\\*\\* International Voice Process Executive \\*\\*Department:\\*\\* Sales Executive"
   },
   {
     "id": "0f797b4636",
@@ -5786,15 +5602,31 @@
     "snippet": ""
   },
   {
-    "id": "890804fb05",
-    "title": "Junior PR and Social Media Executive",
-    "company": "Śasva Parfums",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Content",
+    "id": "cede99db39",
+    "title": "Graphic Design Internship in Bangalore",
+    "company": "BoxUp Luxury Gifting",
+    "location": "Bengaluru, Karnataka, India",
+    "area": "Bengaluru",
+    "field": "Design",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504430009",
-    "date_posted": "2026-12-22",
+    "url": "https://www.linkedin.com/jobs/view/4503294710",
+    "date_posted": "2026-12-17",
+    "score": 46,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [],
+    "snippet": ""
+  },
+  {
+    "id": "bf103573ad",
+    "title": "Junior Performance Marketer",
+    "company": "Velankani Information Systems Ltd",
+    "location": "Bengaluru, Karnataka, India",
+    "area": "Bengaluru",
+    "field": "Marketing",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4503586045",
+    "date_posted": "2026-12-23",
     "score": 45,
     "tier": "maybe",
     "remote": false,
@@ -5802,14 +5634,46 @@
     "snippet": ""
   },
   {
-    "id": "49a10458b8",
-    "title": "Junior Graphic Designer",
+    "id": "09c620d1dc",
+    "title": "Junior Operations Associate",
+    "company": "Reign Sales Group",
+    "location": "Bengaluru, Karnataka, India",
+    "area": "Bengaluru",
+    "field": "Operations",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4504456728",
+    "date_posted": "2026-12-23",
+    "score": 45,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [],
+    "snippet": ""
+  },
+  {
+    "id": "a9d9878b2b",
+    "title": "Junior Accountant",
+    "company": "Gokul Software Solution",
+    "location": "Vadodara, Gujarat, India",
+    "area": "Remote",
+    "field": "Finance",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4503579484",
+    "date_posted": "2026-12-23",
+    "score": 45,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [],
+    "snippet": ""
+  },
+  {
+    "id": "890804fb05",
+    "title": "Junior PR and Social Media Executive",
     "company": "Śasva Parfums",
     "location": "Chennai, Tamil Nadu, India",
     "area": "Chennai",
-    "field": "Design",
+    "field": "Marketing",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504424492",
+    "url": "https://www.linkedin.com/jobs/view/4504430009",
     "date_posted": "2026-12-22",
     "score": 45,
     "tier": "maybe",
@@ -5866,22 +5730,6 @@
     "snippet": ""
   },
   {
-    "id": "09c620d1dc",
-    "title": "Junior Operations Associate",
-    "company": "Reign Sales Group",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Operations",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504456728",
-    "date_posted": "2026-12-22",
-    "score": 45,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
     "id": "9b15414a1b",
     "title": "Technician / Junior Engineer - Valve Instrumentation Testing",
     "company": "Baker Hughes",
@@ -5907,70 +5755,6 @@
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4503656438",
     "date_posted": "2026-12-21",
-    "score": 45,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "af4d215bea",
-    "title": "Junior Site Engineer",
-    "company": "R Squire Lifestyle Developers",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Civil",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504813321",
-    "date_posted": "2026-12-21",
-    "score": 45,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "172c4995b6",
-    "title": "F&B Operations Associate ( 0-1 Years Experience)",
-    "company": "Miyo Dessert Bar",
-    "location": "Mumbai, Maharashtra, India",
-    "area": "Remote",
-    "field": "Operations",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502849898",
-    "date_posted": "2026-12-21",
-    "score": 45,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "a47ad1010b",
-    "title": "Junior Structural Engineer",
-    "company": "SB Associates",
-    "location": "Tambaram, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Civil",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503390990",
-    "date_posted": "2026-12-20",
-    "score": 45,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "b3186c7521",
-    "title": "Junior Accountant",
-    "company": "Computer Community",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Finance",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503377529",
-    "date_posted": "2026-12-19",
     "score": 45,
     "tier": "maybe",
     "remote": false,
@@ -6063,25 +5847,9 @@
     "company": "Eurofins",
     "location": "Tiruppur, Tamil Nadu, India",
     "area": "Coimbatore",
-    "field": "Finance",
+    "field": "Operations",
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4503472875",
-    "date_posted": "2026-12-17",
-    "score": 45,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
-    "id": "44b4fb3f8f",
-    "title": "Junior Consultant",
-    "company": "KMT TILES AND SANITARY",
-    "location": "Mannarkkad, Kerala, India",
-    "area": "Coimbatore",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4501690257",
     "date_posted": "2026-12-17",
     "score": 45,
     "tier": "maybe",
@@ -6250,50 +6018,234 @@
     "snippet": "<div class=\"content-intro\"><p><span style=\"font-family: arial, helvetica, sans-serif;\"><strong>Who we are</strong></span></p> <p><span style=\"font-weight: 300; font-family: arial, helvetica, sans-seri"
   },
   {
-    "id": "1fabf1b699",
-    "title": "HR Executive",
-    "company": "Magnoraa HR Manpower Legal Associates",
+    "id": "ba0aa26942",
+    "title": "Service Engineer",
+    "company": "VR Coatings Pvt. Ltd",
     "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Operations",
+    "area": "Chennai",
+    "field": "Electrical",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=3f683be479ab3a38",
+    "url": "https://in.indeed.com/viewjob?jk=ebe837e7cb4f3f2d",
     "date_posted": "2026-12-23",
     "score": 40,
     "tier": "maybe",
-    "type": "Part-time",
+    "type": "Full-time",
     "remote": false,
     "skills": [
-      "CAN",
-      "MS Office",
-      "Recruitment",
-      "Talent Acquisition",
-      "Onboarding"
+      "PLC",
+      "Robotics",
+      "Excel",
+      "CRM",
+      "Customer Service"
     ],
-    "snippet": "MAGNORAA is looking for a dynamic, responsible and result-oriented HR Executive to join our growing team. Position: HR Executive Job Responsibilities: 1. Handle end-to-end recruitment and selection pr"
+    "snippet": "Job Description – Service Engineer **Company:** VR Coatings Pvt. Ltd. **Position:** Service Engineer **Location:** Chennai, Tamil Nadu **Department:** Customer Support / Service **Reporting To:** Serv"
   },
   {
-    "id": "64f3cb9e39",
-    "title": "Technical Specialist",
-    "company": "HCLTech",
+    "id": "32614777e1",
+    "title": "US IT Recruitment Commission basis",
+    "company": "mercury connections",
     "location": "TN, India",
     "area": "Chennai",
-    "field": "Electronics",
+    "field": "Sales",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=9baead9296346cae",
-    "date_posted": "2026-12-22",
+    "url": "https://in.indeed.com/viewjob?jk=1dc731afbf46b9d3",
+    "date_posted": "2026-12-23",
     "score": 40,
     "tier": "maybe",
     "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/40cde44a6facf2f0d15e3964cedc4417",
+    "skills": [
+      "Email Marketing",
+      "Lead Generation",
+      "Recruitment",
+      "Onboarding",
+      "Communication"
+    ],
+    "snippet": "Mercury connections is looking for an enthusiastic Business Development Executive to develop our US IT staffing and recruitment business by acquiring US clients, building business relationships and ge"
+  },
+  {
+    "id": "ecab6f2d87",
+    "title": "DFT ENGINEER",
+    "company": "Oceancore Technologies",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=512a90aa3164379e",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹6.0-20.0 LPA",
+    "skills": [
+      "Verilog",
+      "CAN",
+      "VLSI",
+      "Communication",
+      "Teamwork"
+    ],
+    "snippet": "Job Title: DFT Engineer Company: Oceancore Technologies Pvt. Ltd. Experience: 3+ Years Employment Type: Full-Time Job Location: As per Client Requirements **Job Description** Oceancore Technologies Pv"
+  },
+  {
+    "id": "82b3af4589",
+    "title": "DFT ENGINEER",
+    "company": "Oceancore Technologies Private limited",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=d27500c233dcfe2f",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹6.0-20.0 LPA",
+    "skills": [
+      "ASIC",
+      "CAN",
+      "VLSI",
+      "Communication"
+    ],
+    "snippet": "**DFT Engineer** **We Are Hiring!** OceanCore Technologies is looking for experienced and talented professionals to join our team as **DFT Engineers**. Job Details * **Job Title:** DFT Engineer (Desig"
+  },
+  {
+    "id": "935dbe3815",
+    "title": "Site Supervisor (Civil)",
+    "company": "Studio D.U.S.K Architects",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Civil",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=f170ea4687977f3e",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "AutoCAD",
+      "Excel",
+      "Site Supervision",
+      "Estimation",
+      "Communication"
+    ],
+    "snippet": "**Studio D.U.S.K Architects** is looking for a responsible, proactive and detail-oriented Site Supervisor to manage on-site construction and interior execution, ensuring quality, accuracy, safety and "
+  },
+  {
+    "id": "9da4c8c743",
+    "title": "EHS Officer- MEP Projects",
+    "company": "APEE Infratech India Pvt Ltd ( Formerly AP Electricals and Engineers )",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electrical",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=6279d240899690f8",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "HVAC",
+      "MS Office",
+      "Audit",
+      "Communication",
+      "Documentation"
+    ],
+    "snippet": "1. Job Purpose To implement and monitor Environment, Health and Safety (EHS) requirements at the MEP project site, ensuring compliance with applicable safety regulations, client requirements, company "
+  },
+  {
+    "id": "d6ace59c72",
+    "title": "Store In-charge (MEP Projects)",
+    "company": "APEE Infratech India Pvt Ltd ( Formerly AP Electricals and Engineers )",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electrical",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=07e902cf24fac934",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "HVAC",
+      "Procurement",
+      "Inventory",
+      "Audit",
+      "ERP"
+    ],
+    "snippet": "We are looking for a **Store- In charge** to join our team **APEE Infratech (India) Private Limited** for the role offering a salary of **up to 25,000** and regular service work. **Qualification:** Di"
+  },
+  {
+    "id": "7d96f7244e",
+    "title": "Business Development Executive (BDE)",
+    "company": "Masterpath",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Finance",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=1587a3411f09bccc",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "remote": false,
     "skills": [
       "CAN",
-      "AWS",
-      "Azure",
       "Excel",
-      "Salesforce"
+      "Market Research",
+      "Customer Service",
+      "Onboarding"
     ],
-    "snippet": "**Job Summary** --------------- We are seeking an exceptional Senior AI Engineer to architect and deliver enterprise-grade AI systems at scale, with primary focus on Amazon Bedrock and Microsoft Azure"
+    "snippet": "**Job Purpose** The Business Development Executive (BDE) will be responsible for identifying new business opportunities, generating leads, acquiring new customers, developing business relationships, a"
+  },
+  {
+    "id": "06cb742ba0",
+    "title": "Electrical Engineer",
+    "company": "Effica automation",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Mechanical",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=7c4b5f34e28d3030",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "AutoCAD",
+      "PLC",
+      "Sensors",
+      "Electrical Design",
+      "Wiring"
+    ],
+    "snippet": "Key Responsibilities * Prepare electrical circuit diagrams, wiring diagrams and electrical layouts. * Design electrical control panels and power distribution panels. * Select electrical components suc"
+  },
+  {
+    "id": "256d805f75",
+    "title": "Business Development Executive",
+    "company": "Anglofone Edtech Pvt Ltd.,",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=12c432888d2b93b2",
+    "date_posted": "2026-12-23",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹2.0-4.0 LPA",
+    "skills": [
+      "Excel",
+      "Networking",
+      "CRM",
+      "Lead Generation",
+      "Communication"
+    ],
+    "snippet": "**Position Title: Outreach Executive** **Job Summary:** We are looking for a proactive and confident Outreach Executive to expand Anglofone's institutional presence by connecting with schools, college"
   },
   {
     "id": "55d42d2d2e",
@@ -6318,6 +6270,29 @@
       "Inventory"
     ],
     "snippet": "Posted date Dec. 22, 2026 Contract type Full time Job ID R-266593 **Why choose AstraZeneca India?** --------------------------------- Help push the boundaries of science to deliver life-changing medic"
+  },
+  {
+    "id": "64f3cb9e39",
+    "title": "Technical Specialist",
+    "company": "HCLTech",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=9baead9296346cae",
+    "date_posted": "2026-12-22",
+    "score": 40,
+    "tier": "maybe",
+    "remote": false,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/40cde44a6facf2f0d15e3964cedc4417",
+    "skills": [
+      "CAN",
+      "AWS",
+      "Azure",
+      "Excel",
+      "Salesforce"
+    ],
+    "snippet": "**Job Summary** --------------- We are seeking an exceptional Senior AI Engineer to architect and deliver enterprise-grade AI systems at scale, with primary focus on Amazon Bedrock and Microsoft Azure"
   },
   {
     "id": "58891cc9f0",
@@ -6459,27 +6434,28 @@
     "snippet": "Customer Support Executive – Digital Marketing **Company:** B&Y Technologies **Job Type:** Full-Time **Location:** Chennai, Tamil Nadu **Department:** Digital Marketing Job Overview B&Y Technologies i"
   },
   {
-    "id": "0198d9f7dc",
-    "title": "Silicon Firmware Development Engineer",
-    "company": "Intel Corporation",
+    "id": "5d42b8defa",
+    "title": "Software Engineer",
+    "company": "Bayer",
     "location": "KA, India",
     "area": "Bengaluru",
     "field": "Electronics",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=b2f2b750acb318a2",
+    "url": "https://in.indeed.com/viewjob?jk=91f9c9a9402eea26",
     "date_posted": "2026-12-22",
     "score": 40,
     "tier": "maybe",
     "type": "Full-time",
     "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/9b9e9a0c9ad0ba9c08dbdb1c1f16f0e2",
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/c50d3a7d907f4910c1ec2d028d13bf23",
     "skills": [
-      "C++",
       "Python",
-      "Firmware",
-      "Recruitment"
+      "Java",
+      "JavaScript",
+      "SQL",
+      "Git"
     ],
-    "snippet": "**Job Details:** ================ **Job Description:** -------------------- Responsibilities may be quite diverse and are technical in nature. U. S. experience and education requirements will vary sig"
+    "snippet": "**At Bayer, we believe work should matter. Every day, our teams push toward a future where \"Health for all, Hunger for none\" is within reach, and every role, from the lab to the field to the boardroom"
   },
   {
     "id": "127a469340",
@@ -6620,6 +6596,29 @@
     "snippet": "**Department:** Design / Engineering **Job Location:** Coimbatore, Tamil Nadu **Qualification:** B.E. / B.Tech – Electrical & Electronics Engineering (EEE) / Electronics & Communication Engineering (E"
   },
   {
+    "id": "70e121106d",
+    "title": "Engineer - PLC Programming",
+    "company": "Sieger Spintech equipments private limited",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=ce2fc0b7241ca9d8",
+    "date_posted": "2026-12-22",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "PLC",
+      "SCADA",
+      "Sensors",
+      "Communication",
+      "Teamwork"
+    ],
+    "snippet": "**Job Description – PLC Programmer** **Job Title:** PLC Programmer **Experience:** 5+ Years **Qualification:** B.E. / B.Tech – EEE / ECE **Department:** Automation / Engineering **Work Location:** The"
+  },
+  {
     "id": "b7075ef327",
     "title": "Digital Marketing Executive – SMM & Paid Ads Specialist",
     "company": "PROPLUS LOGICS SOLUTIONS PRIVATE LIMITED",
@@ -6664,6 +6663,30 @@
       "Google Sheets"
     ],
     "snippet": "**Job Title: Telecaller – Student Admissions** **Company:** iROHUB **Location:** Coimbatore / Cochin **Employment Type:** Full-Time **Job Description** iROHUB is looking for enthusiastic and confident"
+  },
+  {
+    "id": "bd8cc60b0c",
+    "title": "Business Development Associate",
+    "company": "AngloFone",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=60c7adffec6605b7",
+    "date_posted": "2026-12-22",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹2.0-4.0 LPA",
+    "skills": [
+      "Excel",
+      "Networking",
+      "CRM",
+      "Lead Generation",
+      "Communication"
+    ],
+    "snippet": "**Position Title: Outreach Executive** **Job Summary:** We are looking for a proactive and confident Outreach Executive to expand Anglofone's institutional presence by connecting with schools, college"
   },
   {
     "id": "0d5db189ff",
@@ -6711,6 +6734,29 @@
     "snippet": "**Job Title: Customer Support Executive** **Company: CADD Centre** **Location: CADD Centre, Venus Towers, 172, Avinashi Rd, BR Puram, Hopes, Coimbatore, Tamil Nadu 641004.** **Job Description** We are"
   },
   {
+    "id": "7a0437625e",
+    "title": "Sales & Customer Support Executive",
+    "company": "NotHuman.ai",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=c7667611745c6fc7",
+    "date_posted": "2026-12-22",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": true,
+    "skills": [
+      "CAN",
+      "Excel",
+      "CRM",
+      "Lead Generation",
+      "Customer Service"
+    ],
+    "snippet": "**About the Role** We are looking for a proactive and result-oriented **Sales & Customer Support Executive** to support our clients' sales, lead conversion, and customer service operations. The role i"
+  },
+  {
     "id": "d052f4b7e0",
     "title": "Business Development",
     "company": "VDS DigiTech",
@@ -6732,29 +6778,6 @@
       "Google Sheets"
     ],
     "snippet": "**We’re Hiring: Business Development Executive** **Company:** VDS DigiTech **Location:** Mumbai **Employment:** Full-time VDS DigiTech is looking for a proactive, confident Business Development Execut"
-  },
-  {
-    "id": "7a0437625e",
-    "title": "Sales & Customer Support Executive",
-    "company": "NotHuman.ai",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Operations",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=c7667611745c6fc7",
-    "date_posted": "2026-12-22",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Excel",
-      "CRM",
-      "Lead Generation",
-      "Customer Service"
-    ],
-    "snippet": "**About the Role** We are looking for a proactive and result-oriented **Sales & Customer Support Executive** to support our clients' sales, lead conversion, and customer service operations. The role i"
   },
   {
     "id": "991957153a",
@@ -6910,11 +6933,11 @@
     "id": "2782c236fd",
     "title": "Technical Services Engineer",
     "company": "MongoDB",
-    "location": "Bengaluru",
+    "location": "Bengaluru; Gurugram",
     "area": "India",
-    "field": "Other",
+    "field": "HR",
     "site": "Greenhouse",
-    "url": "https://www.mongodb.com/careers/job/?gh_jid=8007613",
+    "url": "https://www.mongodb.com/careers/job/?gh_jid=8431899",
     "date_posted": "2026-12-22",
     "score": 40,
     "tier": "maybe",
@@ -6922,11 +6945,10 @@
     "skills": [
       "MongoDB",
       "Customer Service",
-      "Product Management",
       "Teamwork",
       "Problem Solving"
     ],
-    "snippet": "<p>MongoDB Technical Services Engineers use their exceptional problem solving and customer service skills, along with their deep technical experience, to advise customers and to solve their complex Mo"
+    "snippet": "<p>MongoDB Technical Services Engineers for Named Accounts will, as part of the Premium Services team within Technical Services, use their exceptional problem solving and customer service skills, alon"
   },
   {
     "id": "f7a9d0fdbc",
@@ -7089,28 +7111,6 @@
     "snippet": "Jr. Accounts Executive – US Accounting (Night Shift) | AccordPro **AccordPro** is looking for a motivated Jr. Accounts Executive to join our US Accounting team in Vadapalani, Chennai. Candidates with "
   },
   {
-    "id": "e416fc150c",
-    "title": "Tele Calling Executive",
-    "company": "SAFETY WARRIORS SOLUTIONS",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Finance",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=d58158e0d448e4e9",
-    "date_posted": "2026-12-21",
-    "score": 40,
-    "tier": "maybe",
-    "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/9874c23d62d510177259522d2dc4df21",
-    "skills": [
-      "Excel",
-      "CRM",
-      "Communication",
-      "Documentation"
-    ],
-    "snippet": "**Job Title:** Tele Calling Executive – Insurance **Job Type:** Full-Time | In-Person **Location:** Chennai, Tamil Nadu Job Summary We are looking for a persuasive, customer-focused **Tele Calling Exe"
-  },
-  {
     "id": "7cfcbeda90",
     "title": "Tele Caller Executive",
     "company": "asset tree homes",
@@ -7132,6 +7132,28 @@
       "Communication"
     ],
     "snippet": "Job Description – Insurance Telecaller **Job Title:** Tele Sales Executive – Insurance **Department:** Sales & Marketing **Industry:** Insurance **Experience:** 0–2 Years **Qualification:** Any Degree"
+  },
+  {
+    "id": "e416fc150c",
+    "title": "Tele Calling Executive",
+    "company": "SAFETY WARRIORS SOLUTIONS",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Finance",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=d58158e0d448e4e9",
+    "date_posted": "2026-12-21",
+    "score": 40,
+    "tier": "maybe",
+    "remote": false,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/9874c23d62d510177259522d2dc4df21",
+    "skills": [
+      "Excel",
+      "CRM",
+      "Communication",
+      "Documentation"
+    ],
+    "snippet": "**Job Title:** Tele Calling Executive – Insurance **Job Type:** Full-Time | In-Person **Location:** Chennai, Tamil Nadu Job Summary We are looking for a persuasive, customer-focused **Tele Calling Exe"
   },
   {
     "id": "13b97ea983",
@@ -7270,29 +7292,6 @@
     "snippet": "We're Hiring | BIOS Engineer – R&D (5 8 Years) Company: Q Technologies Private Limited Department: Research & Development (R&D) – BIOS/Firmware Experience: 5–8 Years Location: Bengaluru, Karnataka Emp"
   },
   {
-    "id": "763b960fc4",
-    "title": "Embedded Linux / Android Software Engineer (ADAS & Cluster)",
-    "company": "Claysol Media Labs",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=7b5fd470f2f84976",
-    "date_posted": "2026-12-21",
-    "score": 40,
-    "tier": "maybe",
-    "remote": false,
-    "salary": "₹5.5-10.0 LPA",
-    "skills": [
-      "C++",
-      "Linux",
-      "Java",
-      "Git",
-      "Data Structures"
-    ],
-    "snippet": "About the role We're hiring for a client project in automotive ADAS and instrument cluster software. You'll build embedded Linux and Android systems that show ADAS data on vehicle cluster displays in "
-  },
-  {
     "id": "8938015537",
     "title": "DFT ENGINEER",
     "company": "OCEANCORE TECHNOLOGIES PVT LTD",
@@ -7316,28 +7315,27 @@
     "snippet": "DFT Engineer Company: Oceancore Technologies Pvt. Ltd. Job Type: Full-Time Experience Required: 15 to 18 years Job Location: As per client requirement Eligible Pass-Out Years: 2023 and Earlier Job Des"
   },
   {
-    "id": "10a49fd076",
-    "title": "Design Verification Engineer (Staff)",
-    "company": "Qualcomm",
+    "id": "7cdb928cd0",
+    "title": "Testing Engineer",
+    "company": "GE Vernova",
     "location": "KA, India",
     "area": "Bengaluru",
     "field": "Electronics",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=882882221aa3198e",
+    "url": "https://in.indeed.com/viewjob?jk=9d5dccbd696bd4ef",
     "date_posted": "2026-12-21",
     "score": 40,
     "tier": "maybe",
     "remote": false,
-    "industry": "Computers And Electronics",
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/badc0b836563d31ae5cd80092a302a94",
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/4129b3d773aceb0b24560c6e6e6f5832",
     "skills": [
-      "Python",
-      "Verilog",
-      "SystemVerilog",
-      "UVM",
-      "ASIC"
+      "Power Electronics",
+      "Data Analysis",
+      "HVAC",
+      "Communication",
+      "Teamwork"
     ],
-    "snippet": "**Company:** ------------ Qualcomm India Private Limited **Job Area:** ------------- Engineering Group, Engineering Group > ASICS Engineering **General Summary:** QCT is currently seeking digital veri"
+    "snippet": "Testing Engineer is responsible for supporting prototype testing, product validation, and certification activities for FLEXINVERTER and FLEXRESERVOIR platforms, including Solar Inverters, BESS, and as"
   },
   {
     "id": "471ec2b7d7",
@@ -7685,29 +7683,6 @@
     "snippet": "**Job description:** **Position: Social Media, Brand & Marketing Executive** **Organization: iTutormind Digital Education LLP** **Location: Remote (Work From Home)** **Job Type: Full-Time** **Working "
   },
   {
-    "id": "e6b2f46812",
-    "title": "SEO Executive",
-    "company": "Creative Wave Tech",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=585bcbb775516b66",
-    "date_posted": "2026-12-21",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Excel",
-      "SEO",
-      "Google Analytics",
-      "Google Ads"
-    ],
-    "snippet": "**Creative Wave Tech** is hiring a skilled and passionate **SEO Executive / SEO Specialist** to strengthen our digital marketing team. We are looking for an **SEO & SEM expert** who can manage end-to-"
-  },
-  {
     "id": "d88d2810b8",
     "title": "Tele Marketing Executive",
     "company": "World O Tutors",
@@ -7846,6 +7821,29 @@
     "snippet": "* Manage daily operations of the raw material godown (inventory in/out, material stacking, labeling, etc.) * Maintain accurate inventory records using software/manual registers * Coordinate with purch"
   },
   {
+    "id": "650c940896",
+    "title": "HR Executive",
+    "company": "Coveten Technologies India LLC",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Operations",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=aae4423ec6ff1058",
+    "date_posted": "2026-12-20",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": true,
+    "skills": [
+      "CAN",
+      "Excel",
+      "Google Sheets",
+      "Recruitment",
+      "Onboarding"
+    ],
+    "snippet": "We're Hiring: HR Executive (Remote) **Company:** Annapurna Harvested Food Pvt. Ltd. **Job Location:** Remote / Work From Home **Employment Type:** Full-Time Information:+91 6387520212 About the Compan"
+  },
+  {
     "id": "6a24d39799",
     "title": "Digital Marketing Executive",
     "company": "PEARLS IT HUB PVT.LTD",
@@ -7957,30 +7955,6 @@
     "snippet": "**JOB DESCRIPTION – SALES EXECUTIVE** **Company: Ajfan Dates and Nuts** **Job Title:** Sales Executive **Department:** Sales / Retail Operations **Industry:** Retail – Dates, Dry Fruits, Nuts, Chocola"
   },
   {
-    "id": "b41f75787b",
-    "title": "Electrical Engineer",
-    "company": "Hi ACME AUTOMATIONS INDIA PVT LTD",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=35413d91cc3c86b5",
-    "date_posted": "2026-12-19",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/ad23f35cadc4f321af6f651641cfe9fa",
-    "skills": [
-      "MATLAB",
-      "AutoCAD",
-      "Sensors",
-      "CNC",
-      "Inventory"
-    ],
-    "snippet": "Job description: * **Technical Skills:** Familiarity with circuit analysis, power/control systems or electronics, testing equipment, and design/simulation software (such as AutoCAD, EPLAN, MATLAB, or "
-  },
-  {
     "id": "6a55ae80d9",
     "title": "Accounts & Audit Assistant",
     "company": "ASHWA SENTHIL ASSOCIATES",
@@ -8004,49 +7978,26 @@
     "snippet": "Roles and Responsibilities: GST AND INCOME TAX , ACCOUNTING AND AUDITING This is a full-time role and is an excellent opportunity for **someone who is hungry to learn**. The desired applicant will be "
   },
   {
-    "id": "1e5caa5e33",
-    "title": "Human Resource Executive",
-    "company": "AROMA BAKERY",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Operations",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=76fab780366f83e7",
-    "date_posted": "2026-12-19",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Recruitment",
-      "Payroll",
-      "Communication",
-      "Documentation"
-    ],
-    "snippet": "**We're Hiring! HR Executive – Immediate Joiners Preferred** **Company:** Aroma Bakery **Location:** Coimbatore **Job Responsibilities:** * Assist in HR operations and daily activities. * Handle payro"
-  },
-  {
-    "id": "2a0c6fc5d0",
-    "title": "Social Media Executive – Instagram Content & Growth",
-    "company": "Noorisoft Infosystems",
+    "id": "5eadaf4a42",
+    "title": "Call Center Agents - Gig working",
+    "company": "Vensai labs - Vijetha Software",
     "location": "Remote, India",
     "area": "Remote",
-    "field": "Marketing",
+    "field": "Finance",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=4f35907e03177cc2",
+    "url": "https://in.indeed.com/viewjob?jk=bdaa54cdac8a2df7",
     "date_posted": "2026-12-19",
     "score": 40,
     "tier": "maybe",
+    "type": "Part-time",
     "remote": true,
     "skills": [
-      "CAN",
-      "SEO",
-      "Canva",
-      "Lead Generation",
+      "Customer Support",
+      "Screening",
+      "Onboarding",
       "Communication"
     ],
-    "snippet": "We are looking for a creative, enthusiastic, and self-motivated **Social Media Executive** to manage, develop, and grow our Instagram presence. The ideal candidate should have a strong understanding o"
+    "snippet": "**About The Company** VenSai Labs, by Vijetha Softwares Pvt. Ltd., brings engineering, operations, and growth together under one roof—delivering software, AI/ML data solutions, KPO/BPO, and customer s"
   },
   {
     "id": "85ec627057",
@@ -8071,6 +8022,28 @@
     "snippet": "WE ARE HIRING – KUBERCOIN SALES EXECUTIVES **Company/Project:** KuberCoin (KUBER) **Website:** https://kubercoins.com Position: Cryptocurrency Sales & Marketing Executive We are looking for enthusiast"
   },
   {
+    "id": "2a0c6fc5d0",
+    "title": "Social Media Executive – Instagram Content & Growth",
+    "company": "Noorisoft Infosystems",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Operations",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=4f35907e03177cc2",
+    "date_posted": "2026-12-19",
+    "score": 40,
+    "tier": "maybe",
+    "remote": true,
+    "skills": [
+      "CAN",
+      "SEO",
+      "Canva",
+      "Lead Generation",
+      "Communication"
+    ],
+    "snippet": "We are looking for a creative, enthusiastic, and self-motivated **Social Media Executive** to manage, develop, and grow our Instagram presence. The ideal candidate should have a strong understanding o"
+  },
+  {
     "id": "abab561e83",
     "title": "Associate Engineer - IT SIPAT",
     "company": "AstraZeneca",
@@ -8093,6 +8066,29 @@
       "Azure"
     ],
     "snippet": "Posted date Dec. 18, 2026 Contract type Full time Job ID R-266783 **Why choose AstraZeneca India?** --------------------------------- Help push the boundaries of science to deliver life-changing medic"
+  },
+  {
+    "id": "d724095946",
+    "title": "Digital Marketer",
+    "company": "DR. KAMARAJ HOSPITAL PVT LTD.",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=ab3efa013099c73d",
+    "date_posted": "2026-12-18",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "SEO",
+      "Google Ads",
+      "Social Media Marketing",
+      "Canva"
+    ],
+    "snippet": "**Position:** Digital Marketing Executive **Department:** Marketing **Experience:** 0–3 Years **Location:** Chennai **Qualification:** Any Degree / Relevant Digital Marketing Certification **Job Summa"
   },
   {
     "id": "a26e9680b5",
@@ -8207,27 +8203,27 @@
     "snippet": "**About Us** Touring Talkies, led by renowned film journalist, actor and producer Chithra Lakshmanan, is a leading Tamil digital media platform featuring celebrity interviews, cinema news, political d"
   },
   {
-    "id": "d724095946",
-    "title": "Digital Marketer",
-    "company": "DR. KAMARAJ HOSPITAL PVT LTD.",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Design",
+    "id": "be2d0d22a0",
+    "title": "Design Engineer – Electronics",
+    "company": "Lord's ark Industries Pvt. Ltd.",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electronics",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=ab3efa013099c73d",
+    "url": "https://in.indeed.com/viewjob?jk=0690a40cdd18c286",
     "date_posted": "2026-12-18",
     "score": 40,
     "tier": "maybe",
     "type": "Full-time",
     "remote": false,
     "skills": [
+      "Embedded C",
+      "PCB Design",
+      "RTOS",
       "CAN",
-      "SEO",
-      "Google Ads",
-      "Social Media Marketing",
-      "Canva"
+      "SPI"
     ],
-    "snippet": "**Position:** Digital Marketing Executive **Department:** Marketing **Experience:** 0–3 Years **Location:** Chennai **Qualification:** Any Degree / Relevant Digital Marketing Certification **Job Summa"
+    "snippet": "**Location**: Kengeri Bangalore **Department**: Research & Development (R&D) **Company**: Renalyx Health Systems Pvt. Ltd. **Position Summary** We are seeking a highly motivated **Design Engineer – El"
   },
   {
     "id": "a5711f1c00",
@@ -8254,29 +8250,6 @@
     "snippet": "Job Title: Digital Design Verification Engineer (RTL/GLS) **Company Name:** OCEANCORE TECHNOLOGIES PVT. LTD. **Job Location:** Bengaluru, Karnataka **Experience Required:** 4+ Years **Employment Type:"
   },
   {
-    "id": "be2d0d22a0",
-    "title": "Design Engineer – Electronics",
-    "company": "Lord's ark Industries Pvt. Ltd.",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=0690a40cdd18c286",
-    "date_posted": "2026-12-18",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Embedded C",
-      "PCB Design",
-      "RTOS",
-      "CAN",
-      "SPI"
-    ],
-    "snippet": "**Location**: Kengeri Bangalore **Department**: Research & Development (R&D) **Company**: Renalyx Health Systems Pvt. Ltd. **Position Summary** We are seeking a highly motivated **Design Engineer – El"
-  },
-  {
     "id": "f3b6ecd4e6",
     "title": "Technical Engineer",
     "company": "Real Tech Systems",
@@ -8298,6 +8271,29 @@
       "Communication"
     ],
     "snippet": "**Position: Technical Engineer** **Qualification: B.E / B.Tech / Diploma – EEE, ECE or E&I / B.SC. Electronics** **Location: Hosur** **Employment Type: Full-Time** **Job Responsibilities** * Configure"
+  },
+  {
+    "id": "d4c1f53c58",
+    "title": "Estimation Engineer (MV & HT Switchgear / Panels)",
+    "company": "Electrify Power Solutions LLP",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=d5a7364d97af83cd",
+    "date_posted": "2026-12-18",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CSS",
+      "Excel",
+      "Procurement",
+      "Estimation",
+      "Switchgear"
+    ],
+    "snippet": "Estimation Engineer (MV & HT Switchgear / Panels) Industry: Electrical / Medium Voltage & High Tension Switchgear / RMU / VCB / CSS / FRTU / Control & Relay Panels Department: Estimation / Engineering"
   },
   {
     "id": "91f5cc1fb1",
@@ -8366,30 +8362,6 @@
       "Documentation"
     ],
     "snippet": "URGENT HIRING – Billing & Office Engineer (Civil) Vinayaka Constructions | Hulimavu, Bengaluru Full-time, office-based | 9 AM to 6 PM | ₹20,000 per month | Immediate joining Responsibilities: * Prepar"
-  },
-  {
-    "id": "7ed8a95380",
-    "title": "Power Management and Power Automation Specialist",
-    "company": "Siemens",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Electrical",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=4e3eab5b8d858f4c",
-    "date_posted": "2026-12-18",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/8b7cda1b245429dd06b33c65bc88879f",
-    "skills": [
-      "CAN",
-      "PLC",
-      "SCADA",
-      "React",
-      "Power Systems"
-    ],
-    "snippet": "A Snapshot of the Day You deal comprehensively with the Power Management Systems and Substation Automation Systems on offshore / offshore platforms / Chemical Platforms / Utilities to prepare project "
   },
   {
     "id": "800e2c4e6b",
@@ -8644,6 +8616,28 @@
     "snippet": "**QA Engineer** *Location: Noida, Uttar Pradesh, India* **Come thrive at Tandems!** We build intelligent solutions that reimagine how advice is delivered, how institutions operate, and how expertise i"
   },
   {
+    "id": "47bb4be7a0",
+    "title": "Part-time Content Writer",
+    "company": "Kush Tech Baba - Digital Marketing Services",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=c9412d059b340bca",
+    "date_posted": "2026-12-18",
+    "score": 40,
+    "tier": "maybe",
+    "remote": true,
+    "skills": [
+      "CAN",
+      "SEO",
+      "Digital Marketing",
+      "Communication",
+      "Research"
+    ],
+    "snippet": "Key Responsibilities * Write SEO-friendly website content, blogs, and articles. * Create content for social media posts and captions. * Write website service pages and product descriptions. * Conduct "
+  },
+  {
     "id": "6e13836092",
     "title": "Social Media Marketing Assistant",
     "company": "Quantum Veda",
@@ -8712,29 +8706,6 @@
     "snippet": "**Sales Executive (Target-Based)** **Location:** Noida, Uttar Pradesh (On-site / Fieldwork + Office coordination) **Company:** **Sense Sharemarket** **Job Type:** Full-Time | Commission + Incentives |"
   },
   {
-    "id": "494ac8fe2e",
-    "title": "Tele Caller Executive",
-    "company": "Scriptlet Solutions",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=f53009f236f2e29d",
-    "date_posted": "2026-12-18",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Part-time",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Excel",
-      "CRM",
-      "Lead Generation",
-      "Digital Marketing"
-    ],
-    "snippet": "Telecaller – Part-Time **Company:** Scriptlet Infosystems **Job Type:** Part-time, Permanent **Industry:** IT Services, Software Development & Digital Marketing **Location:** Pune, Maharashtra Job Sum"
-  },
-  {
     "id": "fcea1a7f10",
     "title": "Digital Designer – AI & Motion Graphics",
     "company": "KEY IDEAS INFOTECH",
@@ -8778,29 +8749,6 @@
       "Electrical Design"
     ],
     "snippet": "**Electrical Design Engineer** **Company:** Ecopmin Technologies Pvt. Ltd. **Location:** Ambattur, Chennai, Tamil Nadu **Employment Type:** Full-Time **Work Mode:** Work from Office **Job Description*"
-  },
-  {
-    "id": "655167dda7",
-    "title": "Payroll Executive",
-    "company": "Webasto Roof Systems",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Finance",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=ab68032a40b3a9cf",
-    "date_posted": "2026-12-17",
-    "score": 40,
-    "tier": "maybe",
-    "remote": false,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/cc7127adf566c04e2ed3b17b6c99666e",
-    "skills": [
-      "CAN",
-      "Excel",
-      "Payroll",
-      "Communication",
-      "Documentation"
-    ],
-    "snippet": "### Payroll Executive – Job Summary & Description Job Title: Payroll Executive Job Summary: We are looking for a responsible and detail-oriented Payroll Executive to manage employee income processing,"
   },
   {
     "id": "a52a6abe48",
@@ -8946,29 +8894,6 @@
     "snippet": "**Key Responsibilities** * Install and configure IoT devices, smart meters, sensors and communication gateways. * Assist with wiring, cabling and device connections at customer sites. * Support instal"
   },
   {
-    "id": "016b5cd15c",
-    "title": "Chat Process Executive",
-    "company": "Digital Clicktag Pvt ltd.,",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=cc69b0eb53372f53",
-    "date_posted": "2026-12-17",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Excel",
-      "Customer Service",
-      "Customer Support",
-      "Communication"
-    ],
-    "snippet": "JOB DESCRIPTION – CHAT PROCESS EXECUTIVE (E-COMMERCE) **Job Title:** Chat Process Executive **Department:** Customer Support / Operations **Industry:** E-commerce **Working Hours:** 9:30 AM – 6:30 PM "
-  },
-  {
     "id": "9e1900d486",
     "title": "Design Engineer",
     "company": "g d naidu charities",
@@ -9035,6 +8960,72 @@
       "Presentation"
     ],
     "snippet": "Job Overview We are looking for a confident and energetic Video Presenter who can speak in front of the camera and create engaging promotional videos about our IT courses, training programs, admission"
+  },
+  {
+    "id": "1b02e92537",
+    "title": "Digital Marketing & SEO Executive-Coimbatore",
+    "company": "Dr Aravinds IVF Fertility centre",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=511f891ac32f984c",
+    "date_posted": "2026-12-17",
+    "score": 40,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [
+      "SEO",
+      "Google Analytics",
+      "Google Ads",
+      "Digital Marketing"
+    ],
+    "snippet": "**URGENT HIRING !!!!** **Role: Digital Marketing** **Preferred : 1+Years Experience** **Location: Nava India, Coimbatore** **Contact HR- 7448730155** **JOB DESCRPTION:** Dr. Aravind's IVF We are looki"
+  },
+  {
+    "id": "0e65832d1b",
+    "title": "SEO Executive",
+    "company": "REPUTE DIGITAL BUSINESS AGENCY",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=468b8ff1c03771bf",
+    "date_posted": "2026-12-17",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "SEO",
+      "Google Analytics",
+      "Audit",
+      "Research"
+    ],
+    "snippet": "**SEO ExecutiveExperience:** SEO: 2 Years (Minimum) **Job Description:** **1. Keyword Research and Analysis** * Perform in-depth keyword research to identify opportunities that align with client objec"
+  },
+  {
+    "id": "25074e4b7e",
+    "title": "HR cum Admin Executive",
+    "company": "Srichand Consultancy",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Operations",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=ec76159ef2e90018",
+    "date_posted": "2026-12-17",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Excel",
+      "MS Office",
+      "Recruitment",
+      "Sourcing"
+    ],
+    "snippet": "**Job Summary:** We are looking for a responsible and organized HR cum Admin Executive to handle recruitment activities, employee coordination, and daily office administration. **Key Responsibilities:"
   },
   {
     "id": "cb7f2fa541",
@@ -9149,52 +9140,6 @@
     "snippet": "**Job Title:** VLSI & PCB Design Engineer **Location:** Ambattur- Chennai -53 **Position Type:** Full-Time/Part-Time/freelance **Job Summary** **Job Summary – VLSI & PCB Design Engineer** VLSI & PCB D"
   },
   {
-    "id": "9f4a2df5ed",
-    "title": "Hardware Engineer- Computer",
-    "company": "ELESIV",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=a6892c4348655af3",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Firmware",
-      "Networking",
-      "Inventory",
-      "Communication"
-    ],
-    "snippet": "Job Description (JD) – Computer Hardware Engineer Job Title: Computer Hardware Engineer Job Summary: A Computer Hardware Engineer is responsible for designing, developing, installing, maintaining, tes"
-  },
-  {
-    "id": "072de8c323",
-    "title": "Billing Executive",
-    "company": "Dr Aravinds IVF Fertility centre",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Finance",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=70f1402d08268008",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Excel",
-      "MS Office",
-      "Communication",
-      "Documentation"
-    ],
-    "snippet": "Job Title: Billing ExecutiveJob Summary We are looking for a detail-oriented and responsible Billing Executive to join our team. The candidate will be responsible for preparing bills, processing payme"
-  },
-  {
     "id": "ad272790e5",
     "title": "Sales Executive",
     "company": "Linga Builders",
@@ -9263,6 +9208,77 @@
     "snippet": "Administrative & Operations Executive **Company:** Stanley Developers **Job Type:** Full-time **Salary:** ₹15,000 – ₹25,000 per month (based on skills and experience) **Experience:** 0–3 years **Locat"
   },
   {
+    "id": "ff4b052443",
+    "title": "Receptionist cum Telecaller – Telugu Mandatory",
+    "company": "Xindo Window",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Support",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=cd726a55c8dbb2a3",
+    "date_posted": "2026-12-16",
+    "score": 40,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "Excel",
+      "Customer Support",
+      "Communication",
+      "Documentation"
+    ],
+    "snippet": "**Company:** Xindo Window Pvt Ltd **Location:** Nellore, Andhra Pradesh **Job Type:** Full-Time | Work from Office **Experience:** 0–3 Years **Salary:** ₹20,000–₹30,000 per month (based on experience)"
+  },
+  {
+    "id": "f219481035",
+    "title": "Embedded Firmware Engineer",
+    "company": "Ipsator Analytics Private Limited",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=c692a37ce36d6d32",
+    "date_posted": "2026-12-16",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹7.0-12.0 LPA",
+    "skills": [
+      "Embedded C",
+      "Python",
+      "RTOS",
+      "FreeRTOS",
+      "CAN"
+    ],
+    "snippet": "**About the role** We design and build connected hardware for our Eyeagle and Resonara products, including a cellular life-safety fall-detection device in a 1,000-unit production run. Our firmware run"
+  },
+  {
+    "id": "3e0781ecda",
+    "title": "Firmware",
+    "company": "Lenskart.com",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=ff616f3713fdd22e",
+    "date_posted": "2026-12-16",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "industry": "Retail",
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/3bf918524f922c23301a2e16599a0ce5",
+    "skills": [
+      "C++",
+      "RTOS",
+      "Linux",
+      "CAN",
+      "Antenna"
+    ],
+    "snippet": "Bangalore Full-Time Mid-level **Walk-ins & hiring events** ---------------------------- **About this role** ------------------- **LENSKART** **Firmware — AOSP** **About Lenskart** In 2010, we started "
+  },
+  {
     "id": "3538b2943a",
     "title": "Embedded Software Engineer",
     "company": "Synopsys",
@@ -9310,75 +9326,28 @@
     "snippet": "**About the role** We design and build connected hardware for our Eyeagle and Resonara products, including a cellular life-safety device in a 1,000-unit production run. When our hardware fails in the "
   },
   {
-    "id": "ceafc7d5ad",
-    "title": "Vision Engineer",
-    "company": "RAZK Industrial Automation Private Limited",
-    "location": "TN, India",
+    "id": "a11cc9c943",
+    "title": "Engineer",
+    "company": "Tejas Networks",
+    "location": "KA, India",
     "area": "Bengaluru",
     "field": "Electronics",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=375876e1e45e1067",
+    "url": "https://in.indeed.com/viewjob?jk=e1912b6618896a6d",
     "date_posted": "2026-12-16",
     "score": 40,
     "tier": "maybe",
     "type": "Full-time",
     "remote": false,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/85fbba096bf6930a4ee6ef72b429b824",
     "skills": [
-      "C++",
       "Python",
-      "PLC",
-      "Sensors",
-      "OpenCV"
+      "ASIC",
+      "IoT",
+      "Antenna",
+      "RF"
     ],
-    "snippet": "To design, develop, program, integrate, and commission machine vision systems for industrial automation applications. The candidate should have hands-on experience in camera selection, image processin"
-  },
-  {
-    "id": "b976a00af2",
-    "title": "Hardware Design Engineer",
-    "company": "Radowim Technologies",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=d1dd544dca9923e0",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "salary": "₹6.0-8.0 LPA",
-    "skills": [
-      "CAN",
-      "I2C",
-      "SPI",
-      "UART",
-      "Circuit Design"
-    ],
-    "snippet": "Job Title: Hardware Design Engineer – Battery Management Systems (BMS) **Location:** Bangalore **Experience:** 3–4 Years **Salary:** ₹7–8 LPA **Qualification:** B.E/B.Tech or M.E/M.Tech in ECE / EEE /"
-  },
-  {
-    "id": "b664af7397",
-    "title": "Electronics Sustaining Engineer",
-    "company": "Radowim Technologies",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=ceb05fb16752293a",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "salary": "₹8.0-13.0 LPA",
-    "skills": [
-      "CAN",
-      "I2C",
-      "SPI",
-      "AutoCAD",
-      "SolidWorks"
-    ],
-    "snippet": "Job Title: Electronics Sustaining Engineer **Location:** Bangalore **Experience:** 7+ Years **Salary:** Up to ₹13 LPA **Qualification:** B.E/B.Tech in Electronics / ECE / EEE or related field Job Desc"
+    "snippet": "Job Description: Responsible for power amplifier and low-power RF component testing, optimization, and validation. Strong knowledge of transmitter and receiver parameters and RF test instruments, with"
   },
   {
     "id": "0077ad390c",
@@ -9401,29 +9370,6 @@
       "Wiring"
     ],
     "snippet": "Job Opening: Electrical Panel Wiring Engineer / Technician **Company Name:** Powercon Control System **Location:** Hosur, Tamil Nadu **GSTIN:** 33IMNPS9274M1ZV **About Us** **Powercon Control System**"
-  },
-  {
-    "id": "f0701dfea6",
-    "title": "Digital Marketing Specialist",
-    "company": "ShobhaGlobs Engineers Hub Pvt. Ltd",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=7a022cfa384d1964",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "SEO",
-      "Google Analytics",
-      "Google Ads",
-      "Social Media Marketing",
-      "Content Writing"
-    ],
-    "snippet": "Job Title: Digital Marketing Specialist **Company Name:** GoRewatt **Department:** Marketing **Job Type:** Full-Time **Industry:** Solar Energy / Renewable Energy **Location:** Bengaluru, Karnataka Jo"
   },
   {
     "id": "dc386c60de",
@@ -9493,29 +9439,6 @@
       "Negotiation"
     ],
     "snippet": "**Job Overview:** We are seeking a highly motivated and results-driven Sales Executive to join our dynamic team at **Bullmen Realty.** The ideal candidate will be responsible for generating new busine"
-  },
-  {
-    "id": "09538d1a5e",
-    "title": "Jr. Graphic Designer",
-    "company": "Arklight Marketing",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Design",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=4a1bad9c29d0f741",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Excel",
-      "SEO",
-      "Photoshop",
-      "Illustrator",
-      "Branding"
-    ],
-    "snippet": "**Please attach your portfolio (PDF or website link). Applications without a portfolio will not be considered.** **Responsibilities:** * Create visually stunning and effective designs for various digi"
   },
   {
     "id": "1fbf95925e",
@@ -9588,6 +9511,29 @@
     "snippet": "**Job Title: MCU Embedded Software Engineer – DIS Domain** **Employment Type:** Contract **No. of Positions:** 10 **Qualification:** BE / ME in ECE, CSE, or EEE branches **Experience:** 4–7 Years **Do"
   },
   {
+    "id": "85be815099",
+    "title": "SEO Executive",
+    "company": "GOD STUDIO",
+    "location": "TN, India",
+    "area": "Coimbatore",
+    "field": "Marketing",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=68fbfeb67d31fc00",
+    "date_posted": "2026-12-16",
+    "score": 40,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "CAN",
+      "SEO",
+      "Google Ads",
+      "WordPress",
+      "Branding"
+    ],
+    "snippet": "**About God Studio** God Studio is a branding, printing and digital marketing studio in Tatabad, Coimbatore. We work with local businesses and brands across many industries. We are hiring a result-ori"
+  },
+  {
     "id": "7d0bd0d1ba",
     "title": "Customer Support",
     "company": "Affable Jobs",
@@ -9609,29 +9555,6 @@
       "Google Sheets"
     ],
     "snippet": "**Job Title: Customer Support Executive – Back Office / Semi Voice** Employment Type: Full-Time / Permanent Location: Coimbatore **Role Overview** We are looking for dynamic and customer-focused profe"
-  },
-  {
-    "id": "f672ab37f0",
-    "title": "Data Analytics and Automation Consultant",
-    "company": "Evocate Pty Ltd",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=ee065c33366306c1",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": true,
-    "skills": [
-      "Python",
-      "CAN",
-      "SQL",
-      "REST API",
-      "Azure"
-    ],
-    "snippet": "**About Evocate** Evocate is a Melbourne based Microsoft platform partner. This role supports an Australian lending and funds management business that runs on Microsoft 365 and is building a central d"
   },
   {
     "id": "20b5fb9d7a",
@@ -9656,72 +9579,27 @@
     "snippet": "**Overview** Design and refine printed circuit boards (PCBs) that bring electronic systems to life. You’ll partner across engineering and manufacturing to turn requirements into clear schematics, reli"
   },
   {
-    "id": "7cca256efb",
-    "title": "Digital Marketing Executive",
-    "company": "Multiplex Group of Companies",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=2030aa8356de2cc0",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "remote": true,
-    "skills": [
-      "HTML",
-      "CSS",
-      "Excel",
-      "SEO",
-      "Google Analytics"
-    ],
-    "snippet": "**Job Details** =============== Job Overview Company Name Multiplex HRM Title Digital Marketing Executive Designation CHIEF MARKETING MANAGER Employment Type Permanent Mode Remote Location - Job Descr"
-  },
-  {
-    "id": "2181001a7f",
-    "title": "Business Development Executive (BDE)",
-    "company": "Sense Sharemarket",
+    "id": "4dcdf29959",
+    "title": "sales executive",
+    "company": "Brand Nest",
     "location": "Remote, India",
     "area": "Remote",
     "field": "Sales",
     "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=6d2804ea0f3f87c3",
+    "url": "https://in.indeed.com/viewjob?jk=18c70de42a1dbeec",
     "date_posted": "2026-12-16",
     "score": 40,
     "tier": "maybe",
-    "type": "Full-time",
+    "type": "Part-time",
     "remote": true,
     "skills": [
       "CAN",
-      "Excel",
-      "Networking",
-      "Branding",
-      "Lead Generation"
+      "SEO",
+      "Lead Generation",
+      "Digital Marketing",
+      "Communication"
     ],
-    "snippet": "Location: In-Office / Work From Home Job Type: Full-Time Salary: ₹15,000 per month About the Company Next AI Digital is a growing digital marketing agency specializing in Performance Marketing, Web De"
-  },
-  {
-    "id": "209b938561",
-    "title": "Graphic Designer",
-    "company": "Upthrive",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Design",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=70bee441f0739d4b",
-    "date_posted": "2026-12-16",
-    "score": 40,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": true,
-    "skills": [
-      "Photoshop",
-      "Illustrator",
-      "Figma",
-      "Branding",
-      "Lead Generation"
-    ],
-    "snippet": "**About Upthrive** Upthrive is a digital agency in Gurgaon. We make reels, YouTube videos, ads and brand films for brands and sports leagues, and we run their social media and lead generation. Every c"
+    "snippet": "Hiring: Sales Executive **Company Name:** Brand Nest Digital **Job Title:** Sales Executive – Digital Marketing Agency **About Brand Nest Digital** Brand Nest Digital is a digital growth agency helpin"
   },
   {
     "id": "d3e3e7b7f2",
@@ -10048,6 +9926,24 @@
     "snippet": "We are looking for a passionate Full Stack Software Developer with strong experience in building scalable web applications. The ideal candidate should be comfortable working across both frontend and b"
   },
   {
+    "id": "36ef8709ee",
+    "title": "Data Insights Specialist",
+    "company": "Stripe",
+    "location": "Bangalore",
+    "area": "India",
+    "field": "Marketing",
+    "site": "Greenhouse",
+    "url": "https://stripe.com/jobs/search?gh_jid=8352145",
+    "date_posted": "2026-12-23",
+    "score": 38,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [
+      "Excel"
+    ],
+    "snippet": "<h2><strong>Who we are </strong></h2> <h3><strong>About Stripe</strong></h3> <p>Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises"
+  },
+  {
     "id": "610151ea7e",
     "title": "Internal Auditor",
     "company": "RÖDL | Legal Advisory",
@@ -10228,24 +10124,6 @@
     "snippet": "<h2>Who we are</h2> <h3>About Stripe</h3> <p><span style=\"font-weight: 400;\">Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to"
   },
   {
-    "id": "36ef8709ee",
-    "title": "Data Insights Specialist",
-    "company": "Stripe",
-    "location": "Bangalore",
-    "area": "India",
-    "field": "Marketing",
-    "site": "Greenhouse",
-    "url": "https://stripe.com/jobs/search?gh_jid=8352145",
-    "date_posted": "2026-12-15",
-    "score": 38,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Excel"
-    ],
-    "snippet": "<h2><strong>Who we are </strong></h2> <h3><strong>About Stripe</strong></h3> <p>Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises"
-  },
-  {
     "id": "efbb6a8563",
     "title": "Employee Relations Partner (Fixed Term Contract)",
     "company": "Stripe",
@@ -10285,11 +10163,11 @@
     "id": "fc992d93a9",
     "title": "SDC Recruiter",
     "company": "Stripe",
-    "location": "Bengaluru",
+    "location": "Bangalore",
     "area": "India",
     "field": "HR",
     "site": "Greenhouse",
-    "url": "https://stripe.com/jobs/search?gh_jid=8237526",
+    "url": "https://stripe.com/jobs/search?gh_jid=8288879",
     "date_posted": "2026-12-15",
     "score": 38,
     "tier": "maybe",
@@ -10297,7 +10175,7 @@
     "skills": [
       "CAN"
     ],
-    "snippet": "<p><strong>Who we are</strong></p> <p> </p> <p><strong>About Stripe</strong></p> <p>Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enter"
+    "snippet": "<p><strong>Who we are<br><br></strong></p> <p><strong>About Stripe</strong></p> <p>Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterp"
   },
   {
     "id": "2c1ee76ed2",
@@ -10388,6 +10266,28 @@
       "ARM"
     ],
     "snippet": "About us Meesho - Every story here begins with a spark of ambition and a touch of entrepreneurial magic. We're not just a platform — we're your partner in transforming dreams into reality. Our Mission"
+  },
+  {
+    "id": "19dbdec6ed",
+    "title": "5G Protocol Testing Engineer (5G NR / O-RAN)",
+    "company": "Hirezy",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=0a5a3490a72436ac",
+    "date_posted": "2026-12-23",
+    "score": 34,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹2.4-10.8 LPA",
+    "skills": [
+      "Linux",
+      "Networking",
+      "Communication"
+    ],
+    "snippet": "Job Description: 5G Protocol Testing Engineer (5G NR / O-RAN) Experience: 2–4 Years Location: Chennai Employment Type: Full-time Industry: Telecom / Wireless Communication / 5G Technology About the Ro"
   },
   {
     "id": "76a953759b",
@@ -10614,6 +10514,27 @@
     "snippet": "**Job Title:** Inside Sales Executive (0–6 Months Experience) **What You’ll Do:** * Connect with prospective customers via phone, email, and chat to understand their needs. * Pitch our products/servic"
   },
   {
+    "id": "06c647dd6f",
+    "title": "Customer Support Executive",
+    "company": "The Royals",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Support",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=069146d6ea866ae9",
+    "date_posted": "2026-12-21",
+    "score": 34,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": true,
+    "skills": [
+      "CAN",
+      "Customer Support",
+      "Communication"
+    ],
+    "snippet": "About The Royals The Royals is looking for motivated, enthusiastic, and customer-focused individuals to join its Customer Support team. The selected candidates will assist customers, handle queries, p"
+  },
+  {
     "id": "5097d74400",
     "title": "Voice Processing / Customer Support Executive (Immediate Joining – Till 31st Dec)",
     "company": "India infoo",
@@ -10682,7 +10603,7 @@
     "company": "Tiruppue Garments",
     "location": "TN, India",
     "area": "Coimbatore",
-    "field": "Support",
+    "field": "Operations",
     "site": "indeed",
     "url": "https://in.indeed.com/viewjob?jk=aca850cfbeb9a9f6",
     "date_posted": "2026-12-19",
@@ -10695,28 +10616,6 @@
       "Communication"
     ],
     "snippet": "**Job Title: Office Admin Executive** **Location:** Tiruppur **Company:** Tiruppur Garments **Job Overview:** We are looking for a responsible Office Admin to handle daily office activities, coordinat"
-  },
-  {
-    "id": "a4761238ce",
-    "title": "Networking Engineer",
-    "company": "Stalwarts Servicios",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=726b3414c4b6e675",
-    "date_posted": "2026-12-18",
-    "score": 34,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "salary": "₹12.0-12.0 LPA",
-    "skills": [
-      "Networking",
-      "Communication",
-      "Documentation"
-    ],
-    "snippet": "**Networking Engineer** (Permanent - Full time) Location: Padmanabhanagar - Bangalore Experience : Minimum 6 years required Salary : **12 LPA** **Eligibility :** * Diploma in Computer or Electronics E"
   },
   {
     "id": "6412547ffa",
@@ -10821,6 +10720,28 @@
     "snippet": "**Position:** B2B Sales Executive **Department:** Sales & Business Development **Job Type:** Full-Time **Job Responsibilities** * Identify and approach potential business clients (B2B). * Generate new"
   },
   {
+    "id": "7286ca431e",
+    "title": "Customer support executive",
+    "company": "Aarya",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Support",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=38d1e30347a0c3b0",
+    "date_posted": "2026-12-17",
+    "score": 34,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": true,
+    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/1a3ef18ad2e0cafb9ce3d3b12fda2857",
+    "skills": [
+      "CAN",
+      "Customer Support",
+      "Communication"
+    ],
+    "snippet": "We are looking for motivated and customer-focused individuals to join our Customer Support team. The selected candidates will assist customers, handle queries, provide relevant information and maintai"
+  },
+  {
     "id": "53ea7fa796",
     "title": "Deep Learning Research Engineer",
     "company": "HackerRank Careers",
@@ -10839,28 +10760,6 @@
       "Research"
     ],
     "snippet": "<div class=\"content-intro\"><p>HackerRank helps companies like NVIDIA, Amazon, and Microsoft hire and upskill the next generation of developers based on skills, not pedigree. Our platform is trusted by"
-  },
-  {
-    "id": "72d6082b58",
-    "title": "CAE / FEA Pre-Processing & Simulation Engineer (HyperMesh & ANSA)",
-    "company": "FEMLOGIC TECHNOLOGIES INDIA PVT. LTD.",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Electronics",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=3660a491690c8bb4",
-    "date_posted": "2026-12-16",
-    "score": 34,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "salary": "₹2.5-5.5 LPA",
-    "skills": [
-      "HyperMesh",
-      "OptiStruct",
-      "FEA"
-    ],
-    "snippet": "We are seeking a versatile CAE / FEA Engineer with hands-on proficiency in both **Altair HyperMesh** and **BETA CAE ANSA** to support multi-client and multi-domain simulation programs. In this role, y"
   },
   {
     "id": "31eb207186",
@@ -10884,27 +10783,6 @@
     "snippet": "Electrical Engineer * **Qualification:** ITI / Diploma * **Experience:** 0 – 2 Years * **Location:** Amarambedu, Kundrathur, Chennai **Role Overview** Support electrical panel building, control wiring"
   },
   {
-    "id": "cd874804bc",
-    "title": "Warehouse Supervisor",
-    "company": "Caspian",
-    "location": "TN, India",
-    "area": "Chennai",
-    "field": "Operations",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=bf5a13ab11ae7bb5",
-    "date_posted": "2026-12-16",
-    "score": 34,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Supply Chain",
-      "Inventory"
-    ],
-    "snippet": "**Warehouse Supervisor** **Company:** Caspian Supply Chain Pvt. Ltd **Location:** Ekambaram Industrial Estate Rd, Alapakkam, Porur We are looking for an energetic and responsible Warehouse Supervisor "
-  },
-  {
     "id": "606e0ad181",
     "title": "Field Service Engineer",
     "company": "TestCore IT Solutions",
@@ -10924,27 +10802,6 @@
       "Communication"
     ],
     "snippet": "Service Engineer Exp = 0 to 2 years. Job Overview: As a Service Engineer, you will be an integral part of our dynamic team, entrusted with the vital responsibilities of identifying technical needs and"
-  },
-  {
-    "id": "6c6f481755",
-    "title": "Marketing and Sales Executive",
-    "company": "Material Trend",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=d25e37675e850e4b",
-    "date_posted": "2026-12-16",
-    "score": 34,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "CAN",
-      "Communication",
-      "Negotiation"
-    ],
-    "snippet": "**Job Summary** We are looking for a dynamic and results-driven Marketing & Sales Executive to promote and sell interior materials such as laminates, veneer, louvers, and related products. The role in"
   },
   {
     "id": "c5da3d3f3b",
@@ -10989,26 +10846,6 @@
     "snippet": "**Job Title: Field Operations Executive – Karnataka** **Company:** Landeed **Job Type:** Full-time **Location:** Karnataka, India **Number of Openings:** 3 About Landeed Landeed is a Y Combinator-back"
   },
   {
-    "id": "75c1ae92fa",
-    "title": "Email Support Executive",
-    "company": "G Tech Solutions",
-    "location": "KA, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=236d229d500be9cb",
-    "date_posted": "2026-12-16",
-    "score": 34,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "CRM",
-      "MS Office",
-      "Communication"
-    ],
-    "snippet": "**Email Support Executive** handles customer inquiries, resolves issues, and manages follow-ups via email and non-voice ticketing channels while meeting response-time and quality targets.Key Responsib"
-  },
-  {
     "id": "fda07935cd",
     "title": "MCU Embedded Software Engineer – Cyber Security",
     "company": "V Talent",
@@ -11029,28 +10866,6 @@
       "Communication"
     ],
     "snippet": "**Position : MCU Embedded Software Engineer – Cyber Security** **No. of Positions:** 2 **Experience:** 4–7 Years **Mandatory Skills** * Strong experience in MCU Embedded Software Development. * Awaren"
-  },
-  {
-    "id": "625601dd30",
-    "title": "Graphic Designer – Amazon A+ Content",
-    "company": "PV Labs Ltd.",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Design",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=e36b0899b19c0d08",
-    "date_posted": "2026-12-16",
-    "score": 34,
-    "tier": "maybe",
-    "type": "Internship",
-    "remote": true,
-    "logo": "https://d2q79iu7y748jz.cloudfront.net/s/_squarelogo/256x256/238816aa2d861eaceee05da742231bdd",
-    "skills": [
-      "CAN",
-      "Photoshop",
-      "Presentation"
-    ],
-    "snippet": "**About PV Labs** PV Labs is an e-commerce creative company helping marketplace sellers and D2C brands enhance their product presentation through A+ Content, product listing images, lifestyle visuals "
   },
   {
     "id": "a332e7e914",
@@ -11415,15 +11230,15 @@
     "snippet": "About the Team The security team at Meesho is like the Avengers to Meesho's S.H.I.E.L.D. After all, when 5% of Indian households shop with us, it’s important to build resilient systems to manage milli"
   },
   {
-    "id": "7f6ff7f056",
-    "title": "Business Development & Marketing Intern",
-    "company": "Zrush",
+    "id": "1f88bef9bc",
+    "title": "UI//UX Designer Intern - Coimbatore",
+    "company": "Quenoxa Global Technologies",
     "location": "Coimbatore, Tamil Nadu, India",
     "area": "Coimbatore",
-    "field": "Marketing",
+    "field": "Design",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504419750",
-    "date_posted": "2026-12-22",
+    "url": "https://www.linkedin.com/jobs/view/4504652108",
+    "date_posted": "2026-12-23",
     "score": 32,
     "tier": "maybe",
     "remote": false,
@@ -11431,15 +11246,15 @@
     "snippet": ""
   },
   {
-    "id": "cdfcc9e55d",
-    "title": "AI Video Creator Intern (Generative Media & Brand Storytelling)",
-    "company": "Qube Cinema",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Design",
+    "id": "7f6ff7f056",
+    "title": "Business Development & Marketing Intern",
+    "company": "Zrush",
+    "location": "Coimbatore, Tamil Nadu, India",
+    "area": "Coimbatore",
+    "field": "Content",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504570927",
-    "date_posted": "2026-12-21",
+    "url": "https://www.linkedin.com/jobs/view/4504419750",
+    "date_posted": "2026-12-22",
     "score": 32,
     "tier": "maybe",
     "remote": false,
@@ -11463,22 +11278,6 @@
     "snippet": ""
   },
   {
-    "id": "b527caddde",
-    "title": "Video Editor intern",
-    "company": "FACE Prep Campus",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Design",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503667456",
-    "date_posted": "2026-12-21",
-    "score": 32,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
-  },
-  {
     "id": "d8dfc69a6d",
     "title": "Finance Systems Functional SME",
     "company": "Databricks",
@@ -11493,22 +11292,6 @@
     "remote": false,
     "skills": [],
     "snippet": "<p>GAQ226R76</p> <h2>About Databricks</h2> <p>At Databricks, our mission is to help data teams solve the world's toughest problems—and that begins with empowering our own employees with exceptional in"
-  },
-  {
-    "id": "8ac4300233",
-    "title": "Product Intern",
-    "company": "EnglishBhashi",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Design",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503376487",
-    "date_posted": "2026-12-19",
-    "score": 32,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [],
-    "snippet": ""
   },
   {
     "id": "d4a879f3aa",
@@ -11567,6 +11350,22 @@
     "field": "Content",
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4502356341",
+    "date_posted": "2026-12-17",
+    "score": 32,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [],
+    "snippet": ""
+  },
+  {
+    "id": "db355f56e3",
+    "title": "International Business Development & Sales Executive",
+    "company": "Rizeworld",
+    "location": "Jaipur, Rajasthan, India",
+    "area": "Remote",
+    "field": "Sales",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4502347879",
     "date_posted": "2026-12-17",
     "score": 32,
     "tier": "maybe",
@@ -11858,6 +11657,26 @@
     "snippet": "<div class=\"content-intro\"><p><strong>Who we are </strong></p> <p>At Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to<a class=\""
   },
   {
+    "id": "c9c81d9d9a",
+    "title": "Collection Executive - Field",
+    "company": "Sampathi credits Private Limited",
+    "location": "TN, India",
+    "area": "Chennai",
+    "field": "Finance",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=63707cd01852da22",
+    "date_posted": "2026-12-21",
+    "score": 29,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "Communication",
+      "Negotiation"
+    ],
+    "snippet": "We are looking for a proactive, responsible, and target-oriented Field Collection Executive to handle customer collections and overdue payment follow-ups. The candidate will be responsible for visitin"
+  },
+  {
     "id": "046c9eaba8",
     "title": "Audit, Taxation & Compliance",
     "company": "Sharp & Stellar",
@@ -11917,26 +11736,6 @@
     "snippet": ""
   },
   {
-    "id": "1764a78739",
-    "title": "Graphic Designer & Video Editor",
-    "company": "Adithya Global School",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Marketing",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=7b4bc0c042b9da93",
-    "date_posted": "2026-12-21",
-    "score": 29,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Premiere Pro",
-      "Branding"
-    ],
-    "snippet": "JOB DESCRIPTION **Job Title:** Video Editor **Location:** Coimbatore **Industry:** Education **Experience:** 0–3 Years **Job Type:** Full-Time Job Summary We are seeking a creative and skilled Video E"
-  },
-  {
     "id": "ac4ae8c343",
     "title": "Business Development Executive (BDE)",
     "company": "KK Group's -KKLeaf",
@@ -11994,6 +11793,26 @@
       "Branding"
     ],
     "snippet": "JOB DESCRIPTION **Job Title:** Video Editor **Location:** Coimbatore **Industry:** Education **Experience:** 0–3 Years **Job Type:** Full-Time Job Summary We are seeking a creative and skilled Video E"
+  },
+  {
+    "id": "93281bd64b",
+    "title": "Customer Support Executive (CSE)",
+    "company": "Venture Quest",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Support",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=87d39ec4ecbb254c",
+    "date_posted": "2026-12-21",
+    "score": 29,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": true,
+    "skills": [
+      "Customer Support",
+      "Communication"
+    ],
+    "snippet": "We are looking for enthusiastic and dedicated candidates for the Customer Support Executive position. The selected candidates will be responsible for assisting customers, handling queries, providing r"
   },
   {
     "id": "931d5e7a4e",
@@ -12071,6 +11890,27 @@
       "Onboarding"
     ],
     "snippet": "**Delivery Partner / Delivery Executive** Location: Chennai Open Positions: 1000 **About the Role** We are looking for energetic and reliable Delivery Partners to join our growing logistics network ac"
+  },
+  {
+    "id": "a21aab4b79",
+    "title": "Verification Engineer - PCIe",
+    "company": "Byteflow Innovations Private Limited",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Electronics",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=79066d0d79164161",
+    "date_posted": "2026-12-20",
+    "score": 29,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "salary": "₹1.0-20.0 LPA",
+    "skills": [
+      "Linux",
+      "Firmware"
+    ],
+    "snippet": "Verification Engineer - PCIe Job Location: Hyderabad Experience : 4 to 7 years Below is the JD for PCIe verification for 2 positions. Key Responsibilities \\* Perform functional verification and valida"
   },
   {
     "id": "a33633c78b",
@@ -12208,25 +12048,6 @@
     "snippet": "HERBX PRIME HEALTH INDIA PVT LTD is looking for enthusiastic and self-motivated individuals to join our team as Sales Executives. The ideal candidates should have an interest in sales, customer relati"
   },
   {
-    "id": "d199dce4e5",
-    "title": "FEA Ansys Engineer",
-    "company": "ITC Infotech",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4493011261",
-    "date_posted": "2026-12-16",
-    "score": 29,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "ANSYS",
-      "FEA"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "7cfd8aada8",
     "title": "Branch Executive",
     "company": "PNB MetLife India Insurance Co. Ltd.",
@@ -12245,26 +12066,6 @@
       "Recruitment"
     ],
     "snippet": "**Job Title:** Branch Executive – Sales & Operations **Company:** SML Finance (A Division of SML Group) **Locations:** **Nemmara (Palakkad)** **About SML Group** SML Group is a premier, fast-growing f"
-  },
-  {
-    "id": "1960daad73",
-    "title": "Tele Caller Executive",
-    "company": "oceansoftwares",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=dfec976418c77447",
-    "date_posted": "2026-12-16",
-    "score": 29,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": true,
-    "skills": [
-      "CAN",
-      "Communication"
-    ],
-    "snippet": "**Telecaller – IT & Software Sales** We are looking for an enthusiastic and confident Telecaller to join our business development team. **Job Responsibilities:** * Make outbound calls to potential bus"
   },
   {
     "id": "6eaea20ce6",
@@ -13097,6 +12898,60 @@
     "snippet": "We are seeking a skilled and experienced FullStack Developer with a passion for building seamless user experiences and scalable front-end applications. You will be instrumental in driving UI/UX implem"
   },
   {
+    "id": "63cc5c80c9",
+    "title": "Fusion 360 Designer",
+    "company": "Stainless Canteen Equipments",
+    "location": "Chennai, Tamil Nadu, India",
+    "area": "Chennai",
+    "field": "Mechanical",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505438451",
+    "date_posted": "2026-12-23",
+    "score": 22,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [
+      "Fusion 360"
+    ],
+    "snippet": ""
+  },
+  {
+    "id": "99fa00f05a",
+    "title": "Talent Acquisition Specialist",
+    "company": "CAREERBLOC ~",
+    "location": "Bengaluru, Karnataka, India",
+    "area": "Bengaluru",
+    "field": "HR",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4503576352",
+    "date_posted": "2026-12-23",
+    "score": 22,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [
+      "Talent Acquisition"
+    ],
+    "snippet": ""
+  },
+  {
+    "id": "3fb450a93d",
+    "title": "Talent Acquisition Executive",
+    "company": "Gradiant",
+    "location": "Greater Coimbatore Area",
+    "area": "Coimbatore",
+    "field": "HR",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505624034",
+    "date_posted": "2026-12-23",
+    "score": 22,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [
+      "Talent Acquisition"
+    ],
+    "snippet": ""
+  },
+  {
     "id": "05839ee2ee",
     "title": "VLSI ENGINEER L3",
     "company": "Wipro",
@@ -13154,20 +13009,20 @@
     "snippet": "wanted Digital marketing person with in and out knowledge in web desiging and pamphlet and designing Pay: ₹10,000.00 - ₹41,000.00 per month Work Location: In person"
   },
   {
-    "id": "8b59cf533e",
-    "title": "Content Creator - Mass Communication",
-    "company": "EduRun Group",
+    "id": "35eb318b57",
+    "title": "DIGITAL MARKETING",
+    "company": "ARAVIND CERAMICS PRIVATE LIMITED",
     "location": "Chennai, Tamil Nadu, India",
     "area": "Chennai",
-    "field": "Content",
+    "field": "Marketing",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504433486",
+    "url": "https://www.linkedin.com/jobs/view/4505457790",
     "date_posted": "2026-12-22",
     "score": 22,
     "tier": "maybe",
     "remote": false,
     "skills": [
-      "Communication"
+      "Digital Marketing"
     ],
     "snippet": ""
   },
@@ -13244,24 +13099,6 @@
     "snippet": ""
   },
   {
-    "id": "2ddb244813",
-    "title": "Customer Support",
-    "company": "Teamware Solutions",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4505157700",
-    "date_posted": "2026-12-22",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Customer Support"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "349b337c84",
     "title": "Embedded Firmware Engineer",
     "company": "DATOMS",
@@ -13294,42 +13131,6 @@
     "remote": false,
     "skills": [
       "LabVIEW"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "9453f35d85",
-    "title": "Engineer II (Mechanical Engineer with FEA Experience)",
-    "company": "AtkinsRéalis",
-    "location": "Bengaluru East, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4505425019",
-    "date_posted": "2026-12-22",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "FEA"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "6b0a86d6e3",
-    "title": "FEA-Occupant Safety",
-    "company": "Actalent",
-    "location": "Bengaluru East, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504460150",
-    "date_posted": "2026-12-22",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "FEA"
     ],
     "snippet": ""
   },
@@ -13406,6 +13207,25 @@
     "snippet": ""
   },
   {
+    "id": "3f6c492536",
+    "title": "Sales Executive – Banking Process",
+    "company": "Jaynex Solutions",
+    "location": "KA, India",
+    "area": "Bengaluru",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=6413008d76877a72",
+    "date_posted": "2026-12-22",
+    "score": 22,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": false,
+    "skills": [
+      "Communication"
+    ],
+    "snippet": "Job Title: Sales Executive – Banking Process Location: Whitefield, Bangalore Job Type: Full-Time Work Mode: Work From Office Shift: Day Shift Salary: ₹17,000 – ₹23,000 per month + Incentives Job Respo"
+  },
+  {
     "id": "ac4183abfd",
     "title": "Email Support Executive / Chat Support Executive",
     "company": "Grazitti Interactive",
@@ -13424,60 +13244,6 @@
       "CRM"
     ],
     "snippet": "**Role Summary** Serves as a written point of contact for customer inquiries, order/account updates, refunds, and escalations, aiming to resolve issues accurately in as few exchanges as possible withi"
-  },
-  {
-    "id": "280eb0db34",
-    "title": "Customer Support Executive - Customer Care",
-    "company": "EduRun Group",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504424808",
-    "date_posted": "2026-12-22",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Customer Support"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "4b7164f439",
-    "title": "Customer Service Associate I -Chat",
-    "company": "Rocket India",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504832086",
-    "date_posted": "2026-12-22",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Customer Service"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "3bf6ea801f",
-    "title": "Customer Support Executive",
-    "company": "Career Elevators",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504425028",
-    "date_posted": "2026-12-22",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Customer Support"
-    ],
-    "snippet": ""
   },
   {
     "id": "0947ef5d93",
@@ -13541,7 +13307,7 @@
     "company": "Kho Social",
     "location": "Coimbatore, Tamil Nadu, India",
     "area": "Coimbatore",
-    "field": "Marketing",
+    "field": "Content",
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4504439099",
     "date_posted": "2026-12-22",
@@ -13552,25 +13318,6 @@
       "Digital Marketing"
     ],
     "snippet": ""
-  },
-  {
-    "id": "7d93bed391",
-    "title": "Sales Executive",
-    "company": "AngloFone",
-    "location": "TN, India",
-    "area": "Coimbatore",
-    "field": "Sales",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=60c7adffec6605b7",
-    "date_posted": "2026-12-22",
-    "score": 22,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": false,
-    "skills": [
-      "Recruitment"
-    ],
-    "snippet": "**Job Title:** Outreach Executive **Department:** Business Development, Education Sales **Experience:** 0–1 Year **Employment Type:** Full-Time **Job Location:** Coimbatore, Tamil Nadu **We're Hiring:"
   },
   {
     "id": "bf023afc08",
@@ -13616,7 +13363,7 @@
     "area": "India",
     "field": "Software",
     "site": "Greenhouse",
-    "url": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
+    "url": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
     "date_posted": "2026-12-22",
     "score": 22,
     "tier": "maybe",
@@ -13678,24 +13425,6 @@
     "remote": false,
     "skills": [
       "Electrical Design"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "719292364c",
-    "title": "Auditor-Gold Loan",
-    "company": "IDFC FIRST Bank",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Finance",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4504037488",
-    "date_posted": "2026-12-21",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Audit"
     ],
     "snippet": ""
   },
@@ -13809,48 +13538,12 @@
     "snippet": ""
   },
   {
-    "id": "0b13605e2e",
-    "title": "Support Engineer 2 - BY Catman(Category Management), SQL",
-    "company": "Blue Yonder",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Data",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4495652443",
-    "date_posted": "2026-12-21",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "SQL"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "45be9f4006",
-    "title": "Revit / BIM Modeller (Telecom Sites)",
-    "company": "Insolitude Architectural Production",
-    "location": "Sulur, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Civil",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4501216628",
-    "date_posted": "2026-12-21",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Revit"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "e5dfcb432c",
     "title": "Local SEO Analyst",
     "company": "Nurtur",
     "location": "Coimbatore, Tamil Nadu, India",
     "area": "Coimbatore",
-    "field": "Marketing",
+    "field": "Content",
     "site": "linkedin",
     "url": "https://www.linkedin.com/jobs/view/4503659259",
     "date_posted": "2026-12-21",
@@ -13879,6 +13572,25 @@
       "Digital Marketing"
     ],
     "snippet": ""
+  },
+  {
+    "id": "e5be5f66c5",
+    "title": "Telesales Executive",
+    "company": "Webvoom Pvt. Ltd.",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=f38b44d384079429",
+    "date_posted": "2026-12-21",
+    "score": 22,
+    "tier": "maybe",
+    "type": "Full-time",
+    "remote": true,
+    "skills": [
+      "Communication"
+    ],
+    "snippet": "**Company: Webvoom Pvt. Ltd.** **Location:** Lucknow, Uttar Pradesh **Salary:** ₹9,000 – ₹25,000 per month + Attractive Incentives Job Responsibilities * Call daily leads provided by the company to se"
   },
   {
     "id": "06b2236a75",
@@ -13935,6 +13647,24 @@
     "snippet": "𝗧𝗵𝗶𝘀 𝗿𝗼𝗹𝗲 𝗶𝘀 𝗳𝗼𝗿 𝗼𝗻𝗲 𝗼𝗳 𝘁𝗵𝗲 𝗪𝗲𝗲𝗸𝗱𝗮𝘆'𝘀 𝗰𝗹𝗶𝗲𝗻𝘁𝘀 𝗦𝗮𝗹𝗮𝗿𝘆 𝗿𝗮𝗻𝗴𝗲: 𝗥𝘀 𝟭𝟬𝟬𝟬𝟬𝟬 - 𝗥𝘀 𝟭𝟱𝟬𝟬𝟬𝟬𝟬 (𝗶𝗲 𝗜𝗡𝗥 𝟭-𝟭𝟱 𝗟𝗣𝗔) Experience: 8+ yrs Location: Bengaluru As a Test Equipment Hardware Engineer, you will take ownersh"
   },
   {
+    "id": "2fed2203a7",
+    "title": "Wiring DRE-2",
+    "company": "Stellantis",
+    "location": "Chennai, Tamil Nadu, India",
+    "area": "Chennai",
+    "field": "Electronics",
+    "site": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4414773145",
+    "date_posted": "2026-12-20",
+    "score": 22,
+    "tier": "maybe",
+    "remote": false,
+    "skills": [
+      "Wiring"
+    ],
+    "snippet": ""
+  },
+  {
     "id": "f5473dfb90",
     "title": "RF Systems Engineer",
     "company": "AgniKul Cosmos",
@@ -13953,24 +13683,6 @@
     "snippet": ""
   },
   {
-    "id": "9ffb798823",
-    "title": "Process Excellence",
-    "company": "Kumaran Systems",
-    "location": "Greater Chennai Area",
-    "area": "Chennai",
-    "field": "Finance",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4488199898",
-    "date_posted": "2026-12-20",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Excel"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "7e8d66bae3",
     "title": "Customer Service Executive - Provisioning & Configuration",
     "company": "Tata Communications",
@@ -13985,24 +13697,6 @@
     "remote": false,
     "skills": [
       "Customer Service"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "4e525314b4",
-    "title": "ASIC Engineer, Design",
-    "company": "Meta",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4477361056",
-    "date_posted": "2026-12-20",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "ASIC"
     ],
     "snippet": ""
   },
@@ -14151,22 +13845,23 @@
     "snippet": "Illusion Makers Photography | Coimbatore, Tamil Nadu On-site at our studio | One opening | 0–6 months of experience We encourage women starting a career in sales to apply. Applicants of all genders ar"
   },
   {
-    "id": "c421a6e63d",
-    "title": "Software Development Engineer II, Alexa Excellence",
-    "company": "Amazon",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Electronics",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503912348",
-    "date_posted": "2026-12-18",
+    "id": "aea5d835ea",
+    "title": "Inside Sales Executive – Hindi Speaking – Health & Fitness (Work From Home)",
+    "company": "KD vs KG",
+    "location": "Remote, India",
+    "area": "Remote",
+    "field": "Sales",
+    "site": "indeed",
+    "url": "https://in.indeed.com/viewjob?jk=7636816d3f076805",
+    "date_posted": "2026-12-19",
     "score": 22,
     "tier": "maybe",
-    "remote": false,
+    "type": "Full-time",
+    "remote": true,
     "skills": [
-      "Excel"
+      "CAN"
     ],
-    "snippet": ""
+    "snippet": "KDvsKG runs online fitness workshops for women across India. Attendees who want personal coaching book a consultation call. As a Sales Executive, you will speak with these warm leads, understand their"
   },
   {
     "id": "34f348dcd7",
@@ -14295,20 +13990,20 @@
     "snippet": ""
   },
   {
-    "id": "e7d836e414",
-    "title": "Customer Support Executive / Process Associate",
-    "company": "Novishka Technologies Pvt. Ltd.",
-    "location": "Greater Bengaluru Area",
+    "id": "a3b37980aa",
+    "title": "Associate, Supplier Inventory Management",
+    "company": "Wayfair",
+    "location": "Bengaluru, Karnataka, India",
     "area": "Bengaluru",
-    "field": "Support",
+    "field": "Operations",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502507024",
+    "url": "https://www.linkedin.com/jobs/view/4503975724",
     "date_posted": "2026-12-18",
     "score": 22,
     "tier": "maybe",
     "remote": false,
     "skills": [
-      "Customer Support"
+      "Inventory"
     ],
     "snippet": ""
   },
@@ -14331,61 +14026,6 @@
     "snippet": ""
   },
   {
-    "id": "5911204845",
-    "title": "Civil Engineering - Autocad Drafter & Valuation Report Preparation",
-    "company": "Akshayaa Associates",
-    "location": "Tiruppur, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Civil",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502949035",
-    "date_posted": "2026-12-18",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "AutoCAD"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "28472862cc",
-    "title": "GMS-Staff-Azure Infra",
-    "company": "EY",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502932509",
-    "date_posted": "2026-12-18",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Azure"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "8e6ca89b7e",
-    "title": "Personal Executive / Executive Assistant",
-    "company": "Minutrix",
-    "location": "Remote, India",
-    "area": "Remote",
-    "field": "Operations",
-    "site": "indeed",
-    "url": "https://in.indeed.com/viewjob?jk=f143297d265c8502",
-    "date_posted": "2026-12-18",
-    "score": 22,
-    "tier": "maybe",
-    "type": "Full-time",
-    "remote": true,
-    "skills": [
-      "CAN"
-    ],
-    "snippet": "Company: Minutrix Private Limited Location: Hyderabad, Telangana (Remote) Job type: Full-time About Minutrix Minutrix is an AI-Execution studio based in Hyderabad. We build automations, chatbots, voic"
-  },
-  {
     "id": "5b834de3d6",
     "title": "Firmware Development Engineer IRC308839",
     "company": "GlobalLogic",
@@ -14400,24 +14040,6 @@
     "remote": false,
     "skills": [
       "Firmware"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "6ac1fd82d3",
-    "title": "Autocad Designer",
-    "company": "Klaron Linea LLP",
-    "location": "Chennai, Tamil Nadu, India",
-    "area": "Chennai",
-    "field": "Civil",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502365252",
-    "date_posted": "2026-12-17",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "AutoCAD"
     ],
     "snippet": ""
   },
@@ -14439,24 +14061,6 @@
       "Customer Support"
     ],
     "snippet": "Designation - Executive Customer Support Experience – 0 to 2 years Education – ITI/ Diploma (Electrical/ Electronics/ E&amp;TC) Roles &amp; Responsibilities 1)To look after Installation &amp; services"
-  },
-  {
-    "id": "4dbbdff63a",
-    "title": "Electrical Designer",
-    "company": "Xylem",
-    "location": "Greater Chennai Area",
-    "area": "Chennai",
-    "field": "Electrical",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4486867390",
-    "date_posted": "2026-12-17",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Electrical Design"
-    ],
-    "snippet": ""
   },
   {
     "id": "78dee506dc",
@@ -14531,24 +14135,6 @@
     "snippet": ""
   },
   {
-    "id": "af7413d68e",
-    "title": "ASIC Design Engineer",
-    "company": "NVIDIA",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Electronics",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502344349",
-    "date_posted": "2026-12-17",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "ASIC"
-    ],
-    "snippet": ""
-  },
-  {
     "id": "cf1633db20",
     "title": "Agentic AI Java Developer",
     "company": "peopleHum",
@@ -14617,60 +14203,6 @@
     "remote": false,
     "skills": [
       "Inventory"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "c98dfd9512",
-    "title": "Customer Support Specialist",
-    "company": "Codeyoung",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503470013",
-    "date_posted": "2026-12-17",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Customer Support"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "c6b12642f8",
-    "title": "Customer Service Representative",
-    "company": "WNS",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503458033",
-    "date_posted": "2026-12-17",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Customer Service"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "e3cd6870d9",
-    "title": "CPA Audits Coordinator",
-    "company": "Eurofins",
-    "location": "Tiruppur, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Finance",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4503478345",
-    "date_posted": "2026-12-17",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Audit"
     ],
     "snippet": ""
   },
@@ -14766,32 +14298,32 @@
     "snippet": ""
   },
   {
-    "id": "dab5b1ffb5",
-    "title": "Digital Marketing & Content Specialist",
-    "company": "MoveSmart Rentals",
+    "id": "8d326b8e13",
+    "title": "BIW Underbody - Catia",
+    "company": "SEGULA Technologies",
     "location": "Chennai, Tamil Nadu, India",
     "area": "Chennai",
-    "field": "Content",
+    "field": "Mechanical",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4486426443",
+    "url": "https://www.linkedin.com/jobs/view/4494118396",
     "date_posted": "2026-12-16",
     "score": 22,
     "tier": "maybe",
     "remote": false,
     "skills": [
-      "Digital Marketing"
+      "CATIA"
     ],
     "snippet": ""
   },
   {
-    "id": "01b8da978e",
-    "title": "Digital Marketing Executive",
-    "company": "Profitcast Growth Marketing Agency",
-    "location": "Tambaram, Tamil Nadu, India",
+    "id": "dab5b1ffb5",
+    "title": "Digital Marketing & Content Specialist",
+    "company": "MoveSmart Rentals",
+    "location": "Chennai, Tamil Nadu, India",
     "area": "Chennai",
-    "field": "Content",
+    "field": "Marketing",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502133162",
+    "url": "https://www.linkedin.com/jobs/view/4486426443",
     "date_posted": "2026-12-16",
     "score": 22,
     "tier": "maybe",
@@ -14874,38 +14406,20 @@
     "snippet": ""
   },
   {
-    "id": "c4f9ae8ccd",
-    "title": "Customer Service Representative",
-    "company": "Concentrix",
+    "id": "e10663a90e",
+    "title": "Audit & Assurance | Consultant, Business Process Controls Advisory, Audit and Assurance",
+    "company": "Deloitte",
     "location": "Bengaluru, Karnataka, India",
     "area": "Bengaluru",
-    "field": "Support",
+    "field": "Finance",
     "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502109575",
+    "url": "https://www.linkedin.com/jobs/view/4494328701",
     "date_posted": "2026-12-16",
     "score": 22,
     "tier": "maybe",
     "remote": false,
     "skills": [
-      "Customer Service"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "4dc0240de1",
-    "title": "Customer Service Representative",
-    "company": "Alorica",
-    "location": "Bengaluru, Karnataka, India",
-    "area": "Bengaluru",
-    "field": "Support",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4495698850",
-    "date_posted": "2026-12-16",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Customer Service"
+      "Audit"
     ],
     "snippet": ""
   },
@@ -14928,24 +14442,6 @@
       "CAN"
     ],
     "snippet": "MCU Embedded Software Engineer – Functional Safety **Employment Type:** Contract **Domain:** Automotive **Qualification:** BE / ME in ECE, CSE, or EEE branches **Work Location:** Technology Centre, Co"
-  },
-  {
-    "id": "dd195a935f",
-    "title": "Assistant Professor / Associate Professor - Electronics & Communication Engineering",
-    "company": "Kumaraguru College of Technology",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Electronics",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4501895135",
-    "date_posted": "2026-12-16",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Communication"
-    ],
-    "snippet": ""
   },
   {
     "id": "6d0ca35b1a",
@@ -14980,42 +14476,6 @@
     "remote": false,
     "skills": [
       "Supply Chain"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "396ba225a2",
-    "title": "Civil Revit trainer",
-    "company": "PUMO TECHNOVATION INDIA PRIVATE LIMITED",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Civil",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4502121732",
-    "date_posted": "2026-12-16",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "Revit"
-    ],
-    "snippet": ""
-  },
-  {
-    "id": "2186dfdf5a",
-    "title": "GST & Statutory Compliance Executive",
-    "company": "HealthSy",
-    "location": "Coimbatore, Tamil Nadu, India",
-    "area": "Coimbatore",
-    "field": "Finance",
-    "site": "linkedin",
-    "url": "https://www.linkedin.com/jobs/view/4501470630",
-    "date_posted": "2026-12-16",
-    "score": 22,
-    "tier": "maybe",
-    "remote": false,
-    "skills": [
-      "GST"
     ],
     "snippet": ""
   },
